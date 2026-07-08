@@ -290,7 +290,7 @@ function renderSidebarNavLinks() {
         // GM, CEO, CX HO can create new tickets for manual improvements/complaints
         html += `
         <span class="nav-header-label">Tindakan Lanjutan</span>
-        <a href="#" class="nav-link ${activeView === 'create-improvement' ? 'active' : ''}" onclick="switchView('create-improvement')">
+        <a href="#" class="nav-link" onclick="openCreateTicketModal()">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
             <span>Create Ticket</span>
         </a>`;
@@ -892,6 +892,14 @@ function submitOfficerInspection() {
     // Go back to dashboard view
     changeUserRole("supervisor");
 }
+// Modal Create Ticket Controls
+function openCreateTicketModal() {
+    document.getElementById("modalCreateOverlay").classList.add("active");
+}
+
+function closeCreateTicketModal() {
+    document.getElementById("modalCreateOverlay").classList.remove("active");
+}
 
 // Create Ticket manually (GM, CEO, CX HO)
 function saveManualTicket(event) {
@@ -935,7 +943,9 @@ function saveManualTicket(event) {
     document.getElementById("impNotes").value = "";
     
     showToast("Tiket Dibuat", `Tiket perbaikan ${newId} berhasil dikirim ke Supervisor.`, "var(--accent-green)");
-    switchView("dashboard");
+    closeCreateTicketModal();
+    renderDashboardStats();
+    renderTicketTables();
 }
 
 // Modal Details Controls

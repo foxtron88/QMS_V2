@@ -253,41 +253,7 @@
                 </section>
 
                 <!-- 4. VIEW: CREATE MANUAL IMPROVEMENT TICKET (GM, CEO, CX HO) -->
-                <section class="dash-view" id="view-create-improvement">
-                    <div class="glass-card" style="max-width:650px; margin: 0 auto;">
-                        <div class="glass-card-header">
-                            <h3 class="glass-card-title">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-                                Buat Usulan Perbaikan / Tiket Manual Keluhan
-                            </h3>
-                        </div>
-                        <form id="manualImprovementForm" onsubmit="saveManualTicket(event)">
-                            <div class="config-form-group">
-                                <label>Judul Masalah / Keluhan</label>
-                                <input type="text" class="config-input" id="impTitle" placeholder="Contoh: AC Lobby Bocor & Menetes" required>
-                            </div>
-                            <div class="config-form-group">
-                                <label>Touchpoint Terkait</label>
-                                <select class="config-select" id="impTouchpoint">
-                                    <option value="product">Product (Fasilitas Fisik / Prasarana)</option>
-                                    <option value="people">People (Pelayanan / Grooming Petugas)</option>
-                                    <option value="process">Process (Antrean / Sistem E-channel)</option>
-                                </select>
-                            </div>
-                            <div class="config-form-group">
-                                <label>Lokasi Kerja Detail</label>
-                                <input type="text" class="config-input" id="impLocation" placeholder="Contoh: Lobby Utama Kantor Wilayah" required>
-                            </div>
-                            <div class="config-form-group">
-                                <label>Deskripsi Temuan & Detail Kejadian</label>
-                                <textarea class="config-textarea" id="impNotes" rows="4" placeholder="Tulis rincian keluhan, dampak operasional, serta usulan perbaikan kerja..." required></textarea>
-                            </div>
-                            <div style="text-align:right; margin-top:16px;">
-                                <button type="submit" class="btn-primary" style="padding:12px 32px;">Kirim Tiket Perbaikan ke Lapangan</button>
-                            </div>
-                        </form>
-                    </div>
-                </section>
+
 
             </div>
         </main>
@@ -301,6 +267,48 @@
             </button>
             <div class="modal-body" id="modalBody">
                 <!-- Loaded dynamically by app-logic.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- CREATE TICKET MODAL OVERLAY -->
+    <div class="modal-overlay" id="modalCreateOverlay">
+        <div class="modal-content" style="max-width:650px;">
+            <button class="modal-close" onclick="closeCreateTicketModal()" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <div class="modal-body">
+                <div class="glass-card-header">
+                    <h3 class="glass-card-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                        Buat Usulan Perbaikan / Tiket Manual Keluhan
+                    </h3>
+                </div>
+                <form id="manualImprovementForm" onsubmit="saveManualTicket(event)">
+                    <div class="config-form-group">
+                        <label>Judul Masalah / Keluhan</label>
+                        <input type="text" class="config-input" id="impTitle" placeholder="Contoh: AC Lobby Bocor & Menetes" required>
+                    </div>
+                    <div class="config-form-group">
+                        <label>Touchpoint Terkait</label>
+                        <select class="config-select" id="impTouchpoint">
+                            <option value="product">Product (Fasilitas Fisik / Prasarana)</option>
+                            <option value="people">People (Pelayanan / Grooming Petugas)</option>
+                            <option value="process">Process (Antrean / Sistem E-channel)</option>
+                        </select>
+                    </div>
+                    <div class="config-form-group">
+                        <label>Lokasi Kerja Detail</label>
+                        <input type="text" class="config-input" id="impLocation" placeholder="Contoh: Lobby Utama Kantor Wilayah" required>
+                    </div>
+                    <div class="config-form-group">
+                        <label>Deskripsi Temuan & Detail Kejadian</label>
+                        <textarea class="config-textarea" id="impNotes" rows="4" placeholder="Tulis rincian keluhan, dampak operasional, serta usulan perbaikan kerja..." required></textarea>
+                    </div>
+                    <div style="text-align:right; margin-top:16px;">
+                        <button type="submit" class="btn-primary" style="padding:12px 32px;">Kirim Tiket Perbaikan ke Lapangan</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>

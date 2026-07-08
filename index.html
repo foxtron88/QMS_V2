@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Closed-Loop Quality Management System - Interactive Application Dashboard">
+    <title>QMS Portal — Closed Loop Quality Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- App Ambient Gradient Orbs -->
+    <div class="app-ambient">
+        <div class="ambient-light light-1"></div>
+        <div class="ambient-light light-2"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Shell -->
+        <aside class="app-sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <div class="brand-info">
+                    <h1>QMS PORTAL</h1>
+                    <span>Closed-Loop System</span>
+                </div>
+            </div>
+
+            <!-- Active User Role Selector Profile -->
+            <div class="role-profile-selector">
+                <span class="selector-label">Logged-In Peran:</span>
+                <button class="profile-dropdown-btn" id="profileDropdownBtn" onclick="toggleProfileDropdown(event)">
+                    <span class="role-badge-dot" style="background:var(--role-admin);"></span>Supervisor / Admin ▾
+                </button>
+                <div class="role-dropdown-list" id="roleDropdownList">
+                    <div class="role-option" onclick="changeUserRole('supervisor')">
+                        <span class="role-badge-dot" style="background:var(--role-admin);"></span>Supervisor / Admin
+                    </div>
+                    <div class="role-option" onclick="changeUserRole('officer')">
+                        <span class="role-badge-dot" style="background:var(--role-officer);"></span>Officer (Lapangan)
+                    </div>
+                    <div class="role-option" onclick="changeUserRole('gm')">
+                        <span class="role-badge-dot" style="background:var(--role-gm);"></span>General Manager
+                    </div>
+                    <div class="role-option" onclick="changeUserRole('ceo')">
+                        <span class="role-badge-dot" style="background:var(--role-ceo);"></span>CEO Region
+                    </div>
+                    <div class="role-option" onclick="changeUserRole('cxho')">
+                        <span class="role-badge-dot" style="background:var(--role-cxho);"></span>CX Head Office
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Navigation Links -->
+            <nav class="sidebar-nav" id="sidebarNavLinks">
+                <!-- Loaded dynamically by app-logic.js -->
+            </nav>
+        </aside>
+
+        <!-- Viewport Shell -->
+        <main class="app-viewport">
+            <header class="app-header">
+                <div class="header-title-area">
+                    <h2 id="headerViewTitle">Dasbor Kualitas Operasional</h2>
+                    <p id="headerViewSubtitle">Pemantauan tiket temuan inspeksi, survey, dan pemenuhan SLA layanan</p>
+                </div>
+                <div class="header-action-area">
+                    <button class="btn-reset-data" onclick="resetAllData()">Reset Simulasi</button>
+                </div>
+            </header>
+
+            <!-- Main App Screens -->
+            <div class="app-content">
+
+                <!-- 1. VIEW: DASHBOARD & TICKETING -->
+                <section class="dash-view active" id="view-dashboard">
+                    <!-- KPI Cards Grid -->
+                    <div class="stat-grid">
+                        <div class="stat-item" style="border-left: 3px solid var(--text-main);">
+                            <span class="stat-desc">Total Kasus & Temuan</span>
+                            <div class="stat-val-wrapper">
+                                <span class="stat-value" id="statTotalCount">0</span>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-sub)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-item" style="border-left: 3px solid var(--status-open);">
+                            <span class="stat-desc">Status Open (Supervisor)</span>
+                            <div class="stat-val-wrapper">
+                                <span class="stat-value" id="statOpenCount" style="color:var(--status-open);">0</span>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--status-open)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-item" style="border-left: 3px solid var(--status-escalated);">
+                            <span class="stat-desc">Tiket Ter-Eskalasi (GM/CEO)</span>
+                            <div class="stat-val-wrapper">
+                                <span class="stat-value" id="statEscalatedCount" style="color:var(--status-escalated);">0</span>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--status-escalated)" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-item" style="border-left: 3px solid var(--status-closed);">
+                            <span class="stat-desc">Terselesaikan (Closed Loop)</span>
+                            <div class="stat-val-wrapper">
+                                <span class="stat-value" id="statClosedCount" style="color:var(--status-closed);">0</span>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--status-closed)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Tickets Tracking Table -->
+                    <div class="glass-card">
+                        <div class="glass-card-header">
+                            <h3 class="glass-card-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                Monitoring Tiket & SLA Penanganan Temuan
+                            </h3>
+                            <div style="font-size:11.5px; color:var(--text-dim); display:flex; align-items:center; gap:8px;">
+                                <span style="width:8px; height:8px; border-radius:50%; background:var(--accent-red); display:inline-block; animation:pulseAlert 2s infinite;"></span>
+                                Simulator SLA Aktif (Waktu berjalan dipercepat)
+                            </div>
+                        </div>
+                        <div class="ticket-table-wrapper">
+                            <table class="ticket-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID TIKET</th>
+                                        <th>JUDUL TEMUAN</th>
+                                        <th>LOKASI UNIT</th>
+                                        <th>STATUS</th>
+                                        <th>SISA WAKTU SLA</th>
+                                        <th>LEVEL OWNER</th>
+                                        <th>AKSI</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ticketTableBody">
+                                    <!-- Loaded dynamically by app-logic.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. VIEW: CONFIGURATION MODUL (Admin / Supervisor) -->
+                <section class="dash-view" id="view-config">
+                    <div class="config-layout">
+                        <!-- Left configuration form -->
+                        <div class="glass-card">
+                            <div class="glass-card-header">
+                                <h3 class="glass-card-title">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                                    Bangun Konfigurasi Checklist Kualitas
+                                </h3>
+                            </div>
+                            <form id="inspectionConfigForm" onsubmit="saveInspectionConfig(event)">
+                                <div class="config-form-group">
+                                    <label>Judul Konfigurasi Inspeksi / Survey</label>
+                                    <input type="text" class="config-input" id="cfgTitle" placeholder="Contoh: Audit Service Level Front Office" required>
+                                </div>
+                                <div class="config-layout" style="gap:16px;">
+                                    <div class="config-form-group">
+                                        <label>Kategori Touchpoint</label>
+                                        <select class="config-select" id="cfgTouchpoint">
+                                            <option value="people">People (Keramahan, Penampilan)</option>
+                                            <option value="process">Process (Kecepatan, Waktu Layanan)</option>
+                                            <option value="product">Product (Fisik Sarana Prasarana, Kebersihan)</option>
+                                        </select>
+                                    </div>
+                                    <div class="config-form-group">
+                                        <label>Area Kerja / Lokasi</label>
+                                        <input type="text" class="config-input" id="cfgArea" placeholder="Contoh: Banking Hall" required>
+                                    </div>
+                                </div>
+                                <div class="config-form-group">
+                                    <label>Journey Checkpoint Detail</label>
+                                    <input type="text" class="config-input" id="cfgCheckpoint" placeholder="Contoh: Meja Customer Service" required>
+                                </div>
+                                <div class="config-form-group">
+                                    <label>Pertanyaan Evaluasi Utama (Mandatory)</label>
+                                    <input type="text" class="config-input" id="cfgQ1" placeholder="Pertanyaan 1" required>
+                                </div>
+                                <div class="config-form-group">
+                                    <label>Pertanyaan Tambahan 2 (Opsional)</label>
+                                    <input type="text" class="config-input" id="cfgQ2" placeholder="Pertanyaan 2">
+                                </div>
+                                <div class="config-form-group">
+                                    <label>Pertanyaan Tambahan 3 (Opsional)</label>
+                                    <input type="text" class="config-input" id="cfgQ3" placeholder="Pertanyaan 3">
+                                </div>
+                                <div class="config-row-checkbox">
+                                    <input type="checkbox" class="config-checkbox" id="cfgMandatory" checked>
+                                    <span style="font-size:12.5px; color:var(--text-sub);">Wajib diisi oleh Officer Lapangan (Mandatory)</span>
+                                </div>
+                                <button type="submit" class="btn-primary" style="width:100%;">Simpan & Terbitkan QR Code Lokasi</button>
+                            </form>
+                        </div>
+
+                        <!-- Right QR Code display -->
+                        <div class="config-layout" style="grid-template-columns:1fr; gap:20px;">
+                            <div class="glass-card">
+                                <div class="glass-card-header">
+                                    <h3 class="glass-card-title">QR Code & Link Akses Lokasi Terbitan</h3>
+                                </div>
+                                <div class="qr-preview-wrapper" id="qrMockupArea">
+                                    <div style="font-size:32px; margin-bottom:8px; opacity:0.3;">🖨️</div>
+                                    <p class="qr-placeholder-text">QR Code akan ter-generate otomatis di sini setelah konfigurasi disimpan.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="glass-card">
+                                <div class="glass-card-header">
+                                    <h3 class="glass-card-title">Daftar Konfigurasi Aktif</h3>
+                                </div>
+                                <div id="configListContainer" style="max-height:180px; overflow-y:auto; padding-right:4px;">
+                                    <!-- Loaded dynamically by app-logic.js -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. VIEW: OFFICER INSPECTION CHECKLIST (Officer) -->
+                <section class="dash-view" id="view-officer-scan">
+                    <div class="glass-card">
+                        <div class="glass-card-header">
+                            <h3 class="glass-card-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                Simulasi Pemindaian QR Code Lokasi
+                            </h3>
+                        </div>
+                        <div class="config-form-group">
+                            <label>Pindai / Pilih Checkpoint Lapangan yang Dikunjungi</label>
+                            <select class="config-select" id="locSelectOption" onchange="loadInspectionQuestions()">
+                                <!-- Loaded dynamically by app-logic.js -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Loaded dynamic questions -->
+                    <div id="officerQuestionsContainer">
+                        <!-- Loaded dynamically by app-logic.js based on selected location -->
+                    </div>
+
+                    <div style="text-align:right;">
+                        <button class="btn-primary" id="btnOfficerSubmit" style="display:none; padding:12px 36px;" onclick="submitOfficerInspection()">
+                            Kirim Hasil Inspeksi Lapangan ↗
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 4. VIEW: CREATE MANUAL IMPROVEMENT TICKET (GM, CEO, CX HO) -->
+                <section class="dash-view" id="view-create-improvement">
+                    <div class="glass-card" style="max-width:650px; margin: 0 auto;">
+                        <div class="glass-card-header">
+                            <h3 class="glass-card-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                                Buat Usulan Perbaikan / Tiket Manual Keluhan
+                            </h3>
+                        </div>
+                        <form id="manualImprovementForm" onsubmit="saveManualTicket(event)">
+                            <div class="config-form-group">
+                                <label>Judul Masalah / Keluhan</label>
+                                <input type="text" class="config-input" id="impTitle" placeholder="Contoh: AC Lobby Bocor & Menetes" required>
+                            </div>
+                            <div class="config-form-group">
+                                <label>Touchpoint Terkait</label>
+                                <select class="config-select" id="impTouchpoint">
+                                    <option value="product">Product (Fasilitas Fisik / Prasarana)</option>
+                                    <option value="people">People (Pelayanan / Grooming Petugas)</option>
+                                    <option value="process">Process (Antrean / Sistem E-channel)</option>
+                                </select>
+                            </div>
+                            <div class="config-form-group">
+                                <label>Lokasi Kerja Detail</label>
+                                <input type="text" class="config-input" id="impLocation" placeholder="Contoh: Lobby Utama Kantor Wilayah" required>
+                            </div>
+                            <div class="config-form-group">
+                                <label>Deskripsi Temuan & Detail Kejadian</label>
+                                <textarea class="config-textarea" id="impNotes" rows="4" placeholder="Tulis rincian keluhan, dampak operasional, serta usulan perbaikan kerja..." required></textarea>
+                            </div>
+                            <div style="text-align:right; margin-top:16px;">
+                                <button type="submit" class="btn-primary" style="padding:12px 32px;">Kirim Tiket Perbaikan ke Lapangan</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- TICKET DETAIL DIALOG MODAL OVERLAY -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content" style="max-width:850px;" id="modalContent">
+            <button class="modal-close" onclick="closeTicketDetail()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- Loaded dynamically by app-logic.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast container -->
+    <div class="global-notification-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

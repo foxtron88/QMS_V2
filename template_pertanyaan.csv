@@ -1,0 +1,7 @@
+Pilar,Lokasi,Tipe,Pertanyaan
+Product,Lobby Utama,survey,Apakah lantai dalam keadaan bersih dan tidak licin?
+Product,Lobby Utama,survey,Apakah ketersediaan hand sanitizer mencukupi?
+People,Lobby Utama,survey,Apakah petugas keamanan menyapa dengan ramah?
+Process,Toilet Pria,inspeksi,Waktu respons pembersihan setelah dilaporkan kotor
+Product,Toilet Pria,inspeksi,Ketersediaan tisu dan sabun cuci tangan
+User,CS Desk,survey,Bagaimana pengalaman Anda berinteraksi dengan Customer Service?

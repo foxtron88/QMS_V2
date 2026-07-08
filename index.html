@@ -156,47 +156,12 @@
                                     Bangun Konfigurasi Checklist Kualitas
                                 </h3>
                             </div>
-                            <form id="inspectionConfigForm" onsubmit="saveInspectionConfig(event)">
-                                <div class="config-form-group">
-                                    <label>Judul Konfigurasi Inspeksi / Survey</label>
-                                    <input type="text" class="config-input" id="cfgTitle" placeholder="Contoh: Audit Service Level Front Office" required>
-                                </div>
-                                <div class="config-layout" style="gap:16px;">
-                                    <div class="config-form-group">
-                                        <label>Kategori Touchpoint</label>
-                                        <select class="config-select" id="cfgTouchpoint">
-                                            <option value="people">People (Keramahan, Penampilan)</option>
-                                            <option value="process">Process (Kecepatan, Waktu Layanan)</option>
-                                            <option value="product">Product (Fisik Sarana Prasarana, Kebersihan)</option>
-                                        </select>
-                                    </div>
-                                    <div class="config-form-group">
-                                        <label>Area Kerja / Lokasi</label>
-                                        <input type="text" class="config-input" id="cfgArea" placeholder="Contoh: Banking Hall" required>
-                                    </div>
-                                </div>
-                                <div class="config-form-group">
-                                    <label>Journey Checkpoint Detail</label>
-                                    <input type="text" class="config-input" id="cfgCheckpoint" placeholder="Contoh: Meja Customer Service" required>
-                                </div>
-                                <div class="config-form-group">
-                                    <label>Pertanyaan Evaluasi Utama (Mandatory)</label>
-                                    <input type="text" class="config-input" id="cfgQ1" placeholder="Pertanyaan 1" required>
-                                </div>
-                                <div class="config-form-group">
-                                    <label>Pertanyaan Tambahan 2 (Opsional)</label>
-                                    <input type="text" class="config-input" id="cfgQ2" placeholder="Pertanyaan 2">
-                                </div>
-                                <div class="config-form-group">
-                                    <label>Pertanyaan Tambahan 3 (Opsional)</label>
-                                    <input type="text" class="config-input" id="cfgQ3" placeholder="Pertanyaan 3">
-                                </div>
-                                <div class="config-row-checkbox">
-                                    <input type="checkbox" class="config-checkbox" id="cfgMandatory" checked>
-                                    <span style="font-size:12.5px; color:var(--text-sub);">Wajib diisi oleh Officer Lapangan (Mandatory)</span>
-                                </div>
-                                <button type="submit" class="btn-primary" style="width:100%;">Simpan & Terbitkan QR Code Lokasi</button>
-                            </form>
+                            <div class="config-form-group">
+                                <label>Unggah Daftar Pertanyaan (Format .csv)</label>
+                                <p style="font-size:12.5px; color:var(--text-sub); margin-bottom:8px;">Pastikan file memiliki header: <strong>Pilar, Lokasi, Tipe, Pertanyaan</strong></p>
+                                <input type="file" class="config-input" id="csvFileInput" accept=".csv" style="padding:8px;">
+                            </div>
+                            <button class="btn-primary" style="width:100%; margin-top:16px;" onclick="processCSVUpload()">Proses & Simpan Konfigurasi</button>
                         </div>
 
                         <!-- Right QR Code display -->
@@ -240,14 +205,33 @@
                         </div>
                     </div>
 
+                    <!-- Mode Header Container (Survey/Inspeksi) -->
+                    <div id="officerModeHeader" style="margin-bottom: 24px;"></div>
+
                     <!-- Loaded dynamic questions -->
                     <div id="officerQuestionsContainer">
                         <!-- Loaded dynamically by app-logic.js based on selected location -->
                     </div>
 
-                    <div style="text-align:right;">
+                    <!-- Additional inputs for Inspection Mode only -->
+                    <div class="glass-card" id="inspectionInputs" style="display:none; margin-top:20px; border-color:var(--accent-purple);">
+                        <h4 style="margin-bottom:16px;">Parameter Inspeksi Tambahan</h4>
+                        <div class="config-form-group">
+                            <label>Kondisi Operasional</label>
+                            <select class="config-select" id="insCondition">
+                                <option value="normal">Normal</option>
+                                <option value="khusus">Khusus (Event/Puncak)</option>
+                            </select>
+                        </div>
+                        <div class="config-form-group">
+                            <label>Jumlah Sampel (Unit/Orang)</label>
+                            <input type="number" class="config-input" id="insSampleCount" placeholder="Contoh: 5" min="0">
+                        </div>
+                    </div>
+
+                    <div style="text-align:right; margin-top:24px;">
                         <button class="btn-primary" id="btnOfficerSubmit" style="display:none; padding:12px 36px;" onclick="submitOfficerInspection()">
-                            Kirim Hasil Inspeksi Lapangan ↗
+                            Kirim Hasil Lapangan ↗
                         </button>
                     </div>
                 </section>

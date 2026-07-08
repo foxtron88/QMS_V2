@@ -443,59 +443,73 @@ function renderConfigList() {
     });
 }
 
-// Create inspection config
-function saveInspectionConfig(event) {
-    event.preventDefault();
-    
-    const title = document.getElementById("cfgTitle").value;
-    const touchpoint = document.getElementById("cfgTouchpoint").value;
-    const area = document.getElementById("cfgArea").value;
-    const checkpoint = document.getElementById("cfgCheckpoint").value;
-    const q1 = document.getElementById("cfgQ1").value;
-    const q2 = document.getElementById("cfgQ2").value;
-    const q3 = document.getElementById("cfgQ3").value;
-    
-    if (!title || !area || !checkpoint || !q1) {
-        alert("Mohon lengkapi judul, area, checkpoint, dan minimal 1 pertanyaan!");
+// CSV Uploader Config
+function processCSVUpload() {
+    const fileInput = document.getElementById("csvFileInput");
+    const file = fileInput.files[0];
+    if (!file) {
+        alert("Silakan pilih file CSV terlebih dahulu.");
         return;
     }
-    
-    const newId = "config-" + Date.now();
-    const locCode = area.toUpperCase().replace(/\s+/g, '-') + "-" + Math.floor(100 + Math.random() * 900);
-    
-    const newCfg = {
-        id: newId,
-        title: title,
-        type: "inspection",
-        touchpoint: touchpoint,
-        area: area,
-        checkpoint: checkpoint,
-        mandatory: true,
-        questions: [
-            { id: "q1", text: q1, type: touchpoint === "process" ? "time" : "single" }
-        ],
-        locationCode: locCode
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const text = e.target.result;
+        const rows = text.split('\n');
+        if (rows.length < 2) {
+            alert("File CSV kosong atau tidak valid.");
+            return;
+        }
+        
+        let tempConfigs = {};
+        
+        for (let i = 1; i < rows.length; i++) {
+            const line = rows[i].trim();
+            if (!line) continue;
+            
+            // Simple comma split, assuming no commas inside the question text for this prototype
+            const cols = line.split(','); 
+            if (cols.length >= 4) {
+                const pilar = cols[0].trim().toLowerCase();
+                const lokasi = cols[1].trim();
+                const tipe = cols[2].trim().toLowerCase(); // survey / inspeksi
+                const pertanyaan = cols.slice(3).join(',').trim().replace(/^"|"$/g, '');
+
+                if (!lokasi || !pertanyaan) continue;
+                
+                const groupKey = `${lokasi}_${tipe}`;
+                if (!tempConfigs[groupKey]) {
+                    tempConfigs[groupKey] = {
+                        id: "config-" + Date.now() + "-" + i,
+                        title: `Form ${tipe.toUpperCase()} - ${lokasi}`,
+                        type: tipe, // "survey" or "inspeksi"
+                        touchpoint: pilar || "product",
+                        area: lokasi,
+                        checkpoint: "Umum",
+                        mandatory: true,
+                        questions: [],
+                        locationCode: lokasi.toUpperCase().replace(/\s+/g, '-') + "-" + Math.floor(100 + Math.random() * 900)
+                    };
+                }
+                
+                tempConfigs[groupKey].questions.push({
+                    id: "q" + Date.now() + "-" + i,
+                    text: pertanyaan,
+                    type: tipe === "survey" ? "survey_choice" : "single" // for inspection
+                });
+            }
+        }
+        
+        // Push grouped configs
+        Object.values(tempConfigs).forEach(cfg => configs.push(cfg));
+        saveState();
+        
+        fileInput.value = ""; // reset
+        renderConfigList();
+        renderScanSelect(); // Update officer dropdown
+        showToast("Upload Berhasil", `Berhasil mengunggah ${Object.keys(tempConfigs).length} lokasi/tipe dari CSV!`);
     };
-    
-    if (q2) newCfg.questions.push({ id: "q2", text: q2, type: touchpoint === "process" ? "time" : "single" });
-    if (q3) newCfg.questions.push({ id: "q3", text: q3, type: touchpoint === "process" ? "time" : "single" });
-    
-    configs.push(newCfg);
-    saveState();
-    
-    // Clear forms
-    document.getElementById("cfgTitle").value = "";
-    document.getElementById("cfgArea").value = "";
-    document.getElementById("cfgCheckpoint").value = "";
-    document.getElementById("cfgQ1").value = "";
-    document.getElementById("cfgQ2").value = "";
-    document.getElementById("cfgQ3").value = "";
-    
-    renderConfigList();
-    
-    // Generate QR visual mockup
-    generateQRMockup(newCfg);
-    showToast("Konfigurasi Berhasil", "Sistem berhasil menambahkan konfigurasi dan meng-generate QR Code lokasi!");
+    reader.readAsText(file);
 }
 
 function deleteConfig(cfgId) {
@@ -504,41 +518,6 @@ function deleteConfig(cfgId) {
         saveState();
         renderConfigList();
     }
-}
-
-// Generate Mock QR Code image inside configuration view
-function generateQRMockup(cfg) {
-    const container = document.getElementById("qrMockupArea");
-    if (!container) return;
-    
-    const qrUrl = `${location.protocol}//${location.host}${location.pathname}?qr=${cfg.locationCode}`;
-    
-    container.innerHTML = `
-        <div class="qr-box">
-            <svg width="150" height="150" viewBox="0 0 100 100" fill="black">
-                <!-- Outer borders for QR structure -->
-                <rect x="0" y="0" width="30" height="30" fill="none" stroke="black" stroke-width="6"/>
-                <rect x="70" y="0" width="30" height="30" fill="none" stroke="black" stroke-width="6"/>
-                <rect x="0" y="70" width="30" height="30" fill="none" stroke="black" stroke-width="6"/>
-                
-                <rect x="10" y="10" width="10" height="10"/>
-                <rect x="80" y="10" width="10" height="10"/>
-                <rect x="10" y="80" width="10" height="10"/>
-                
-                <!-- Random QR grids -->
-                <rect x="40" y="5" width="8" height="20"/>
-                <rect x="55" y="10" width="12" height="8"/>
-                <rect x="35" y="45" width="20" height="10"/>
-                <rect x="60" y="60" width="15" height="15"/>
-                <rect x="80" y="40" width="10" height="25"/>
-                <rect x="15" y="45" width="10" height="15"/>
-                <rect x="45" y="80" width="15" height="10"/>
-            </svg>
-        </div>
-        <div style="font-size:12px; font-weight:700; color:var(--text-main); margin-bottom:4px;">${cfg.title}</div>
-        <div class="qr-url-display">${qrUrl}</div>
-        <button class="btn-action-table" style="margin-top:12px; background:var(--role-officer);" onclick="simulateQRLink('${cfg.locationCode}')">Mulai Uji Inspeksi Loker ini</button>
-    `;
 }
 
 // Trigger simulated QR link click
@@ -570,15 +549,18 @@ function renderScanSelect() {
     });
 }
 
-// Load dynamic inspection checklist for officer
 function loadInspectionQuestions() {
     const locCode = document.getElementById("locSelectOption").value;
     const questionsContainer = document.getElementById("officerQuestionsContainer");
     const submitBtn = document.getElementById("btnOfficerSubmit");
+    const inspectInputs = document.getElementById("inspectionInputs");
+    const modeHeader = document.getElementById("officerModeHeader");
     
     if (!locCode) {
         questionsContainer.innerHTML = `<div style="text-align:center; color:var(--text-dim); padding:40px;">Pilih lokasi scan QR terlebih dahulu untuk memuat pertanyaan.</div>`;
         submitBtn.style.display = "none";
+        inspectInputs.style.display = "none";
+        modeHeader.innerHTML = "";
         return;
     }
     
@@ -588,22 +570,20 @@ function loadInspectionQuestions() {
     submitBtn.style.display = "inline-flex";
     questionsContainer.innerHTML = "";
     
-    // Show location card
-    const header = document.createElement("div");
-    header.className = "glass-card inspect-location-card";
-    header.innerHTML = `
-        <div class="inspect-location-info">
-            <div>
-                <span class="badge-touchpoint ${cfg.touchpoint}" style="margin-bottom:6px;">${cfg.touchpoint.toUpperCase()}</span>
-                <h3 class="inspect-location-name">${cfg.title}</h3>
-                <p style="font-size:12px; color:var(--text-sub); margin-top:2px;">Area: ${cfg.area} | Checkpoint: ${cfg.checkpoint}</p>
-            </div>
-            <div style="font-family:var(--font-mono); font-size:12px; color:var(--text-dim);">LOKASI: ${cfg.locationCode}</div>
-        </div>
-    `;
-    questionsContainer.appendChild(header);
-    
-    // Add dynamic questions
+    if(cfg.type === "inspeksi") {
+        inspectInputs.style.display = "block";
+        submitBtn.disabled = true; // Wait for 5 laps
+        submitBtn.textContent = "Kirim Hasil Inspeksi Lapangan (Butuh 5 Lap)";
+        submitBtn.style.opacity = "0.5";
+        modeHeader.innerHTML = `<h2 style="color:var(--accent-purple); margin:0;">MODE: INSPEKSI FASILITAS</h2><p style="color:var(--text-sub); margin-top:4px;">Area: ${cfg.area}</p>`;
+    } else {
+        inspectInputs.style.display = "none";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Kirim Hasil Survey ↗";
+        submitBtn.style.opacity = "1";
+        modeHeader.innerHTML = `<h2 style="color:var(--accent-blue); margin:0;">MODE: SURVEY LAYANAN</h2><p style="color:var(--text-sub); margin-top:4px;">Area: ${cfg.area}</p>`;
+    }
+
     cfg.questions.forEach((q, index) => {
         const qCard = document.createElement("div");
         qCard.className = "inspect-question-card";
@@ -611,25 +591,9 @@ function loadInspectionQuestions() {
         
         let answerControls = "";
         
-        if (cfg.touchpoint === "process") {
-            // Process Touchpoint logic: normal/special state, sampel, timer, image uploads
+        if (cfg.type === "inspeksi") {
             answerControls = `
-                <div class="config-layout" style="margin-bottom:12px;">
-                    <div class="config-form-group">
-                        <label>Kondisi Operasional</label>
-                        <select class="config-select select-opt-condition">
-                            <option value="normal">Normal</option>
-                            <option value="khusus">Kondisi Khusus / Peak Hours</option>
-                        </select>
-                    </div>
-                    <div class="config-form-group">
-                        <label>Jumlah Sampel yang Diamati</label>
-                        <input type="number" class="config-input input-opt-samples" value="5" min="1">
-                    </div>
-                </div>
-                
                 <div class="process-controls">
-                    <!-- TIMER BOX -->
                     <div class="timer-box">
                         <div class="timer-display" id="timerDisp_${q.id}">00:00.00</div>
                         <div class="timer-btn-row">
@@ -642,30 +606,17 @@ function loadInspectionQuestions() {
                             <div style="color:var(--text-dim); text-align:center;">Belum ada pengukuran lap.</div>
                         </div>
                     </div>
-                    
-                    <!-- PHOTO UPLOADER SIMULATOR -->
-                    <div>
-                        <div class="image-uploader-simulator" onclick="triggerMockPhotoUpload()">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--role-officer);"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                            <span style="font-size:12px; font-weight:700;">Simulasi Unggah Foto Pendukung</span>
-                            <span style="font-size:10px; color:var(--text-dim);">Klik untuk unggah foto (Maks 5 foto - auto-compress)</span>
-                        </div>
-                        <div class="uploaded-thumbs-row" id="photoThumbsArea"></div>
-                    </div>
                 </div>
-                
-                <textarea class="shopper-notes-textarea" placeholder="Input shopper notes / deskripsi detail aktivitas pengamatan..."></textarea>
             `;
         } else {
-            // People or Product Touchpoint: Pembobotan Ya (100), Tidak Catatan (50), Tidak (0), N/A
             answerControls = `
                 <div class="scoring-options">
                     <button type="button" class="scoring-btn" data-val="100" onclick="selectQuestionScore(this)">Ya (100)</button>
-                    <button type="button" class="scoring-btn" data-val="50" onclick="selectQuestionScore(this)">Ya dengan Catatan (50)</button>
+                    <button type="button" class="scoring-btn" data-val="50" onclick="selectQuestionScore(this, true)">Tidak dgn Catatan (50)</button>
                     <button type="button" class="scoring-btn" data-val="0" onclick="selectQuestionScore(this)">Tidak (0)</button>
-                    <button type="button" class="scoring-btn" data-val="na" onclick="selectQuestionScore(this)">Tidak Applicable (N/A)</button>
+                    <button type="button" class="scoring-btn" data-val="na" onclick="selectQuestionScore(this)">N/A (Null)</button>
                 </div>
-                <textarea class="shopper-notes-textarea" placeholder="Tambahkan catatan shopper notes jika menjawab Tidak atau dengan Catatan..."></textarea>
+                <textarea class="shopper-notes-textarea" style="display:none;" placeholder="Tambahkan catatan wajib karena Anda memilih Tidak dengan Catatan..."></textarea>
             `;
         }
         
@@ -673,36 +624,36 @@ function loadInspectionQuestions() {
             <div class="question-text">${index + 1}. ${q.text}</div>
             ${answerControls}
         `;
-        
         questionsContainer.appendChild(qCard);
     });
 }
 
-// Scoring selector handler
-function selectQuestionScore(btn) {
+function selectQuestionScore(btn, requireNote = false) {
     const parent = btn.parentElement;
     parent.querySelectorAll(".scoring-btn").forEach(el => el.classList.remove("selected"));
     btn.classList.add("selected");
+    
+    const textarea = parent.parentElement.querySelector(".shopper-notes-textarea");
+    if(textarea) {
+        if(requireNote) {
+            textarea.style.display = "block";
+        } else {
+            textarea.style.display = "none";
+            textarea.value = "";
+        }
+    }
 }
 
-// Timer Functions for Process touchpoint
 function startTimer(qid) {
     if (currentTimer) return;
-    
     const display = document.getElementById(`timerDisp_${qid}`);
     let startTime = Date.now() - timerSeconds * 10;
-    
     currentTimer = setInterval(() => {
         timerSeconds = Math.floor((Date.now() - startTime) / 10);
-        
         let centiseconds = timerSeconds % 100;
         let seconds = Math.floor(timerSeconds / 100) % 60;
         let minutes = Math.floor(timerSeconds / 6000);
-        
-        display.textContent = 
-            (minutes < 10 ? "0" + minutes : minutes) + ":" + 
-            (seconds < 10 ? "0" + seconds : seconds) + "." + 
-            (centiseconds < 10 ? "0" + centiseconds : centiseconds);
+        display.textContent = (minutes < 10 ? "0" + minutes : minutes) + ":" + (seconds < 10 ? "0" + seconds : seconds) + "." + (centiseconds < 10 ? "0" + centiseconds : centiseconds);
     }, 10);
 }
 
@@ -724,9 +675,17 @@ function lapTimer(qid) {
     item.className = "lap-item";
     item.innerHTML = `<span>Lap ${timerLaps.length}</span> <span>${lapTimeStr}</span>`;
     container.appendChild(item);
-    
-    // Auto scroll laps container to bottom
     container.scrollTop = container.scrollHeight;
+    
+    // Check validation constraint for 5 Laps minimum on Inspection mode
+    if(timerLaps.length >= 5) {
+        const btn = document.getElementById("btnOfficerSubmit");
+        if(btn) {
+            btn.disabled = false;
+            btn.textContent = "Kirim Hasil Inspeksi Lapangan ↗";
+            btn.style.opacity = "1";
+        }
+    }
 }
 
 function resetTimer(qid) {
@@ -735,61 +694,15 @@ function resetTimer(qid) {
     timerLaps = [];
     document.getElementById(`timerDisp_${qid}`).textContent = "00:00.00";
     document.getElementById(`lapsContainer_${qid}`).innerHTML = `<div style="color:var(--text-dim); text-align:center;">Belum ada pengukuran lap.</div>`;
-}
-
-// Mock Photo Upload Compressor Simulator
-function triggerMockPhotoUpload() {
-    if (currentUploadedImages.length >= 5) {
-        alert("Maksimal 5 foto bukti yang diperbolehkan!");
-        return;
+    
+    const btn = document.getElementById("btnOfficerSubmit");
+    if(btn) {
+        btn.disabled = true;
+        btn.textContent = "Kirim Hasil Inspeksi Lapangan (Butuh 5 Lap)";
+        btn.style.opacity = "0.5";
     }
-    
-    // Simulate photo upload by generating a dummy color canvas image with timestamp
-    const canvas = document.createElement("canvas");
-    canvas.width = 150;
-    canvas.height = 150;
-    const ctx = canvas.getContext("2d");
-    
-    // Random bg colors
-    const colors = ["#4f46e5", "#06b6d4", "#ec4899", "#f59e0b", "#a855f7"];
-    const randomCol = colors[Math.floor(Math.random() * colors.length)];
-    ctx.fillStyle = randomCol;
-    ctx.fillRect(0,0,150,150);
-    
-    // Text watermark
-    ctx.fillStyle = "white";
-    ctx.font = "bold 12px sans-serif";
-    ctx.fillText("QMS INSPECT FOTO", 10, 30);
-    ctx.font = "9px sans-serif";
-    ctx.fillText(new Date().toLocaleTimeString(), 10, 50);
-    ctx.fillText("Compressed Base64", 10, 70);
-    
-    const imgDataUrl = canvas.toDataURL("image/jpeg", 0.7); // 70% quality compression simulation
-    currentUploadedImages.push(imgDataUrl);
-    
-    renderUploadedThumbnails();
 }
 
-function renderUploadedThumbnails() {
-    const area = document.getElementById("photoThumbsArea");
-    if (!area) return;
-    
-    area.innerHTML = "";
-    currentUploadedImages.forEach((imgSrc, index) => {
-        const thumb = document.createElement("div");
-        thumb.className = "uploaded-thumb";
-        thumb.style.backgroundImage = `url(${imgSrc})`;
-        thumb.innerHTML = `<button type="button" class="uploaded-thumb-remove" onclick="removeUploadedPhoto(${index})">×</button>`;
-        area.appendChild(thumb);
-    });
-}
-
-function removeUploadedPhoto(index) {
-    currentUploadedImages.splice(index, 1);
-    renderUploadedThumbnails();
-}
-
-// Submit Inspection Checklist & trigger Under-perform evaluations
 function submitOfficerInspection() {
     const locCode = document.getElementById("locSelectOption").value;
     if (!locCode) return;
@@ -803,57 +716,57 @@ function submitOfficerInspection() {
     
     const questionCards = document.querySelectorAll(".inspect-question-card");
     
-    if (cfg.touchpoint === "process") {
-        // Evaluate process metrics: normal/special state, lap counts
-        const condition = document.querySelector(".select-opt-condition").value;
-        const samples = document.querySelector(".input-opt-samples").value;
-        const notes = document.querySelector(".shopper-notes-textarea").value;
+    if (cfg.type === "inspeksi") {
+        const condition = document.getElementById("insCondition").value;
+        const samples = document.getElementById("insSampleCount").value;
         
-        // SLA breach indicator if lap measurement is very slow (> 10 seconds per process sample)
+        if(!samples) { alert("Masukkan jumlah sampel!"); return; }
+        if(timerLaps.length < 5) { alert("Minimal 5 putaran waktu (lap)!"); return; }
+
         let totalTimeSec = timerSeconds / 100;
         let averageTime = timerLaps.length > 0 ? (totalTimeSec / timerLaps.length) : totalTimeSec;
         
-        // Standard threshold speed is 8 seconds. If average lap exceeds 8 seconds -> under perform
-        const threshold = 8.0;
+        const threshold = 8.0; // Example threshold
         const score = averageTime > threshold ? 40 : 100;
         scores.push(score);
         
-        combinedNotes = `Kondisi: ${condition.toUpperCase()} | Sampel: ${samples} | Rata-rata waktu: ${averageTime.toFixed(2)} detik. Laps: [${timerLaps.join(', ')}]. Catatan: ${notes}`;
-        
+        combinedNotes = `Kondisi: ${condition.toUpperCase()} | Sampel: ${samples} | Rata-rata waktu: ${averageTime.toFixed(2)} detik. Laps: [${timerLaps.join(', ')}].`;
         if (score < 70) isUnderPerform = true;
+        
     } else {
-        // Evaluate People / Product scoring inputs
+        // Survey Mode
         let valid = true;
         
         questionCards.forEach(card => {
             const selectedBtn = card.querySelector(".scoring-btn.selected");
-            const notesText = card.querySelector(".shopper-notes-textarea").value;
+            const textarea = card.querySelector(".shopper-notes-textarea");
             
-            if (!selectedBtn) {
-                valid = false;
-                return;
-            }
+            if (!selectedBtn) { valid = false; return; }
             
             const val = selectedBtn.getAttribute("data-val");
             if (val !== "na") {
                 scores.push(parseInt(val));
-                if (parseInt(val) < 70) {
-                    isUnderPerform = true;
-                }
+                if (parseInt(val) < 70) isUnderPerform = true;
             }
             
-            if (notesText) {
-                combinedNotes += (combinedNotes ? " | " : "") + notesText;
+            if (val === "50" && !textarea.value.trim()) {
+                alert("Wajib menyertakan catatan jika memilih 'Tidak dengan Catatan'");
+                valid = false;
+                return;
+            }
+            
+            if (textarea && textarea.value.trim()) {
+                combinedNotes += (combinedNotes ? " | " : "") + textarea.value.trim();
             }
         });
         
         if (!valid) {
-            alert("Harap jawab semua pertanyaan kuesioner!");
+            alert("Harap lengkapi semua pertanyaan dan catatan wajib!");
             return;
         }
     }
     
-    // Calculate final score average
+    // Calculate final score average (ignoring NA because NA is not pushed to scores array)
     const finalScore = scores.length > 0 ? Math.round(scores.reduce((a,b) => a+b, 0) / scores.length) : 100;
     
     // Save tickets if under perform

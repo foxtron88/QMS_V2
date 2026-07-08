@@ -258,8 +258,12 @@ function changeUserRole(role) {
     
     // Show/Hide Buat Pertanyaan button on Home Page based on role
     const btnHome = document.getElementById("btnHomeBuatPertanyaan");
+    const btnDash = document.getElementById("btnDashboardBuatPertanyaan");
     if(btnHome) {
         btnHome.style.display = role === "supervisor" ? "inline-block" : "none";
+    }
+    if(btnDash) {
+        btnDash.style.display = role === "supervisor" ? "inline-block" : "none";
     }
     
     // Automatically switch to dashboard on role change
@@ -425,27 +429,54 @@ function renderTicketTables() {
     });
 }
 
-// Render Config list inside Admin panel
+// Render Config list inside Admin panel and Dashboard
 function renderConfigList() {
     const listDiv = document.getElementById("configListContainer");
-    if (!listDiv) return;
+    const dashTable = document.getElementById("dashboardConfigTableBody");
     
-    listDiv.innerHTML = "";
+    if (listDiv) listDiv.innerHTML = "";
+    if (dashTable) dashTable.innerHTML = "";
+    
+    if(configs.length === 0 && dashTable) {
+        dashTable.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-dim);">Belum ada konfigurasi pertanyaan aktif.</td></tr>`;
+    }
     
     configs.forEach(cfg => {
-        const item = document.createElement("div");
-        item.style.cssText = "background:rgba(255,255,255,0.015); border:1px solid var(--border-subtle); border-radius:10px; padding:12px 16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;";
-        item.innerHTML = `
-            <div>
-                <h4 style="font-size:14px; margin-bottom:4px;">${cfg.title}</h4>
-                <p style="font-size:11px; color:var(--text-dim);">Touchpoint: ${cfg.touchpoint.toUpperCase()} | Lokasi: ${cfg.area} - ${cfg.checkpoint}</p>
-            </div>
-            <div style="display:flex; gap:8px;">
-                <button class="btn-action-table" style="background:var(--role-officer);" onclick="simulateQRLink('${cfg.locationCode}')">QR Link</button>
-                <button class="btn-reset-data" style="padding:4px 8px;" onclick="deleteConfig('${cfg.id}')">Hapus</button>
-            </div>
-        `;
-        listDiv.appendChild(item);
+        // Render in config sidebar
+        if (listDiv) {
+            const item = document.createElement("div");
+            item.style.cssText = "background:rgba(255,255,255,0.015); border:1px solid var(--border-subtle); border-radius:10px; padding:12px 16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;";
+            item.innerHTML = `
+                <div>
+                    <h4 style="font-size:14px; margin-bottom:4px;">${cfg.title}</h4>
+                    <p style="font-size:11px; color:var(--text-dim);">Touchpoint: ${cfg.touchpoint.toUpperCase()} | Lokasi: ${cfg.area} - ${cfg.checkpoint}</p>
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn-action-table" style="background:var(--role-officer);" onclick="simulateQRLink('${cfg.locationCode}')">QR Link</button>
+                    <button class="btn-reset-data" style="padding:4px 8px;" onclick="deleteConfig('${cfg.id}')">Hapus</button>
+                </div>
+            `;
+            listDiv.appendChild(item);
+        }
+        
+        // Render in Dashboard Table
+        if (dashTable) {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td><strong>${cfg.title}</strong><div style="font-size:11px; color:var(--text-dim); margin-top:4px;">ID: ${cfg.locationCode}</div></td>
+                <td>${cfg.area} <span style="color:var(--text-dim);">(${cfg.checkpoint})</span></td>
+                <td><span class="badge-status open" style="background:rgba(255,255,255,0.1); color:white;">${cfg.type.toUpperCase()}</span></td>
+                <td><span class="badge-touchpoint ${cfg.touchpoint.toLowerCase()}">${cfg.touchpoint.toUpperCase()}</span></td>
+                <td>${cfg.questions.length} Soal</td>
+                <td>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn-action-table" style="background:var(--role-officer);" onclick="simulateQRLink('${cfg.locationCode}')">QR</button>
+                        <button class="btn-action-table" style="background:var(--accent-red);" onclick="deleteConfig('${cfg.id}')">Hapus</button>
+                    </div>
+                </td>
+            `;
+            dashTable.appendChild(tr);
+        }
     });
 }
 
@@ -535,11 +566,6 @@ function previewManualConfig() {
             type: qType,
             mandatory: qMandatory
         });
-    }
-    
-    if(parsedQuestions.length === 0) {
-        alert("Mohon tambahkan minimal 1 pertanyaan!");
-        return;
     }
     
     const locCode = area.toUpperCase().replace(/\s+/g, '-') + "-" + Math.floor(100 + Math.random() * 900);

@@ -91,7 +91,8 @@ const DEFAULT_TICKETS = [
 ];
 
 // Load states or initialize
-let configs = JSON.parse(localStorage.getItem("qms_configs")) || DEFAULT_CONFIGS;
+let baseConfigs = (typeof defaultMasterData !== 'undefined') ? defaultMasterData : DEFAULT_CONFIGS;
+let configs = JSON.parse(localStorage.getItem("qms_configs")) || baseConfigs;
 let tickets = JSON.parse(localStorage.getItem("qms_tickets")) || DEFAULT_TICKETS;
 let currentRole = localStorage.getItem("qms_current_role") || "supervisor"; // admin = supervisor
 

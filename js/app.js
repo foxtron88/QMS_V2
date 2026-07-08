@@ -443,73 +443,160 @@ function renderConfigList() {
     });
 }
 
-// CSV Uploader Config
-function processCSVUpload() {
-    const fileInput = document.getElementById("csvFileInput");
-    const file = fileInput.files[0];
-    if (!file) {
-        alert("Silakan pilih file CSV terlebih dahulu.");
+// Manual Dynamic Config Variables
+let additionalQuestionCount = 0;
+let tempManualConfig = null;
+
+function addAdditionalQuestionField() {
+    additionalQuestionCount++;
+    const container = document.getElementById("additionalQuestionsContainer");
+    
+    const block = document.createElement("div");
+    block.className = "glass-card";
+    block.style.padding = "12px";
+    block.style.background = "rgba(0,0,0,0.15)";
+    block.id = `addQ_${additionalQuestionCount}`;
+    
+    block.innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <h5 style="margin:0; color:var(--text-main);">Pertanyaan ${additionalQuestionCount}</h5>
+            <button class="btn-action-table" style="background:var(--accent-red); padding:4px 8px; font-size:10px;" onclick="removeAdditionalQuestionField('${block.id}')">Hapus</button>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="config-form-group" style="grid-column: span 2;">
+                <label>Question Title</label>
+                <input type="text" class="config-input dyn-title" placeholder="Masukkan teks pertanyaan...">
+            </div>
+            <div class="config-form-group">
+                <label>Question Type</label>
+                <select class="config-select dyn-type">
+                    <option value="single">Single Choice</option>
+                    <option value="multiple">Multiple Choice</option>
+                    <option value="numeric">Numeric</option>
+                    <option value="percentage">Percentage</option>
+                    <option value="description">Description</option>
+                    <option value="time">Time</option>
+                </select>
+            </div>
+            <div class="config-form-group">
+                <label>Mandatory Answer</label>
+                <select class="config-select dyn-mandatory">
+                    <option value="yes">Yes (Wajib diisi)</option>
+                    <option value="no">No (Boleh kosong)</option>
+                </select>
+            </div>
+        </div>
+    `;
+    container.appendChild(block);
+}
+
+function removeAdditionalQuestionField(id) {
+    const el = document.getElementById(id);
+    if(el) el.remove();
+}
+
+function previewManualConfig() {
+    const title = document.getElementById("mqTitle").value;
+    const type = document.getElementById("mqType").value;
+    const member = document.getElementById("mqMember").value;
+    const area = document.getElementById("mqArea").value;
+    const journey = document.getElementById("mqJourney").value;
+    const checkPoint = document.getElementById("mqCheckPoint").value;
+    const touchPoint = document.getElementById("mqTouchPoint").value;
+    
+    if(!title || !area || !journey || !checkPoint) {
+        alert("Harap isi semua Master Settings (Title, Area, Journey, Check Point)!");
         return;
     }
-
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        const text = e.target.result;
-        const rows = text.split('\n');
-        if (rows.length < 2) {
-            alert("File CSV kosong atau tidak valid.");
+    
+    // Gather dynamic questions
+    const dynamicBlocks = document.querySelectorAll("#additionalQuestionsContainer .glass-card");
+    let parsedQuestions = [];
+    
+    for(let block of dynamicBlocks) {
+        const qTitle = block.querySelector(".dyn-title").value;
+        const qType = block.querySelector(".dyn-type").value;
+        const qMandatory = block.querySelector(".dyn-mandatory").value === "yes";
+        
+        if(!qTitle) {
+            alert("Harap isi teks pada semua Pertanyaan Tambahan!");
             return;
         }
         
-        let tempConfigs = {};
-        
-        for (let i = 1; i < rows.length; i++) {
-            const line = rows[i].trim();
-            if (!line) continue;
-            
-            // Simple comma split, assuming no commas inside the question text for this prototype
-            const cols = line.split(','); 
-            if (cols.length >= 4) {
-                const pilar = cols[0].trim().toLowerCase();
-                const lokasi = cols[1].trim();
-                const tipe = cols[2].trim().toLowerCase(); // survey / inspeksi
-                const pertanyaan = cols.slice(3).join(',').trim().replace(/^"|"$/g, '');
-
-                if (!lokasi || !pertanyaan) continue;
-                
-                const groupKey = `${lokasi}_${tipe}`;
-                if (!tempConfigs[groupKey]) {
-                    tempConfigs[groupKey] = {
-                        id: "config-" + Date.now() + "-" + i,
-                        title: `Form ${tipe.toUpperCase()} - ${lokasi}`,
-                        type: tipe, // "survey" or "inspeksi"
-                        touchpoint: pilar || "product",
-                        area: lokasi,
-                        checkpoint: "Umum",
-                        mandatory: true,
-                        questions: [],
-                        locationCode: lokasi.toUpperCase().replace(/\s+/g, '-') + "-" + Math.floor(100 + Math.random() * 900)
-                    };
-                }
-                
-                tempConfigs[groupKey].questions.push({
-                    id: "q" + Date.now() + "-" + i,
-                    text: pertanyaan,
-                    type: tipe === "survey" ? "survey_choice" : "single" // for inspection
-                });
-            }
-        }
-        
-        // Push grouped configs
-        Object.values(tempConfigs).forEach(cfg => configs.push(cfg));
-        saveState();
-        
-        fileInput.value = ""; // reset
-        renderConfigList();
-        renderScanSelect(); // Update officer dropdown
-        showToast("Upload Berhasil", `Berhasil mengunggah ${Object.keys(tempConfigs).length} lokasi/tipe dari CSV!`);
+        parsedQuestions.push({
+            id: "q_" + Date.now() + Math.random().toString(36).substr(2, 5),
+            text: qTitle,
+            type: qType,
+            mandatory: qMandatory
+        });
+    }
+    
+    if(parsedQuestions.length === 0) {
+        alert("Mohon tambahkan minimal 1 pertanyaan!");
+        return;
+    }
+    
+    const locCode = area.toUpperCase().replace(/\s+/g, '-') + "-" + Math.floor(100 + Math.random() * 900);
+    
+    tempManualConfig = {
+        id: "config-" + Date.now(),
+        title: title,
+        type: type,
+        member: member,
+        area: area,
+        journey: journey,
+        checkpoint: checkPoint,
+        touchpoint: touchPoint,
+        mandatory: true,
+        locationCode: locCode,
+        questions: parsedQuestions
     };
-    reader.readAsText(file);
+    
+    // Render to modal
+    const reviewArea = document.getElementById("reviewContentArea");
+    let qHtml = tempManualConfig.questions.map((q, i) => `<li><strong>Q${i+1}:</strong> ${q.text} <br><span style="font-size:11px; color:var(--text-dim);">(Type: ${q.type} | Mandatory: ${q.mandatory})</span></li>`).join("");
+    
+    reviewArea.innerHTML = `
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div><strong>Title:</strong> ${tempManualConfig.title}</div>
+            <div><strong>Type:</strong> ${tempManualConfig.type.toUpperCase()}</div>
+            <div><strong>Member:</strong> ${tempManualConfig.member}</div>
+            <div><strong>Touch Point:</strong> ${tempManualConfig.touchpoint.toUpperCase()}</div>
+            <div><strong>Area:</strong> ${tempManualConfig.area}</div>
+            <div><strong>Journey:</strong> ${tempManualConfig.journey}</div>
+            <div style="grid-column:span 2;"><strong>Check Point:</strong> ${tempManualConfig.checkpoint}</div>
+        </div>
+        <h4 style="margin-top:16px; margin-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:4px;">Questions (${tempManualConfig.questions.length}):</h4>
+        <ul style="margin:0; padding-left:20px;">
+            ${qHtml}
+        </ul>
+    `;
+    
+    document.getElementById("modalReviewOverlay").classList.add("active");
+}
+
+function closeReviewModal() {
+    document.getElementById("modalReviewOverlay").classList.remove("active");
+}
+
+function commitManualConfig() {
+    if(!tempManualConfig) return;
+    
+    configs.push(tempManualConfig);
+    saveState();
+    
+    // Reset Form
+    document.getElementById("mqTitle").value = "";
+    document.getElementById("mqArea").value = "";
+    document.getElementById("mqJourney").value = "";
+    document.getElementById("mqCheckPoint").value = "";
+    document.getElementById("additionalQuestionsContainer").innerHTML = "";
+    additionalQuestionCount = 0;
+    
+    closeReviewModal();
+    renderConfigList();
+    renderScanSelect(); // Update officer dropdown
+    showToast("Berhasil Disimpan", "Manajemen Pertanyaan baru berhasil direkam sistem.");
 }
 
 function deleteConfig(cfgId) {
@@ -591,7 +678,21 @@ function loadInspectionQuestions() {
         
         let answerControls = "";
         
-        if (cfg.type === "inspeksi") {
+        if (q.type === "numeric") {
+            answerControls = `<input type="number" class="config-input scoring-input" placeholder="Masukkan angka...">`;
+        } else if (q.type === "percentage") {
+            answerControls = `<div style="display:flex; align-items:center;"><input type="number" class="config-input scoring-input" placeholder="0-100" min="0" max="100" style="width:120px;"><span style="margin-left:8px; color:var(--text-dim); font-weight:bold;">%</span></div>`;
+        } else if (q.type === "description") {
+            answerControls = `<textarea class="shopper-notes-textarea scoring-input" placeholder="Masukkan deskripsi detail..."></textarea>`;
+        } else if (q.type === "multiple") {
+            answerControls = `
+                <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:8px;">
+                    <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" class="scoring-input" value="A"> Opsi A</label>
+                    <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" class="scoring-input" value="B"> Opsi B</label>
+                    <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" class="scoring-input" value="C"> Opsi C</label>
+                </div>
+            `;
+        } else if (q.type === "time") {
             answerControls = `
                 <div class="process-controls">
                     <div class="timer-box">
@@ -609,6 +710,7 @@ function loadInspectionQuestions() {
                 </div>
             `;
         } else {
+            // Default / single choice
             answerControls = `
                 <div class="scoring-options">
                     <button type="button" class="scoring-btn" data-val="100" onclick="selectQuestionScore(this)">Ya (100)</button>
@@ -620,8 +722,11 @@ function loadInspectionQuestions() {
             `;
         }
         
+        let reqMark = q.mandatory ? `<span style="color:var(--accent-red); margin-left:4px;" title="Wajib diisi">*</span>` : "";
+        let typeBadge = `<span style="font-size:10px; padding:2px 6px; background:rgba(255,255,255,0.1); border-radius:4px; margin-left:8px; vertical-align:middle;">${q.type.toUpperCase()}</span>`;
+        
         qCard.innerHTML = `
-            <div class="question-text">${index + 1}. ${q.text}</div>
+            <div class="question-text" style="display:flex; align-items:center;">${index + 1}. ${q.text} ${reqMark} ${typeBadge}</div>
             ${answerControls}
         `;
         questionsContainer.appendChild(qCard);

@@ -256,17 +256,6 @@ function changeUserRole(role) {
     
     // Show/Hide sidebar links according to role
     renderSidebarNavLinks();
-    
-    // Show/Hide Buat Pertanyaan button on Home Page based on role
-    const btnHome = document.getElementById("btnHomeBuatPertanyaan");
-    const btnDash = document.getElementById("btnDashboardBuatPertanyaan");
-    if(btnHome) {
-        btnHome.style.display = role === "supervisor" ? "inline-block" : "none";
-    }
-    if(btnDash) {
-        btnDash.style.display = role === "supervisor" ? "inline-block" : "none";
-    }
-    
     // Automatically switch to dashboard on role change
     switchView("dashboard");
     showToast("Role Berubah", `Anda sekarang melihat aplikasi sebagai ${nameMap[role]}.`);
@@ -289,6 +278,14 @@ function renderSidebarNavLinks() {
         <a href="#" class="nav-link ${activeView === 'config' ? 'active' : ''}" onclick="switchView('config')">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
             <span>Buat Pertanyaan</span>
+        </a>
+        <a href="#" class="nav-link ${activeView === 'survey' ? 'active' : ''}" onclick="switchView('survey')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <span>Survey</span>
+        </a>
+        <a href="#" class="nav-link ${activeView === 'officer-scan' ? 'active' : ''}" onclick="switchView('officer-scan')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>Scan QR Inspeksi</span>
         </a>`;
     } else if (currentRole === "officer") {
         html += `
@@ -330,6 +327,8 @@ function switchView(viewName) {
         renderDashboardStats();
         renderTicketTables();
     } else if (viewName === "config") {
+        renderConfigList();
+    } else if (viewName === "survey") {
         renderConfigList();
     } else if (viewName === "officer-scan") {
         renderScanSelect();
@@ -877,20 +876,53 @@ function submitOfficerInspection() {
         
         questionCards.forEach(card => {
             const selectedBtn = card.querySelector(".scoring-btn.selected");
+            const inputs = card.querySelectorAll(".scoring-input");
             const textarea = card.querySelector(".shopper-notes-textarea");
             
-            if (!selectedBtn) { valid = false; return; }
-            
-            const val = selectedBtn.getAttribute("data-val");
-            if (val !== "na") {
-                scores.push(parseInt(val));
-                if (parseInt(val) < 70) isUnderPerform = true;
-            }
-            
-            if (val === "50" && !textarea.value.trim()) {
-                alert("Wajib menyertakan catatan jika memilih 'Tidak dengan Catatan'");
-                valid = false;
-                return;
+            // Check if it uses default buttons
+            if (card.querySelector(".scoring-btn")) {
+                if (!selectedBtn) { valid = false; return; }
+                const val = selectedBtn.getAttribute("data-val");
+                if (val !== "na") {
+                    scores.push(parseInt(val));
+                    if (parseInt(val) < 70) isUnderPerform = true;
+                }
+                
+                if (val === "50" && !textarea.value.trim()) {
+                    alert("Wajib menyertakan catatan jika memilih 'Tidak dengan Catatan'");
+                    valid = false;
+                    return;
+                }
+            } else if (inputs.length > 0) {
+                // Dynamic Inputs
+                let hasValue = false;
+                inputs.forEach(input => {
+                    if (input.type === 'checkbox' && input.checked) hasValue = true;
+                    if (input.type !== 'checkbox' && input.value.trim() !== '') {
+                        hasValue = true;
+                        // Mock scoring logic for numeric/percent: anything < 70 is under-perform
+                        if ((input.type === 'number' || input.type === 'text') && !isNaN(input.value)) {
+                            const num = parseInt(input.value);
+                            scores.push(num);
+                            if (num < 70) isUnderPerform = true;
+                        }
+                    }
+                });
+                
+                // Simplified validation: just check if answered (mocking mandatory flag behavior)
+                if (!hasValue && card.innerHTML.includes('Wajib diisi')) {
+                    valid = false;
+                    return;
+                }
+            } else if (card.querySelector(".timer-display")) {
+                // Time based question
+                if (timerLaps.length === 0) {
+                    // Just require at least starting the timer if mandatory
+                    if (card.innerHTML.includes('Wajib diisi') && timerSeconds === 0) {
+                        valid = false;
+                        return;
+                    }
+                }
             }
             
             if (textarea && textarea.value.trim()) {
@@ -1248,6 +1280,9 @@ window.onload = () => {
     
     // Set active user profile dropdown text
     changeUserRole(currentRole);
+    
+    // Initial data render
+    renderConfigList();
     
     // Start ticket timers decrement
     startSLATicker();

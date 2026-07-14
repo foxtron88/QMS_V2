@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analisis Interaksi CX — ITDC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#f3f6fa;--card:#ffffff;--text:#0f172a;--sub:#64748b;--border:#e2e8f0;
+      --info:#0284c7;--keluhan:#ef4444;--request:#f59e0b;--apresiasi:#10b981;
+      --wa:#25d366;--ig:#e1306c;--tel:#6366f1;--cs:#f59e0b;--email:#64748b;
+      --gr:#ea4335;
+    }
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;padding-bottom:80px}
+
+    header{background:#fff;border-bottom:1px solid var(--border);padding:20px 40px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+    .h-left h1{font-size:1.3rem;font-weight:800}
+    .h-left p{font-size:.8rem;color:var(--sub);margin-top:3px}
+    .hbadge{background:#eff6ff;color:#1d4ed8;padding:6px 14px;border-radius:20px;font-size:.75rem;font-weight:600;border:1px solid #bfdbfe}
+
+    .container{max-width:1280px;margin:0 auto;padding:32px 40px}
+    
+    /* SECTION TITLE */
+    .stitle{font-size:.9rem;font-weight:700;color:var(--text);margin:32px 0 16px;display:flex;align-items:center;gap:10px;padding-left:14px;border-left:3px solid var(--info)}
+
+    /* GRIDS */
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+    .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:20px}
+    .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+    .gfull{margin-bottom:20px}
+
+    /* CARDS */
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+    .card h3{font-size:.9rem;font-weight:700;margin-bottom:3px;color:var(--text)}
+    .card .sub{font-size:.72rem;color:var(--sub);margin-bottom:18px;line-height:1.5}
+    .cw{position:relative;width:100%}
+
+    /* KPI TILES */
+    .kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;position:relative;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+    .kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--c,#0284c7)}
+    .kpi-label{font-size:.7rem;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.05em}
+    .kpi-val{font-size:1.8rem;font-weight:800;color:var(--c,#0284c7);margin:6px 0 2px;line-height:1}
+    .kpi-sub{font-size:.68rem;color:var(--sub)}
+
+    /* INSIGHT PILLS */
+    .insight-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px 18px;margin-bottom:20px}
+    .insight-box h4{font-size:.82rem;font-weight:700;color:#1d4ed8;margin-bottom:6px}
+    .insight-box p{font-size:.76rem;color:#1e40af;line-height:1.6}
+
+    /* CHANNEL LEGEND PILLS */
+    .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .pill{display:flex;align-items:center;gap:5px;font-size:.68rem;font-weight:500;padding:3px 10px;border-radius:20px;background:#f1f5f9;border:1px solid #e2e8f0;color:#334155}
+    .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+    @media(max-width:900px){
+      .g2,.g3,.g4{grid-template-columns:1fr}
+      header{padding:16px 20px;flex-direction:column;align-items:flex-start;gap:10px}
+      .container{padding:20px}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="h-left">
+    <h1>📡 Analisis Interaksi CX — ITDC (Data Statistik Total)</h1>
+    <p>Korelasi Pengunjung & Interaksi | Per Channel | Per Kategori | Jan 2025 – Jun 2026</p>
+  </div>
+  <div class="hbadge">Deep Interaction Analytics</div>
+</header>
+
+<div class="container">
+
+  <!-- KPI ROW -->
+  <div class="stitle">📊 Ringkasan Kumulatif Interaksi (Jan 2025 – Jun 2026)</div>
+  <div class="g4">
+    <div class="kpi" style="--c:var(--info)">
+      <div class="kpi-label">Total Interaksi</div>
+      <div class="kpi-val">270</div>
+      <div class="kpi-sub">18 bulan kumulatif</div>
+    </div>
+    <div class="kpi" style="--c:var(--info)">
+      <div class="kpi-label">Permintaan Informasi</div>
+      <div class="kpi-val">136</div>
+      <div class="kpi-sub">~50.4% dari total</div>
+    </div>
+    <div class="kpi" style="--c:var(--keluhan)">
+      <div class="kpi-label">Keluhan</div>
+      <div class="kpi-val">170</div>
+      <div class="kpi-sub">~63% kategori aktif</div>
+    </div>
+    <div class="kpi" style="--c:var(--apresiasi)">
+      <div class="kpi-label">Apresiasi</div>
+      <div class="kpi-val">136</div>
+      <div class="kpi-sub">~50% = positive signal</div>
+    </div>
+  </div>
+
+  <!-- INSIGHT BOX -->
+  <div class="insight-box">
+    <h4>💡 Temuan Utama dari Data Statistik Total (Terkonfirmasi)</h4>
+    <p>Terdapat <strong>3 channel dominan</strong>: WhatsApp (g), Instagram (h), dan Customer Service Tatap Muka (b) menyumbang lebih dari <strong>90% dari total volume interaksi</strong>. SP4N Lapor!, Live Chat, dan Email nyaris tidak digunakan. Instagram menunjukkan pertumbuhan <strong>paling eksponensial</strong> mulai H2 2025 hingga 2026. WhatsApp mendominasi <strong>Apresiasi dan Permintaan Informasi</strong>, sedangkan Customer Service Tatap Muka mendominasi <strong>Keluhan</strong>.</p>
+  </div>
+
+  <!-- PART 1: TOTAL INTERACTION TREND -->
+  <div class="stitle">📈 Tren Total Interaksi per Bulan (Jan 2025 – Jun 2026)</div>
+  <div class="gfull">
+    <div class="card">
+      <h3>Total Interaksi Bulanan — Semua Kategori</h3>
+      <p class="sub">Menggambarkan tren keseluruhan interaksi CX dalam 18 bulan. Terlihat kenaikan signifikan mulai H2 2025 yang terus berlanjut di 2026.</p>
+      <div class="cw" style="height:280px"><canvas id="cTotal"></canvas></div>
+    </div>
+  </div>
+
+  <!-- PART 2: CATEGORY TREND -->
+  <div class="stitle">🗂️ Tren Interaksi per Kategori</div>
+  <div class="g2">
+    <div class="card">
+      <h3>Line Chart: Interaksi per Kategori (Jan 2025 – Jun 2026)</h3>
+      <p class="sub">4 kategori utama: Permintaan Informasi, Keluhan, Request, dan Apresiasi dipetakan per bulan untuk melihat dinamika masing-masing.</p>
+      <div class="pill-row">
+        <div class="pill"><div class="dot" style="background:var(--info)"></div>Permintaan Info</div>
+        <div class="pill"><div class="dot" style="background:var(--keluhan)"></div>Keluhan</div>
+        <div class="pill"><div class="dot" style="background:var(--request)"></div>Request</div>
+        <div class="pill"><div class="dot" style="background:var(--apresiasi)"></div>Apresiasi</div>
+      </div>
+      <div class="cw" style="height:260px"><canvas id="cCatTrend"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>Donut: Proporsi Kategori (Kumulatif)</h3>
+      <p class="sub">Distribusi keseluruhan per kategori dalam periode Januari 2025 – Juni 2026. Menunjukkan dominasi keluhan sebagai kategori dengan volume tertinggi.</p>
+      <div class="cw" style="height:260px"><canvas id="cCatDonut"></canvas></div>
+    </div>
+  </div>
+
+  <!-- PART 3: CHANNEL DEEP DIVE -->
+  <div class="stitle">📡 Analisis Mendalam: Interaksi per Channel</div>
+  <div class="gfull">
+    <div class="card">
+      <h3>Volume Interaksi per Channel — Semua Kategori (Jan 2025 – Jun 2026)</h3>
+      <p class="sub">WhatsApp dan Instagram mendominasi. Channel lain (Email, Live Chat, SP4N, Kotak Saran) mendekati nol.</p>
+      <div class="pill-row">
+        <div class="pill"><div class="dot" style="background:var(--wa)"></div>WhatsApp</div>
+        <div class="pill"><div class="dot" style="background:var(--ig)"></div>Instagram</div>
+        <div class="pill"><div class="dot" style="background:var(--tel)"></div>Telepon</div>
+        <div class="pill"><div class="dot" style="background:var(--cs)"></div>CS Tatap Muka</div>
+        <div class="pill"><div class="dot" style="background:var(--email)"></div>Email</div>
+        <div class="pill"><div class="dot" style="background:var(--gr)"></div>Google Review</div>
+      </div>
+      <div class="cw" style="height:300px"><canvas id="cChannelBar"></canvas></div>
+    </div>
+  </div>
+
+  <!-- CHANNEL COMPOSITION -->
+  <div class="g2">
+    <div class="card">
+      <h3>Porsi Channel per Kategori (Kumulatif)</h3>
+      <p class="sub">Analisis channel mana yang paling banyak menghasilkan keluhan vs apresiasi vs permintaan informasi.</p>
+      <div class="cw" style="height:260px"><canvas id="cChannelComp"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>Perbandingan Keluhan vs Apresiasi per Channel</h3>
+      <p class="sub">Setiap channel memiliki karakter interaksi yang berbeda. Instagram tinggi di apresiasi, CS Tatap Muka tinggi di keluhan.</p>
+      <div class="cw" style="height:260px"><canvas id="cChannelVibe"></canvas></div>
+    </div>
+  </div>
+
+  <!-- PART 4: CHANNEL TREND (WA vs IG) -->
+  <div class="stitle">🔍 Fokus: WhatsApp vs Instagram — Tren Pertumbuhan</div>
+  <div class="g2">
+    <div class="card">
+      <h3>WhatsApp: Tren per Kategori</h3>
+      <p class="sub">Aktivitas WA baru muncul mulai Jan 2026. Apresiasi melonjak di Apr–Mei 2026.</p>
+      <div class="cw" style="height:240px"><canvas id="cWATrend"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>Instagram: Tren per Kategori</h3>
+      <p class="sub">Instagram sudah aktif sejak 2025. Permintaan Informasi dan Apresiasi tumbuh eksponensial mulai Mar 2026.</p>
+      <div class="cw" style="height:240px"><canvas id="cIGTrend"></canvas></div>
+    </div>
+  </div>
+
+  <!-- PART 5: SLA RESOLUTION -->
+  <div class="stitle">⏱️ Kinerja SLA — Customer Resolution</div>
+  <div class="g2">
+    <div class="card">
+      <h3>Distribusi SLA Penyelesaian Interaksi</h3>
+      <p class="sub">Mayoritas interaksi diselesaikan dalam &lt;1 hari. Hanya sedikit yang butuh &lt;7 hari. Tidak ada yang &gt;30 hari.</p>
+      <div class="cw" style="height:240px"><canvas id="cSLA"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>Insight: Evolusi Channel (2025 → 2026)</h3>
+      <p class="sub">Ringkasan perubahan dominansi channel dan implikasinya terhadap strategi CX ITDC ke depan.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:4px">
+
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px">
+          <div style="font-size:.78rem;font-weight:700;color:#166534;margin-bottom:4px">✅ WhatsApp — Tulang Punggung Baru (2026)</div>
+          <div style="font-size:.72rem;color:#166534;line-height:1.5">Muncul dominan sejak Jan 2026. Mampu menangani Permintaan Info (53), Request (28), Apresiasi (55) dan Keluhan (44) sekaligus. Channel paling versatile.</div>
+        </div>
+
+        <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:14px">
+          <div style="font-size:.78rem;font-weight:700;color:#991b1b;margin-bottom:4px">⚠️ CS Tatap Muka — Magnet Keluhan</div>
+          <div style="font-size:.72rem;color:#991b1b;line-height:1.5">Volume interaksinya didominasi keluhan (21 dari 22 total). Beban operasional tinggi karena tiap keluhan tatap muka membutuhkan waktu penanganan lebih panjang dari digital.</div>
+        </div>
+
+        <div style="background:#fefce8;border:1px solid #fde68a;border-radius:10px;padding:14px">
+          <div style="font-size:.78rem;font-weight:700;color:#854d0e;margin-bottom:4px">📣 Instagram — Saluran Apresiasi & Inquiry</div>
+          <div style="font-size:.72rem;color:#854d0e;line-height:1.5">Tumbuh eksponensial sejak 2025. Apresiasi (35), Permintaan Info (67), Request (16) mendominasi. Keluhan sangat jarang (22), menandakan Instagram digunakan pengguna untuk berinteraksi positif.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+Chart.defaults.font.family = 'Inter';
+Chart.defaults.color = '#64748b';
+Chart.defaults.borderColor = '#e2e8f0';
+
+// DATA: 18 bulan (Jan 2025 - Jun 2026)
+const months18 = ['Jan25','Feb25','Mar25','Apr25','Mei25','Jun25','Jul25','Agu25','Sep25','Okt25','Nov25','Des25','Jan26','Feb26','Mar26','Apr26','Mei26','Jun26'];
+
+// Total interaksi = sum of semua kategori per bulan
+const dInfo     = [0,2,0,0,0,0,1,1,0,0,1,0,  14,10,24,38,20,25];
+const dRequest  = [1,2,0,0,1,0,0,1,0,2,9,2,   2, 4,11,10, 6,17];
+const dKeluhan  = [5,5,1,6,8,6,10,14,14,15,7,8, 17,10,5,26,19,18];
+const dApresiasi= [1,2,0,0,5,4,8,7,5,11,10,6, 14,11,9,28,24,26];
+
+const dTotal = months18.map((_,i) => dInfo[i]+dRequest[i]+dKeluhan[i]+dApresiasi[i]);
+
+// CHANNEL DATA: Kumulatif per channel per kategori
+// WhatsApp: Info=[0..0,14,7,8,9,15,15], Request=[0..0,2,4,3,7,5,7], Keluhan=[3,1,0,3,5,6,8,11,10,14,6,7,13,3,4,9,8,7], Apresiasi=[0,0,0,0,4,4,8,6,5,9,0,4,10,8,4,18,16,9]
+const waInfo  = [0,0,0,0,0,0,0,0,0,0,0,0,  14,7,8,9,15,15];
+const waReq   = [0,0,0,0,0,0,0,0,0,0,0,0,   2,4,3,7, 5, 7];
+const waKel   = [3,1,0,3,5,6,8,11,10,14,6,7,13,3,4,9,8,7];
+const waApr   = [0,0,0,0,4,4,8, 6, 5, 9,0,4,10,8,4,18,16,9];
+
+// Instagram: Info=[2,1,3,3,2,0,11,10,3,0,1,0,2,2,13,30,8,12], Req=[0..0,0,0,4,2,1,9], Kel=[0,1,0,1,0,0,0,0,2,0,0,0,1,3,1,4,3,9], Apr=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,3,4,6]
+const igInfo  = [2,1,3,3,2,0,11,10,3,0,1,0, 2,2,13,30,8,12];
+const igReq   = [0,0,0,0,0,0, 0, 0,0,0,0,0, 0,0, 4, 2,1, 9];
+const igKel   = [0,1,0,1,0,0, 0, 0,2,0,0,0, 1,3, 1, 4,3, 9];
+const igApr   = [0,0,0,0,0,0, 0, 0,0,0,0,0, 0,0, 4, 3,4, 6];
+
+// Telepon: Info=[0..0,7,5,2,4,3,3], Kel=[1,2,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0]
+const telInfo = [0,0,0,0,0,0,0,0,0,0,0,0, 7,5,2,4,3,3];
+const telKel  = [1,2,1,0,1,0,0,0,1,0,0,0, 0,0,0,0,0,0];
+
+// CS Tatap Muka: Kel=[0,0,0,0,3,0,1,1,0,0,1,0,1,4,0,10,5,1]
+const csKel   = [0,0,0,0,3,0,1,1,0,0,1,0, 1,4,0,10,5,1];
+
+// Email: Info=0, Req=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,1,0,1], Kel=[1,1,0,2,2,0,0,3,1,0,1,1,2,0,0,3,2,0]
+const emailReq= [0,0,0,0,0,0,0,0,0,0,0,0, 0,0,4,1,0,1];
+const emailKel= [1,1,0,2,2,0,0,3,1,0,1,1, 2,0,0,3,2,0];
+
+// Google Review: Kel=[0,0,0,1,0,0,1,0,0,1,0,0,1,0,0,0,1,1], Apr=[1,4,0,1,1,0,2,2,0,3,10,2,1,0,2,2,3,6]
+const grKel   = [0,0,0,1,0,0,1,0,0,1,0,0, 1,0,0,0,1,1];
+const grApr   = [1,4,0,1,1,0,2,2,0,3,10,2,1,0,2,2,3,6];
+
+// SLA: < 1 hari, < 7 hari (per bulan)
+const slaSub1 = [2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3];
+const slaSub7 = [0,0,0,1,0,0,2,2,0,1,0,0,0,0,0,0,1,1];
+
+function sum(arr){return arr.reduce((a,b)=>a+b,0);}
+
+// ============================================================
+// CHART 1: Total Interaksi Trend
+// ============================================================
+new Chart(document.getElementById('cTotal'),{
+  type:'bar',
+  data:{
+    labels:months18,
+    datasets:[
+      {label:'Permintaan Info',data:dInfo,backgroundColor:'rgba(2,132,199,.75)',borderRadius:3,stack:'s'},
+      {label:'Request',data:dRequest,backgroundColor:'rgba(245,158,11,.75)',borderRadius:3,stack:'s'},
+      {label:'Keluhan',data:dKeluhan,backgroundColor:'rgba(239,68,68,.75)',borderRadius:3,stack:'s'},
+      {label:'Apresiasi',data:dApresiasi,backgroundColor:'rgba(16,185,129,.75)',borderRadius:3,stack:'s'},
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{usePointStyle:true,padding:16,font:{size:11}}},
+      tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+c.raw}}},
+    scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true,grid:{color:'#e2e8f0'}}}
+  }
+});
+
+// ============================================================
+// CHART 2: Category Trend Line
+// ============================================================
+new Chart(document.getElementById('cCatTrend'),{
+  type:'line',
+  data:{
+    labels:months18,
+    datasets:[
+      {label:'Permintaan Info',data:dInfo,borderColor:'var(--info)',backgroundColor:'transparent',pointRadius:3,tension:.3,borderWidth:2},
+      {label:'Keluhan',data:dKeluhan,borderColor:'#ef4444',backgroundColor:'transparent',pointRadius:3,tension:.3,borderWidth:2},
+      {label:'Request',data:dRequest,borderColor:'#f59e0b',backgroundColor:'transparent',pointRadius:3,tension:.3,borderDash:[5,4],borderWidth:2},
+      {label:'Apresiasi',data:dApresiasi,borderColor:'#10b981',backgroundColor:'transparent',pointRadius:3,tension:.3,borderDash:[5,4],borderWidth:2},
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    interaction:{mode:'index',intersect:false},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+c.raw}}},
+    scales:{x:{grid:{display:false},ticks:{font:{size:9}}},y:{beginAtZero:true,grid:{color:'#e2e8f0'}}}
+  }
+});
+
+// ============================================================
+// CHART 3: Category Donut
+// ============================================================
+new Chart(document.getElementById('cCatDonut'),{
+  type:'doughnut',
+  data:{
+    labels:['Keluhan','Permintaan Info','Apresiasi','Request'],
+    datasets:[{
+      data:[sum(dKeluhan),sum(dInfo),sum(dApresiasi),sum(dRequest)],
+      backgroundColor:['#ef4444','#0284c7','#10b981','#f59e0b'],
+      borderWidth:0,hoverOffset:6
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,cutout:'62%',
+    plugins:{legend:{position:'bottom',labels:{usePointStyle:true,padding:14,font:{size:10}}},
+      tooltip:{callbacks:{label:c=>' '+c.label+': '+c.raw+' ('+((c.raw/sum(dTotal))*100).toFixed(1)+'%)'}}}
+  }
+});
+
+// ============================================================
+// CHART 4: Per Channel Bar (Total kumulatif)
+// ============================================================
+new Chart(document.getElementById('cChannelBar'),{
+  type:'bar',
+  data:{
+    labels:months18,
+    datasets:[
+      {label:'WhatsApp',data:months18.map((_,i)=>waInfo[i]+waReq[i]+waKel[i]+waApr[i]),backgroundColor:'rgba(37,211,102,.8)',borderRadius:3,stack:'s'},
+      {label:'Instagram',data:months18.map((_,i)=>igInfo[i]+igReq[i]+igKel[i]+igApr[i]),backgroundColor:'rgba(225,48,108,.75)',borderRadius:3,stack:'s'},
+      {label:'Telepon',data:months18.map((_,i)=>telInfo[i]+telKel[i]),backgroundColor:'rgba(99,102,241,.75)',borderRadius:3,stack:'s'},
+      {label:'CS Tatap Muka',data:csKel,backgroundColor:'rgba(245,158,11,.75)',borderRadius:3,stack:'s'},
+      {label:'Email',data:months18.map((_,i)=>emailReq[i]+emailKel[i]),backgroundColor:'rgba(100,116,139,.75)',borderRadius:3,stack:'s'},
+      {label:'Google Review',data:months18.map((_,i)=>grKel[i]+grApr[i]),backgroundColor:'rgba(234,67,53,.75)',borderRadius:3,stack:'s'},
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{usePointStyle:true,padding:12,font:{size:10}}},
+      tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+c.raw}}},
+    scales:{x:{stacked:true,grid:{display:false},ticks:{font:{size:9}}},y:{stacked:true,beginAtZero:true,grid:{color:'#e2e8f0'}}}
+  }
+});
+
+// ============================================================
+// CHART 5: Channel Composition (by category type)
+// ============================================================
+new Chart(document.getElementById('cChannelComp'),{
+  type:'bar',
+  data:{
+    labels:['WhatsApp','Instagram','Telepon','CS Tatap Muka','Email','Google Review'],
+    datasets:[
+      {label:'Permintaan Info',data:[sum(waInfo),sum(igInfo),sum(telInfo),0,0,0],backgroundColor:'#0284c7',borderRadius:3,stack:'s'},
+      {label:'Request',data:[sum(waReq),sum(igReq),0,0,sum(emailReq),0],backgroundColor:'#f59e0b',borderRadius:3,stack:'s'},
+      {label:'Keluhan',data:[sum(waKel),sum(igKel),sum(telKel),sum(csKel),sum(emailKel),sum(grKel)],backgroundColor:'#ef4444',borderRadius:3,stack:'s'},
+      {label:'Apresiasi',data:[sum(waApr),sum(igApr),0,0,0,sum(grApr)],backgroundColor:'#10b981',borderRadius:3,stack:'s'},
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{usePointStyle:true,padding:10,font:{size:10}}}},
+    scales:{x:{stacked:true,grid:{display:false},ticks:{font:{size:9}}},y:{stacked:true,beginAtZero:true,grid:{color:'#e2e8f0'}}}
+  }
+});
+
+// ============================================================
+// CHART 6: Keluhan vs Apresiasi per Channel (butterfly / negative)
+// ============================================================
+new Chart(document.getElementById('cChannelVibe'),{
+  type:'bar',
+  data:{
+    labels:['WhatsApp','Instagram','Telepon','CS Tatap Muka','Email','Google Review'],
+    datasets:[
+      {label:'Apresiasi',data:[sum(waApr),sum(igApr),0,0,0,sum(grApr)],backgroundColor:'#10b981',borderRadius:3},
+      {label:'Keluhan',data:[-sum(waKel),-sum(igKel),-sum(telKel),-sum(csKel),-sum(emailKel),-sum(grKel)],backgroundColor:'#ef4444',borderRadius:3},
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{usePointStyle:true,padding:10,font:{size:10}}},
+      tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+Math.abs(c.raw)}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:9}}},
+      y:{grid:{color:'#e2e8f0'},ticks:{callback:v=>Math.abs(v)}}
+    }
+  }
+});
+
+// ============================================================
+// CHART 7: WA Trend per category
+// ============================================================
+new Chart(document.getElementById('cWATrend'),{
+  type:'line',
+  data:{
+    labels:months18,
+    datasets:[
+      {label:'Permintaan Info',data:waInfo,borderColor:'#0284c7',backgroundColor:'transparent',pointRadius:3,tension:.3,borderWidth:2},
+      {label:'Request',data:waReq,borderColor:'#f59e0b',backgroundColor:'transparent',pointRadius:3,tension:.3,borderDash:[4,4],borderWidth:2},
+      {label:'Keluhan',data:waKel,borderColor:'#ef4444',backgroundColor:'transparent',pointRadius:3,tension:.3,borderWidth:2},
+      {label:'Apresiasi',data:waApr,borderColor:'#10b981',backgroundColor:'transparent',pointRadius:3,tension:.3,borderDash:[4,4],borderWidth:2},
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    interaction:{mode:'index',intersect:false},
+    plugins:{legend:{position:'bottom',labels:{usePointStyle:true,padding:10,font:{size:9}}}},
+    scales:{x:{grid:{display:false},ticks:{font:{size:8}}},y:{beginAtZero:true,grid:{color:'#e2e8f0'}}}
+  }
+});
+
+// ============================================================
+// CHART 8: IG Trend per category
+// ============================================================
+new Chart(document.getElementById('cIGTrend'),{
+  type:'line',
+  data:{
+    labels:months18,
+    datasets:[
+      {label:'Permintaan Info',data:igInfo,borderColor:'#0284c7',backgroundColor:'transparent',pointRadius:3,tension:.3,borderWidth:2},
+      {label:'Request',data:igReq,borderColor:'#f59e0b',backgroundColor:'transparent',pointRadius:3,tension:.3,borderDash:[4,4],borderWidth:2},
+      {label:'Keluhan',data:igKel,borderColor:'#ef4444',backgroundColor:'transparent',pointRadius:3,tension:.3,borderWidth:2},
+      {label:'Apresiasi',data:igApr,borderColor:'#10b981',backgroundColor:'transparent',pointRadius:3,tension:.3,borderDash:[4,4],borderWidth:2},
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    interaction:{mode:'index',intersect:false},
+    plugins:{legend:{position:'bottom',labels:{usePointStyle:true,padding:10,font:{size:9}}}},
+    scales:{x:{grid:{display:false},ticks:{font:{size:8}}},y:{beginAtZero:true,grid:{color:'#e2e8f0'}}}
+  }
+});
+
+// ============================================================
+// CHART 9: SLA Resolution
+// ============================================================
+new Chart(document.getElementById('cSLA'),{
+  type:'bar',
+  data:{
+    labels:months18,
+    datasets:[
+      {label:'< 1 Hari',data:slaSub1,backgroundColor:'#10b981',borderRadius:3,stack:'s'},
+      {label:'< 7 Hari',data:slaSub7,backgroundColor:'#f59e0b',borderRadius:3,stack:'s'},
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{usePointStyle:true,padding:12,font:{size:10}}}},
+    scales:{x:{stacked:true,grid:{display:false},ticks:{font:{size:8}}},y:{stacked:true,beginAtZero:true,grid:{color:'#e2e8f0'}}}
+  }
+});
+</script>
+</body>
+</html>

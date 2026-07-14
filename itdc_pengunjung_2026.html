@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ITDC — Jumlah Pengunjung 2026 per Anak Usaha</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#f5f7fa;--card:#ffffff;--card2:#f0f4f8;
+      --border:rgba(0,0,0,0.08);
+      --tnd:#0284c7;--man:#d97706;--golo:#059669;--mgpa:#7c3aed;--inu:#e11d48;--total:#1e293b;
+      --txt:#1e293b;--sub:#475569;--dim:#94a3b8;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+    /* HEADER */
+    header{
+      background:linear-gradient(135deg,#0369a1 0%,#0284c7 60%,#0369a1 100%);
+      border-bottom:1px solid rgba(0,0,0,0.1);
+      padding:20px 36px;display:flex;align-items:center;gap:16px;
+      position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);
+    }
+    .logo{
+      width:44px;height:44px;border-radius:12px;
+      background:linear-gradient(135deg,#0ea5e9,#6366f1);
+      display:flex;align-items:center;justify-content:center;font-size:20px;
+      box-shadow:0 0 20px rgba(14,165,233,0.3);flex-shrink:0;
+    }
+    header h1{font-size:1.25rem;font-weight:700;color:#ffffff}
+    header p{font-size:0.75rem;color:rgba(255,255,255,0.75);margin-top:2px}
+    .hbadge{margin-left:auto;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);color:#ffffff;padding:5px 14px;border-radius:20px;font-size:0.7rem;font-weight:600;letter-spacing:.06em}
+
+    .wrap{max-width:1400px;margin:0 auto;padding:28px 36px 56px}
+
+    /* SECTION TITLE */
+    .stitle{font-size:.95rem;font-weight:700;padding-left:12px;border-left:3px solid var(--tnd);display:flex;align-items:center;gap:8px;margin-bottom:18px;margin-top:32px}
+
+    /* KPI CARDS */
+    .kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:28px}
+    .kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;cursor:default;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+    .kpi:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+    .kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--c,#38bdf8)}
+    .kpi-val{font-size:1.9rem;font-weight:800;color:var(--c,#38bdf8);line-height:1}
+    .kpi-lbl{font-size:.72rem;color:var(--sub);margin-top:4px;font-weight:500}
+    .kpi-sub2{font-size:.65rem;color:var(--dim);margin-top:3px}
+    .kpi-dot{width:10px;height:10px;border-radius:50%;background:var(--c,#38bdf8);display:inline-block;margin-right:6px}
+
+    /* CHARTS */
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+    .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:18px}
+    .gfull{margin-bottom:18px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;transition:box-shadow .2s;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+    .card:hover{box-shadow:0 6px 24px rgba(0,0,0,.1)}
+    .card h3{font-size:.85rem;font-weight:600;color:var(--txt);margin-bottom:3px}
+    .card .sub{font-size:.7rem;color:var(--sub);margin-bottom:16px}
+    .cw{position:relative}
+
+    /* LEGEND PILLS */
+    .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .pill{display:flex;align-items:center;gap:5px;font-size:.68rem;color:var(--sub);background:rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.08);padding:3px 9px;border-radius:20px}
+    .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+    /* TABLE */
+    .tcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:18px;overflow-x:auto;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+    .tcard h3{font-size:.85rem;font-weight:600;margin-bottom:3px;color:var(--txt)}
+    .tcard .sub{font-size:.7rem;color:var(--sub);margin-bottom:16px}
+    table{width:100%;border-collapse:collapse;font-size:.78rem}
+    th{padding:9px 12px;text-align:left;color:var(--dim);font-weight:600;font-size:.67rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--border)}
+    td{padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--sub)}
+    tr:last-child td{border-bottom:none}
+    tr:hover td{background:rgba(0,0,0,.02)}
+    td.n{text-align:right;font-weight:600;color:var(--txt)}
+    td.nm{text-align:right;color:var(--dim);font-size:.7rem}
+    .bmark{display:inline-block;padding:2px 8px;border-radius:8px;font-size:.66rem;font-weight:600}
+    .b1{background:rgba(2,132,199,.12);color:#0284c7}
+    .b2{background:rgba(217,119,6,.12);color:#b45309}
+    .b3{background:rgba(5,150,105,.12);color:#059669}
+    .b4{background:rgba(124,58,237,.12);color:#7c3aed}
+    .b5{background:rgba(225,29,72,.12);color:#be123c}
+    .b6{background:rgba(30,41,59,.08);color:#1e293b}
+
+    /* MINI BAR */
+    .mbar-wrap{display:flex;align-items:center;gap:8px}
+    .mbar{height:6px;border-radius:3px;min-width:2px}
+
+    footer{text-align:center;color:var(--dim);font-size:.68rem;padding:20px;border-top:1px solid var(--border);margin-top:32px}
+
+    /* YoY STYLES */
+    .yoy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:28px}
+    .yoy-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:0 1px 4px rgba(0,0,0,.06);position:relative;overflow:hidden}
+    .yoy-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--yc,#0284c7)}
+    .yoy-lob{font-size:.72rem;font-weight:700;color:var(--yc,#0284c7);margin-bottom:10px;letter-spacing:.03em}
+    .yoy-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .yoy-year{font-size:.65rem;color:var(--dim);font-weight:500}
+    .yoy-val{font-size:.85rem;font-weight:700;color:var(--txt)}
+    .yoy-sep{border:none;border-top:1px dashed var(--border);margin:10px 0}
+    .yoy-delta{display:flex;justify-content:space-between;align-items:center}
+    .yoy-pct{font-size:1.1rem;font-weight:800}
+    .yoy-abs{font-size:.68rem;color:var(--dim)}
+    .up{color:#059669} .dn{color:#dc2626} .flat{color:#d97706}
+
+    @media(max-width:900px){
+      .wrap{padding:16px}
+      .g2,.g3{grid-template-columns:1fr}
+      header{padding:14px 20px}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🏝️</div>
+  <div>
+    <h1>ITDC — Jumlah Pengunjung 2026</h1>
+    <p>PT Pengembangan Pariwisata Indonesia | Per Anak Usaha (LOB) | Jan – Jun 2026</p>
+  </div>
+  <div class="hbadge">6 BULAN DATA</div>
+</header>
+
+<div class="wrap">
+
+  <!-- KPI -->
+  <div class="stitle"><span>📊</span>Ringkasan Kunjungan Jan–Jun 2026</div>
+  <div class="kpi-row">
+    <div class="kpi" style="--c:var(--tnd)">
+      <div class="kpi-val" id="kpi-tnd">–</div>
+      <div class="kpi-lbl"><span class="kpi-dot"></span>The Nusa Dua</div>
+      <div class="kpi-sub2">Terbesar – Kawasan Nusa Dua</div>
+    </div>
+    <div class="kpi" style="--c:var(--man)">
+      <div class="kpi-val" id="kpi-man">–</div>
+      <div class="kpi-lbl"><span class="kpi-dot" style="background:var(--man)"></span>The Mandalika</div>
+      <div class="kpi-sub2">Kawasan Lombok</div>
+    </div>
+    <div class="kpi" style="--c:var(--golo)">
+      <div class="kpi-val" id="kpi-golo">–</div>
+      <div class="kpi-lbl"><span class="kpi-dot" style="background:var(--golo)"></span>The Golo Mori</div>
+      <div class="kpi-sub2">Kawasan Labuan Bajo</div>
+    </div>
+    <div class="kpi" style="--c:var(--mgpa)">
+      <div class="kpi-val" id="kpi-mgpa">–</div>
+      <div class="kpi-lbl"><span class="kpi-dot" style="background:var(--mgpa)"></span>MGPA</div>
+      <div class="kpi-sub2">Mandalika Grand Prix Association</div>
+    </div>
+    <div class="kpi" style="--c:var(--inu)">
+      <div class="kpi-val" id="kpi-inu">–</div>
+      <div class="kpi-lbl"><span class="kpi-dot" style="background:var(--inu)"></span>INU</div>
+      <div class="kpi-sub2">Indonesia Nusa Utilities</div>
+    </div>
+    <div class="kpi" style="--c:var(--total)">
+      <div class="kpi-val" id="kpi-total">–</div>
+      <div class="kpi-lbl"><span class="kpi-dot" style="background:var(--total)"></span>Total ITDC</div>
+      <div class="kpi-sub2">Seluruh anak usaha</div>
+    </div>
+  </div>
+
+  <!-- LINE CHART: TREN BULANAN PER LOB -->
+  <div class="stitle"><span>📈</span>Tren Kunjungan Bulanan per LOB (2026)</div>
+  <div class="gfull">
+    <div class="card">
+      <h3>Jumlah Pengunjung Bulanan — Jan s.d. Jun 2026</h3>
+      <p class="sub">Line chart per anak usaha ITDC | Data aktual dari Template CX Performance</p>
+      <div class="pills">
+        <div class="pill"><div class="dot" style="background:var(--tnd)"></div>The Nusa Dua</div>
+        <div class="pill"><div class="dot" style="background:var(--man)"></div>The Mandalika</div>
+        <div class="pill"><div class="dot" style="background:var(--golo)"></div>The Golo Mori</div>
+        <div class="pill"><div class="dot" style="background:var(--mgpa)"></div>MGPA</div>
+        <div class="pill"><div class="dot" style="background:var(--inu)"></div>INU</div>
+      </div>
+      <div class="cw" style="height:340px"><canvas id="cLine"></canvas></div>
+    </div>
+  </div>
+
+  <!-- BAR + DONUT -->
+  <div class="g2">
+    <div class="card">
+      <h3>Perbandingan Bulanan per LOB</h3>
+      <p class="sub">Grouped bar — skala relatif antar unit</p>
+      <div class="cw" style="height:300px"><canvas id="cBar"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>Proporsi Total Kunjungan Jan–Jun 2026</h3>
+      <p class="sub">Kontribusi masing-masing anak usaha</p>
+      <div class="cw" style="height:300px"><canvas id="cDonut"></canvas></div>
+    </div>
+  </div>
+
+  <!-- AREA CHART TOTAL -->
+  <div class="gfull">
+    <div class="card">
+      <h3>Total Kunjungan ITDC (Consolidated) — Jan–Jun 2026</h3>
+      <p class="sub">Gabungan seluruh LOB per bulan | Area fill = pertumbuhan kumulatif</p>
+      <div class="cw" style="height:260px"><canvas id="cArea"></canvas></div>
+    </div>
+  </div>
+
+  </div>
+
+  <!-- ===== YoY SECTION ===== -->
+  <div class="stitle" style="margin-top:36px"><span>📅</span>Perbandingan YoY — Januari s.d. Mei (2025 vs 2026)</div>
+
+  <!-- YoY KPI CARDS -->
+  <div class="yoy-grid" id="yoyCards"></div>
+
+  <!-- YoY GROUPED BAR -->
+  <div class="gfull">
+    <div class="card">
+      <h3>Jumlah Pengunjung Jan–Mei: 2025 vs 2026 per Anak Usaha</h3>
+      <p class="sub">Grouped bar — perbandingan langsung periode yang sama tahun lalu</p>
+      <div class="pills">
+        <div class="pill"><div class="dot" style="background:#94a3b8"></div>2025</div>
+        <div class="pill"><div class="dot" style="background:#0284c7"></div>2026</div>
+      </div>
+      <div class="cw" style="height:300px"><canvas id="cYoY"></canvas></div>
+    </div>
+  </div>
+
+  <!-- YoY LINE COMPARISON (per bulan per LOB) -->
+  <div class="g2">
+    <div class="card">
+      <h3>The Nusa Dua — 2025 vs 2026 (Jan–Mei)</h3>
+      <p class="sub">Perbandingan tren bulanan</p>
+      <div class="cw" style="height:240px"><canvas id="cYoYtnd"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>The Mandalika — 2025 vs 2026 (Jan–Mei)</h3>
+      <p class="sub">Perbandingan tren bulanan</p>
+      <div class="cw" style="height:240px"><canvas id="cYoYman"></canvas></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <h3>MGPA — 2025 vs 2026 (Jan–Mei)</h3>
+      <p class="sub">Pertumbuhan signifikan</p>
+      <div class="cw" style="height:240px"><canvas id="cYoYmgpa"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>The Golo Mori — 2025 vs 2026 (Jan–Mei)</h3>
+      <p class="sub">Kawasan paling baru berkembang</p>
+      <div class="cw" style="height:240px"><canvas id="cYoYgolo"></canvas></div>
+    </div>
+  </div>
+
+  <!-- YoY TABLE -->
+  <div class="tcard">
+    <h3>Tabel Perbandingan YoY — Jumlah Pengunjung Jan–Mei</h3>
+    <p class="sub">2025 vs 2026 per anak usaha | Δ = selisih absolut | % = pertumbuhan YoY</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Anak Usaha</th>
+          <th style="text-align:right">Jan 25</th><th style="text-align:right">Jan 26</th><th style="text-align:right">Δ Jan</th>
+          <th style="text-align:right">Feb 25</th><th style="text-align:right">Feb 26</th><th style="text-align:right">Δ Feb</th>
+          <th style="text-align:right">Mar 25</th><th style="text-align:right">Mar 26</th><th style="text-align:right">Δ Mar</th>
+          <th style="text-align:right">Apr 25</th><th style="text-align:right">Apr 26</th><th style="text-align:right">Δ Apr</th>
+          <th style="text-align:right">Mei 25</th><th style="text-align:right">Mei 26</th><th style="text-align:right">Δ Mei</th>
+          <th style="text-align:right">Total 25</th><th style="text-align:right">Total 26</th><th style="text-align:right">YoY %</th>
+        </tr>
+      </thead>
+      <tbody id="tYoY"></tbody>
+    </table>
+  </div>
+
+  <!-- 3 SMALL CHARTS -->
+  <div class="g3">
+    <div class="card">
+      <h3>The Nusa Dua — Trend</h3>
+      <p class="sub">Unit terbesar ITDC</p>
+      <div class="cw" style="height:180px"><canvas id="cTND"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>The Mandalika — Trend</h3>
+      <p class="sub">Unit terbesar ke-2</p>
+      <div class="cw" style="height:180px"><canvas id="cMan"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>MGPA — Trend</h3>
+      <p class="sub">Grand Prix Association</p>
+      <div class="cw" style="height:180px"><canvas id="cMGPA"></canvas></div>
+    </div>
+  </div>
+
+
+  <!-- TABLE -->
+  <div class="stitle"><span>📋</span>Data Lengkap Pengunjung 2026</div>
+  <div class="tcard">
+    <h3>Rekapitulasi Jumlah Pengunjung per Anak Usaha</h3>
+    <p class="sub">Periode Januari – Juni 2026 | Sumber: Template Data CX Performance – ITDC</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Bulan</th>
+          <th>The Nusa Dua</th>
+          <th>The Mandalika</th>
+          <th>The Golo Mori</th>
+          <th>MGPA</th>
+          <th>INU*</th>
+          <th>Total</th>
+          <th>MoM Δ</th>
+        </tr>
+      </thead>
+      <tbody id="tBody"></tbody>
+    </table>
+    <p style="font-size:.65rem;color:var(--dim);margin-top:12px">*INU (Indonesia Nusa Utilities): Data pengunjung berupa jumlah tenant aktif yang dilayani utilitas (bukan pengunjung fisik). **Corcom: N/A tidak tersedia.</p>
+  </div>
+
+  <!-- TABLE RANKING -->
+  <div class="tcard">
+    <h3>Ranking LOB berdasarkan Total Kunjungan Jan–Jun 2026</h3>
+    <p class="sub">Terurut dari tertinggi ke terendah</p>
+    <table>
+      <thead>
+        <tr><th>Rank</th><th>Anak Usaha</th><th>Kawasan</th><th>Total</th><th>% Share</th><th>Puncak Bulan</th><th>Proporsi</th></tr>
+      </thead>
+      <tbody id="tRank"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>
+  📊 ITDC Visitor Analytics 2026 — PT Pengembangan Pariwisata Indonesia | Sumber: Template Data CX Performance ITDC | Generated: Juli 2026
+</footer>
+
+<script>
+Chart.defaults.color = '#475569';
+Chart.defaults.borderColor = 'rgba(0,0,0,0.07)';
+Chart.defaults.font.family = 'Inter';
+
+function h2r(hex,a){
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${a})`;
+}
+function fmt(n){ return n>=1000000?(n/1000000).toFixed(2)+'M':n>=1000?(n/1000).toFixed(0)+'K':n; }
+function fmtFull(n){ return n.toLocaleString('id-ID'); }
+
+const months = ['Jan','Feb','Mar','Apr','Mei','Jun'];
+
+// ============================================================
+// DATA AKTUAL dari Template CX Performance - ITDC.xlsx
+// ============================================================
+const data = {
+  tnd:  [330223, 258846, 274467, 293318, 303023, 323035],  // The Nusa Dua
+  man:  [95949,  48163,  63256,  77674,  137675, 66643],   // The Mandalika
+  golo: [3799,   1027,   1724,   1713,   1952,   3395],    // The Golo Mori
+  mgpa: [14617,  9645,   12649,  15995,  31574,  25431],   // MGPA
+  inu:  [34,     34,     34,     34,     34,     34],       // INU (tenant count)
+};
+
+// Total per bulan (tanpa INU karena bukan pengunjung fisik)
+const totalFisik = months.map((_,i) => data.tnd[i]+data.man[i]+data.golo[i]+data.mgpa[i]);
+const totalAll   = months.map((_,i) => data.tnd[i]+data.man[i]+data.golo[i]+data.mgpa[i]+data.inu[i]);
+
+// Sum 6 bulan
+const sumTND  = data.tnd.reduce((a,b)=>a+b,0);
+const sumMan  = data.man.reduce((a,b)=>a+b,0);
+const sumGolo = data.golo.reduce((a,b)=>a+b,0);
+const sumMGPA = data.mgpa.reduce((a,b)=>a+b,0);
+const sumINU  = data.inu.reduce((a,b)=>a+b,0);
+const sumTotal = sumTND+sumMan+sumGolo+sumMGPA;
+
+// ============================================================
+// DATA 2025 (Jan–Mei, untuk YoY)
+// ============================================================
+const data25 = {
+  tnd:  [312247, 229229, 228079, 287663, 291710],
+  man:  [110594,  72271,  65598, 116071, 106000],
+  golo: [  2107,   1115,   1797,   2344,   2579],
+  mgpa: [  9708,   7601,   1992,  19117,  15976],
+  inu:  [    33,     33,     33,     33,     33],
+};
+const months5 = ['Jan','Feb','Mar','Apr','Mei'];
+
+// ============================================================
+// KPI CARDS (totals Jan-Jun 2026)
+// ============================================================
+document.getElementById('kpi-tnd').textContent   = fmt(sumTND);
+document.getElementById('kpi-man').textContent   = fmt(sumMan);
+document.getElementById('kpi-golo').textContent  = fmt(sumGolo);
+document.getElementById('kpi-mgpa').textContent  = fmt(sumMGPA);
+document.getElementById('kpi-inu').textContent   = '34';
+document.getElementById('kpi-total').textContent = fmt(sumTotal);
+
+// ============================================================
+// LINE CHART
+// ============================================================
+new Chart(document.getElementById('cLine'),{
+  type:'line',
+  data:{
+    labels:months,
+    datasets:[
+      {label:'The Nusa Dua',  data:data.tnd,  borderColor:'#0284c7',backgroundColor:h2r('#0284c7',.08),pointBackgroundColor:'#0284c7',borderWidth:2.5,pointRadius:5,tension:.4,fill:false},
+      {label:'The Mandalika', data:data.man,  borderColor:'#d97706',backgroundColor:h2r('#d97706',.08),pointBackgroundColor:'#d97706',borderWidth:2.5,pointRadius:5,tension:.4,fill:false},
+      {label:'The Golo Mori', data:data.golo, borderColor:'#059669',backgroundColor:h2r('#059669',.08),pointBackgroundColor:'#059669',borderWidth:2,  pointRadius:5,tension:.4,fill:false},
+      {label:'MGPA',          data:data.mgpa, borderColor:'#7c3aed',backgroundColor:h2r('#7c3aed',.08),pointBackgroundColor:'#7c3aed',borderWidth:2,  pointRadius:5,tension:.4,fill:false},
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    interaction:{mode:'index',intersect:false},
+    plugins:{
+      legend:{position:'bottom',labels:{padding:16,font:{size:11},usePointStyle:true}},
+      tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+fmtFull(ctx.raw)}}
+    },
+    scales:{
+      x:{grid:{display:false}},
+      y:{beginAtZero:false,ticks:{callback:v=>fmt(v)},grid:{color:'rgba(0,0,0,.06)'}}
+    }
+  }
+});
+
+// ============================================================
+// BAR CHART (grouped)
+// ============================================================
+new Chart(document.getElementById('cBar'),{
+  type:'bar',
+  data:{
+    labels:months,
+    datasets:[
+      {label:'The Nusa Dua',  data:data.tnd,  backgroundColor:h2r('#0284c7',.8),borderRadius:4,borderSkipped:false},
+      {label:'The Mandalika', data:data.man,  backgroundColor:h2r('#d97706',.8),borderRadius:4,borderSkipped:false},
+      {label:'The Golo Mori', data:data.golo, backgroundColor:h2r('#059669',.8),borderRadius:4,borderSkipped:false},
+      {label:'MGPA',          data:data.mgpa, backgroundColor:h2r('#7c3aed',.8),borderRadius:4,borderSkipped:false},
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{padding:12,font:{size:10},usePointStyle:true}},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+fmtFull(ctx.raw)}}},
+    scales:{x:{grid:{display:false}},y:{beginAtZero:true,ticks:{callback:v=>fmt(v)},grid:{color:'rgba(0,0,0,.06)'}}}
+  }
+});
+
+// ============================================================
+// DONUT CHART
+// ============================================================
+new Chart(document.getElementById('cDonut'),{
+  type:'doughnut',
+  data:{
+    labels:['The Nusa Dua','The Mandalika','The Golo Mori','MGPA'],
+    datasets:[{
+      data:[sumTND,sumMan,sumGolo,sumMGPA],
+      backgroundColor:[h2r('#0284c7',.85),h2r('#d97706',.85),h2r('#059669',.85),h2r('#7c3aed',.85)],
+      borderColor:['#0284c7','#d97706','#059669','#7c3aed'],
+      borderWidth:2,hoverOffset:10
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    cutout:'64%',
+    plugins:{
+      legend:{position:'bottom',labels:{padding:14,font:{size:10},usePointStyle:true}},
+      tooltip:{callbacks:{label:ctx=>{
+        const pct=((ctx.raw/sumTotal)*100).toFixed(1);
+        return ' '+ctx.label+': '+fmtFull(ctx.raw)+' ('+pct+'%)';
+      }}}
+    }
+  }
+});
+
+// ============================================================
+// AREA CHART — TOTAL
+// ============================================================
+new Chart(document.getElementById('cArea'),{
+  type:'line',
+  data:{
+    labels:months,
+    datasets:[{
+      label:'Total ITDC',
+      data:totalFisik,
+      borderColor:'#0284c7',
+      backgroundColor:h2r('#0284c7',.1),
+      fill:true,
+      pointBackgroundColor:'#0284c7',
+      pointRadius:6,tension:.4,borderWidth:2.5,
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' Total: '+fmtFull(ctx.raw)}}},
+    scales:{x:{grid:{display:false}},y:{beginAtZero:false,ticks:{callback:v=>fmt(v)},grid:{color:'rgba(0,0,0,.06)'}}}
+  }
+});
+
+// ============================================================
+// MINI CHARTS
+// ============================================================
+function miniLine(id, vals, color){
+  new Chart(document.getElementById(id),{
+    type:'line',
+    data:{labels:months,datasets:[{data:vals,borderColor:color,backgroundColor:h2r(color,.15),fill:true,pointBackgroundColor:color,pointRadius:4,tension:.4,borderWidth:2}]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>fmtFull(ctx.raw)}}},
+      scales:{x:{grid:{display:false},ticks:{font:{size:10}}},y:{display:true,ticks:{callback:v=>fmt(v),font:{size:9}},grid:{color:'rgba(0,0,0,.05)'}}}
+    }
+  });
+}
+miniLine('cTND',  data.tnd,  '#0284c7');
+miniLine('cMan',  data.man,  '#d97706');
+miniLine('cMGPA', data.mgpa, '#7c3aed');
+
+// ============================================================
+// TABLE — MONTHLY DATA
+// ============================================================
+const tbBody = document.getElementById('tBody');
+months.forEach((m,i)=>{
+  const total = data.tnd[i]+data.man[i]+data.golo[i]+data.mgpa[i];
+  const prev  = i>0 ? data.tnd[i-1]+data.man[i-1]+data.golo[i-1]+data.mgpa[i-1] : null;
+  const delta = prev ? ((total-prev)/prev*100).toFixed(1) : '—';
+  const dColor = delta!=='—'?(parseFloat(delta)>=0?'#34d399':'#f87171'):'#64748b';
+  const dSign  = delta!=='—'?(parseFloat(delta)>=0?'↑':'↓'):'';
+  tbBody.innerHTML += `
+    <tr>
+      <td><strong>${m} 2026</strong></td>
+      <td class="n">${fmtFull(data.tnd[i])}</td>
+      <td class="n">${fmtFull(data.man[i])}</td>
+      <td class="n">${fmtFull(data.golo[i])}</td>
+      <td class="n">${fmtFull(data.mgpa[i])}</td>
+      <td class="nm">34 tenant</td>
+      <td class="n"><strong>${fmtFull(total)}</strong></td>
+      <td class="n" style="color:${dColor}">${dSign} ${delta}%</td>
+    </tr>`;
+});
+tbBody.innerHTML += `
+  <tr style="border-top:2px solid rgba(148,210,255,.15)">
+    <td><strong>TOTAL</strong></td>
+    <td class="n"><strong>${fmtFull(sumTND)}</strong></td>
+    <td class="n"><strong>${fmtFull(sumMan)}</strong></td>
+    <td class="n"><strong>${fmtFull(sumGolo)}</strong></td>
+    <td class="n"><strong>${fmtFull(sumMGPA)}</strong></td>
+    <td class="nm">–</td>
+    <td class="n"><strong>${fmtFull(sumTotal)}</strong></td>
+    <td class="n" style="color:#64748b">6 Bln</td>
+  </tr>`;
+
+// ============================================================
+// TABLE — RANKING
+// ============================================================
+const lobs = [
+  {name:'The Nusa Dua',   kawasan:'Nusa Dua, Bali',      total:sumTND,  cls:'b1', data:data.tnd},
+  {name:'The Mandalika',  kawasan:'Lombok, NTB',          total:sumMan,  cls:'b2', data:data.man},
+  {name:'MGPA',           kawasan:'Mandalika Circuit',    total:sumMGPA, cls:'b4', data:data.mgpa},
+  {name:'The Golo Mori',  kawasan:'Labuan Bajo, NTT',     total:sumGolo, cls:'b3', data:data.golo},
+  {name:'INU (Tenant)',   kawasan:'Indonesia Nusa Utilities',total:sumINU,cls:'b5',data:data.inu},
+];
+lobs.sort((a,b)=>b.total-a.total);
+const grandTotal = sumTND+sumMan+sumGolo+sumMGPA;
+const tbRank = document.getElementById('tRank');
+lobs.forEach((l,i)=>{
+  const pct = l.name==='INU (Tenant)' ? 'N/A' : ((l.total/grandTotal)*100).toFixed(1)+'%';
+  const peakIdx = l.data.indexOf(Math.max(...l.data));
+  const peakMonth = months[peakIdx];
+  const maxV = Math.max(...lobs.slice(0,4).map(x=>x.total));
+  const barW = Math.round((l.total/maxV)*140);
+  tbRank.innerHTML += `
+    <tr>
+      <td style="font-weight:700;color:${['#f59e0b','#94a3b8','#cd7c2f','#6b7280','#6b7280'][i]}">
+        ${'🥇🥈🥉4️⃣5️⃣'[i]}</td>
+      <td><span class="bmark ${l.cls}">${l.name}</span></td>
+      <td style="color:var(--dim);font-size:.7rem">${l.kawasan}</td>
+      <td class="n"><strong>${fmtFull(l.total)}</strong></td>
+      <td class="n">${pct}</td>
+      <td class="n">${peakMonth}</td>
+      <td>
+        <div class="mbar-wrap">
+          <div class="mbar" style="width:${barW}px;background:var(--${['tnd','man','mgpa','golo','inu'][i]},#38bdf8)"></div>
+        </div>
+      </td>
+    </tr>`;
+});
+
+// ============================================================
+// YoY — DATA PREP (Jan–Mei only, 5 bulan)
+// ============================================================
+const yoyLobs = [
+  {key:'tnd',  name:'The Nusa Dua',  color:'#0284c7', d26:data.tnd.slice(0,5),  d25:data25.tnd},
+  {key:'man',  name:'The Mandalika', color:'#d97706', d26:data.man.slice(0,5),  d25:data25.man},
+  {key:'mgpa', name:'MGPA',          color:'#7c3aed', d26:data.mgpa.slice(0,5), d25:data25.mgpa},
+  {key:'golo', name:'The Golo Mori', color:'#059669', d26:data.golo.slice(0,5), d25:data25.golo},
+];
+
+function sum(arr){ return arr.reduce((a,b)=>a+b,0); }
+function yoyPct(v25,v26){ return ((v26-v25)/v25*100).toFixed(1); }
+function deltaSign(v25,v26){ return v26>=v25?'up':'dn'; }
+function arrow(v25,v26){ return v26>v25?'↑':v26<v25?'↓':'→'; }
+
+// ---- YoY KPI CARDS ----
+const yoyCards = document.getElementById('yoyCards');
+
+// Add total ITDC card first
+const tot25 = sum(data25.tnd)+sum(data25.man)+sum(data25.golo)+sum(data25.mgpa);
+const tot26 = sum(data.tnd.slice(0,5))+sum(data.man.slice(0,5))+sum(data.golo.slice(0,5))+sum(data.mgpa.slice(0,5));
+const totPct = yoyPct(tot25, tot26);
+const totCls = deltaSign(tot25, tot26);
+yoyCards.innerHTML += `
+  <div class="yoy-card" style="--yc:#1e293b">
+    <div class="yoy-lob">🏝️ TOTAL ITDC (Jan–Mei)</div>
+    <div class="yoy-row"><span class="yoy-year">2025</span><span class="yoy-val">${fmtFull(tot25)}</span></div>
+    <div class="yoy-row"><span class="yoy-year">2026</span><span class="yoy-val">${fmtFull(tot26)}</span></div>
+    <hr class="yoy-sep"/>
+    <div class="yoy-delta">
+      <span class="yoy-pct ${totCls}">${arrow(tot25,tot26)} ${totPct}%</span>
+      <span class="yoy-abs">${tot26>=tot25?'+':''}${fmtFull(tot26-tot25)}</span>
+    </div>
+  </div>`;
+
+yoyLobs.forEach(l => {
+  const s25 = sum(l.d25), s26 = sum(l.d26);
+  const pct = yoyPct(s25, s26);
+  const cls = deltaSign(s25, s26);
+  yoyCards.innerHTML += `
+    <div class="yoy-card" style="--yc:${l.color}">
+      <div class="yoy-lob">${l.name}</div>
+      <div class="yoy-row"><span class="yoy-year">2025</span><span class="yoy-val">${fmtFull(s25)}</span></div>
+      <div class="yoy-row"><span class="yoy-year">2026</span><span class="yoy-val">${fmtFull(s26)}</span></div>
+      <hr class="yoy-sep"/>
+      <div class="yoy-delta">
+        <span class="yoy-pct ${cls}">${arrow(s25,s26)} ${pct}%</span>
+        <span class="yoy-abs">${s26>=s25?'+':''}${fmtFull(s26-s25)}</span>
+      </div>
+    </div>`;
+});
+
+// ---- YoY GROUPED BAR CHART ----
+new Chart(document.getElementById('cYoY'), {
+  type: 'bar',
+  data: {
+    labels: yoyLobs.map(l => l.name),
+    datasets: [
+      {
+        label: '2025 (Jan–Mei)',
+        data: yoyLobs.map(l => sum(l.d25)),
+        backgroundColor: h2r('#64748b', 0.55),
+        borderColor: '#94a3b8',
+        borderWidth: 1.5,
+        borderRadius: 6,
+        borderSkipped: false,
+      },
+      {
+        label: '2026 (Jan–Mei)',
+        data: yoyLobs.map(l => sum(l.d26)),
+        backgroundColor: yoyLobs.map(l => h2r(l.color, 0.85)),
+        borderColor: yoyLobs.map(l => l.color),
+        borderWidth: 1.5,
+        borderRadius: 6,
+        borderSkipped: false,
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 16, font: { size: 11 }, usePointStyle: true } },
+      tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + fmtFull(ctx.raw) } }
+    },
+    scales: {
+      x: { grid: { display: false } },
+      y: { beginAtZero: true, ticks: { callback: v => fmt(v) }, grid: { color: 'rgba(0,0,0,.06)' } }
+    }
+  }
+});
+
+// ---- YoY LINE CHART PER LOB ----
+function yoyLine(canvasId, lob) {
+  new Chart(document.getElementById(canvasId), {
+    type: 'line',
+    data: {
+      labels: months5,
+      datasets: [
+        {
+          label: '2025',
+          data: lob.d25,
+          borderColor: '#94a3b8',
+          backgroundColor: h2r('#94a3b8', 0.08),
+          borderDash: [5, 4],
+          pointBackgroundColor: '#94a3b8',
+          pointRadius: 4,
+          tension: 0.4,
+          borderWidth: 2,
+        },
+        {
+          label: '2026',
+          data: lob.d26,
+          borderColor: lob.color,
+          backgroundColor: h2r(lob.color, 0.1),
+          fill: true,
+          pointBackgroundColor: lob.color,
+          pointRadius: 5,
+          tension: 0.4,
+          borderWidth: 2.5,
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'bottom', labels: { padding: 12, font: { size: 10 }, usePointStyle: true } },
+        tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + fmtFull(ctx.raw) } }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: false, ticks: { callback: v => fmt(v) }, grid: { color: 'rgba(0,0,0,.06)' } }
+      }
+    }
+  });
+}
+
+yoyLine('cYoYtnd',  yoyLobs[0]);
+yoyLine('cYoYman',  yoyLobs[1]);
+yoyLine('cYoYmgpa', yoyLobs[2]);
+yoyLine('cYoYgolo', yoyLobs[3]);
+
+// ---- YoY TABLE ----
+const tYoY = document.getElementById('tYoY');
+yoyLobs.forEach(l => {
+  const s25 = sum(l.d25), s26 = sum(l.d26);
+  const pct = yoyPct(s25, s26);
+  const cls = parseFloat(pct) >= 0 ? '#059669' : '#dc2626';
+  let cells = '';
+  for (let i = 0; i < 5; i++) {
+    const d = l.d26[i] - l.d25[i];
+    const dc = d >= 0 ? '#059669' : '#dc2626';
+    cells += `<td class="n">${fmtFull(l.d25[i])}</td>
+              <td class="n">${fmtFull(l.d26[i])}</td>
+              <td class="n" style="color:${dc};font-size:.7rem">${d>=0?'+':''}${fmtFull(d)}</td>`;
+  }
+  tYoY.innerHTML += `
+    <tr>
+      <td><strong style="color:${l.color}">${l.name}</strong></td>
+      ${cells}
+      <td class="n">${fmtFull(s25)}</td>
+      <td class="n"><strong>${fmtFull(s26)}</strong></td>
+      <td class="n" style="font-weight:700;color:${cls}">${parseFloat(pct)>=0?'↑ +':'↓ '}${pct}%</td>
+    </tr>`;
+});
+
+// Total row
+const totCells = months5.map((_,i) => {
+  const t25 = yoyLobs.reduce((a,l)=>a+l.d25[i],0);
+  const t26 = yoyLobs.reduce((a,l)=>a+l.d26[i],0);
+  const d = t26-t25;
+  const dc = d>=0?'#059669':'#dc2626';
+  return `<td class="n"><em>${fmtFull(t25)}</em></td><td class="n"><strong>${fmtFull(t26)}</strong></td><td class="n" style="color:${dc};font-size:.7rem">${d>=0?'+':''}${fmtFull(d)}</td>`;
+}).join('');
+const totPctAll = yoyPct(tot25, tot26);
+const totClsAll = parseFloat(totPctAll)>=0?'#059669':'#dc2626';
+tYoY.innerHTML += `
+  <tr style="border-top:2px solid rgba(0,0,0,.1);background:rgba(0,0,0,.02)">
+    <td><strong>TOTAL ITDC</strong></td>
+    ${totCells}
+    <td class="n"><strong>${fmtFull(tot25)}</strong></td>
+    <td class="n"><strong>${fmtFull(tot26)}</strong></td>
+    <td class="n" style="font-weight:800;color:${totClsAll}">${parseFloat(totPctAll)>=0?'↑ +':'↓ '}${totPctAll}%</td>
+  </tr>`;
+
+</script>
+</body>
+</html>

@@ -92,9 +92,16 @@ const DEFAULT_TICKETS = [
 
 // Load states or initialize
 let baseConfigs = (typeof defaultMasterData !== 'undefined') ? defaultMasterData : DEFAULT_CONFIGS;
-let configs = JSON.parse(localStorage.getItem("qms_configs")) || baseConfigs;
-let tickets = JSON.parse(localStorage.getItem("qms_tickets")) || DEFAULT_TICKETS;
+let configs = JSON.parse(localStorage.getItem("configs")) || baseConfigs;
+let tickets = JSON.parse(localStorage.getItem("tickets")) || DEFAULT_TICKETS;
+let surveyResults = JSON.parse(localStorage.getItem("surveyResults")) || [];
 let currentRole = localStorage.getItem("qms_current_role") || "supervisor"; // admin = supervisor
+
+const savedTickets = localStorage.getItem("tickets");
+if(savedTickets) tickets = JSON.parse(savedTickets);
+
+const savedSurvey = localStorage.getItem("surveyResults");
+if(savedSurvey) surveyResults = JSON.parse(savedSurvey);
 
 // State parameters for UI interaction
 let activeView = "dashboard";
@@ -106,8 +113,9 @@ let currentUploadedImages = [];
 
 // Save to storage helper
 function saveState() {
-    localStorage.setItem("qms_configs", JSON.stringify(configs));
-    localStorage.setItem("qms_tickets", JSON.stringify(tickets));
+    localStorage.setItem("configs", JSON.stringify(configs));
+    localStorage.setItem("tickets", JSON.stringify(tickets));
+    localStorage.setItem("surveyResults", JSON.stringify(surveyResults));
     localStorage.setItem("qms_current_role", currentRole);
 }
 
@@ -284,15 +292,19 @@ function renderSidebarNavLinks() {
             <span>Survey</span>
         </a>
         <a href="#" class="nav-link ${activeView === 'officer-scan' ? 'active' : ''}" onclick="switchView('officer-scan')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            <span>Scan QR Inspeksi</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span>Lokasi Inspeksi</span>
+        </a>
+        <a href="#" class="nav-link ${activeView === 'survey-results' ? 'active' : ''}" onclick="switchView('survey-results')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            <span>Hasil Survey</span>
         </a>`;
     } else if (currentRole === "officer") {
         html += `
         <span class="nav-header-label">Officer Lapangan</span>
         <a href="#" class="nav-link ${activeView === 'officer-scan' ? 'active' : ''}" onclick="switchView('officer-scan')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            <span>Scan QR Inspeksi</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span>Lokasi Inspeksi</span>
         </a>`;
     } else {
         // GM, CEO, CX HO can create new tickets for manual improvements/complaints
@@ -332,6 +344,8 @@ function switchView(viewName) {
         renderConfigList();
     } else if (viewName === "officer-scan") {
         renderScanSelect();
+    } else if (viewName === "survey-results") {
+        renderSurveyResults();
     }
 }
 
@@ -471,6 +485,7 @@ function renderConfigList() {
                 <td>
                     <div style="display:flex; gap:8px;">
                         <button class="btn-action-table" style="background:var(--role-officer);" onclick="simulateQRLink('${cfg.locationCode}')">QR</button>
+                        <button class="btn-action-table" style="background:var(--status-progress);" onclick="editConfig('${cfg.id}')">Edit</button>
                         <button class="btn-action-table" style="background:var(--accent-red);" onclick="deleteConfig('${cfg.id}')">Hapus</button>
                     </div>
                 </td>
@@ -568,7 +583,12 @@ function previewManualConfig() {
         });
     }
     
-    const locCode = area.toUpperCase().replace(/\s+/g, '-') + "-" + Math.floor(100 + Math.random() * 900);
+    let locCode = area.toUpperCase().replace(/\s+/g, '-') + "-" + Math.floor(100 + Math.random() * 900);
+    if (typeof editingConfigId !== 'undefined' && editingConfigId) {
+        const existing = configs.find(c => c.id === editingConfigId);
+        if (existing) locCode = existing.locationCode;
+    }
+
     
     tempManualConfig = {
         id: "config-" + Date.now(),
@@ -611,10 +631,22 @@ function closeReviewModal() {
     document.getElementById("modalReviewOverlay").classList.remove("active");
 }
 
+let editingConfigId = null;
+
 function commitManualConfig() {
     if(!tempManualConfig) return;
     
-    configs.push(tempManualConfig);
+    if (editingConfigId) {
+        tempManualConfig.id = editingConfigId; // retain old id
+        const index = configs.findIndex(c => c.id === editingConfigId);
+        if (index !== -1) {
+            configs[index] = tempManualConfig;
+        }
+        editingConfigId = null;
+    } else {
+        configs.push(tempManualConfig);
+    }
+    
     saveState();
     
     // Reset Form
@@ -636,6 +668,56 @@ function deleteConfig(cfgId) {
         configs = configs.filter(c => c.id !== cfgId);
         saveState();
         renderConfigList();
+    }
+}
+
+function editConfig(id) {
+    const cfg = configs.find(c => c.id === id);
+    if (!cfg) return;
+    
+    editingConfigId = id; // mark as editing
+
+    // Populate master settings
+    document.getElementById("mqTitle").value = cfg.title || "";
+    document.getElementById("mqType").value = cfg.type || "survey";
+    document.getElementById("mqMember").value = cfg.member || "officer";
+    document.getElementById("mqArea").value = cfg.area || "";
+    document.getElementById("mqJourney").value = cfg.journey || "";
+    document.getElementById("mqCheckPoint").value = cfg.checkpoint || "";
+    document.getElementById("mqTouchPoint").value = cfg.touchpoint || "product";
+    
+    // Clear existing additional questions
+    const container = document.getElementById("additionalQuestionsContainer");
+    if(container) container.innerHTML = "";
+    
+    // Populate questions
+    if(cfg.questions && cfg.questions.length > 0) {
+        cfg.questions.forEach(q => {
+            addAdditionalQuestionField();
+            const blocks = container.querySelectorAll(".glass-card");
+            const newBlock = blocks[blocks.length - 1];
+            if(newBlock) {
+                newBlock.querySelector(".dyn-title").value = q.text || "";
+                newBlock.querySelector(".dyn-type").value = q.type || "single";
+                newBlock.querySelector(".dyn-mandatory").value = q.mandatory ? "yes" : "no";
+            }
+        });
+    }
+    
+    if(typeof openCreateQuestionModal === "function") {
+        openCreateQuestionModal();
+    }
+}
+
+function openNewQuestionModal() {
+    editingConfigId = null;
+    document.getElementById("mqTitle").value = "";
+    document.getElementById("mqArea").value = "";
+    document.getElementById("mqJourney").value = "";
+    document.getElementById("mqCheckPoint").value = "";
+    document.getElementById("additionalQuestionsContainer").innerHTML = "";
+    if(typeof openCreateQuestionModal === "function") {
+        openCreateQuestionModal();
     }
 }
 
@@ -666,6 +748,77 @@ function renderScanSelect() {
         option.textContent = `[${cfg.locationCode}] - ${cfg.area} / ${cfg.checkpoint}`;
         select.appendChild(option);
     });
+}
+
+// UI Toggle for Location Methods
+function setLocMethod(method) {
+    const btnQR = document.getElementById('btnMethodQR');
+    const btnSearch = document.getElementById('btnMethodSearch');
+    const divQR = document.getElementById('locMethodQR');
+    const divSearch = document.getElementById('locMethodSearch');
+
+    if (!btnQR) return; // safety
+
+    if (method === 'qr') {
+        btnQR.className = 'btn-primary';
+        btnSearch.className = '';
+        btnSearch.style.background = 'var(--bg-glass-strong)';
+        btnSearch.style.color = 'var(--text-main)';
+        btnSearch.style.border = '1px solid var(--border-medium)';
+        btnSearch.style.padding = '8px 16px';
+        btnSearch.style.borderRadius = '8px';
+        divQR.style.display = 'block';
+        divSearch.style.display = 'none';
+    } else {
+        btnSearch.className = 'btn-primary';
+        btnSearch.style.background = '';
+        btnSearch.style.border = '';
+        btnQR.className = '';
+        btnQR.style.background = 'var(--bg-glass-strong)';
+        btnQR.style.color = 'var(--text-main)';
+        btnQR.style.border = '1px solid var(--border-medium)';
+        btnQR.style.padding = '8px 16px';
+        btnQR.style.borderRadius = '8px';
+        divSearch.style.display = 'block';
+        divQR.style.display = 'none';
+    }
+}
+
+function simulateQRScan() {
+    const code = document.getElementById('qrCodeInput').value.trim();
+    if (!code) {
+        showGlobalToast("Peringatan", "Silakan masukkan kode QR lokasi!", "error");
+        return;
+    }
+    const select = document.getElementById('locSelectOption');
+    let found = false;
+    for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === code) {
+            select.selectedIndex = i;
+            found = true;
+            break;
+        }
+    }
+    if (found) {
+        loadInspectionQuestions();
+        showGlobalToast("Sukses", `Lokasi ${code} berhasil dipindai!`, "success");
+    } else {
+        showGlobalToast("Gagal", "Kode QR tidak dikenali atau lokasi tidak ditemukan!", "error");
+    }
+}
+
+function filterLocSelect() {
+    const input = document.getElementById('locSearchInput').value.toLowerCase();
+    const select = document.getElementById('locSelectOption');
+    for (let i = 0; i < select.options.length; i++) {
+        const option = select.options[i];
+        // Allow empty option (placeholder) to show always if it exists, or just filter everything
+        if (option.text.toLowerCase().includes(input) || option.value === "") {
+            option.style.display = "";
+        } else {
+            option.style.display = "none";
+        }
+    }
 }
 
 function loadInspectionQuestions() {
@@ -750,7 +903,11 @@ function loadInspectionQuestions() {
                     <button type="button" class="scoring-btn" data-val="0" onclick="selectQuestionScore(this)">Tidak (0)</button>
                     <button type="button" class="scoring-btn" data-val="na" onclick="selectQuestionScore(this)">N/A (Null)</button>
                 </div>
-                <textarea class="shopper-notes-textarea" style="display:none;" placeholder="Tambahkan catatan wajib karena Anda memilih Tidak dengan Catatan..."></textarea>
+                <div class="evidence-container" style="display:none; margin-top:12px;">
+                    <textarea class="shopper-notes-textarea" style="display:block; width:100%; margin-bottom:8px;" placeholder="Tambahkan catatan wajib karena Anda memilih Tidak dengan Catatan..."></textarea>
+                    <label style="display:block; font-size:12px; margin-bottom:4px; color:var(--text-dim);">Upload Bukti (Evidence):</label>
+                    <input type="file" accept="image/*,video/*" class="evidence-upload" style="background:rgba(255,255,255,0.02); border:1px dashed var(--border-strong); padding:8px; width:100%; border-radius:8px; color:var(--text-main); font-size:12px; cursor:pointer;">
+                </div>
             `;
         }
         
@@ -770,13 +927,27 @@ function selectQuestionScore(btn, requireNote = false) {
     parent.querySelectorAll(".scoring-btn").forEach(el => el.classList.remove("selected"));
     btn.classList.add("selected");
     
-    const textarea = parent.parentElement.querySelector(".shopper-notes-textarea");
-    if(textarea) {
+    const evidenceContainer = parent.parentElement.querySelector(".evidence-container");
+    if(evidenceContainer) {
         if(requireNote) {
-            textarea.style.display = "block";
+            evidenceContainer.style.display = "block";
         } else {
-            textarea.style.display = "none";
-            textarea.value = "";
+            evidenceContainer.style.display = "none";
+            const textarea = evidenceContainer.querySelector(".shopper-notes-textarea");
+            if(textarea) textarea.value = "";
+            const fileInput = evidenceContainer.querySelector(".evidence-upload");
+            if(fileInput) fileInput.value = "";
+        }
+    } else {
+        // Fallback for older DOM structures
+        const textarea = parent.parentElement.querySelector(".shopper-notes-textarea");
+        if(textarea) {
+            if(requireNote) {
+                textarea.style.display = "block";
+            } else {
+                textarea.style.display = "none";
+                textarea.value = "";
+            }
         }
     }
 }
@@ -938,6 +1109,19 @@ function submitOfficerInspection() {
     
     // Calculate final score average (ignoring NA because NA is not pushed to scores array)
     const finalScore = scores.length > 0 ? Math.round(scores.reduce((a,b) => a+b, 0) / scores.length) : 100;
+    
+    // Save to surveyResults array for logging
+    const newSurveyResult = {
+        id: "SRV-" + Math.floor(1004 + Math.random() * 9000),
+        location: `${cfg.area} (${cfg.checkpoint})`,
+        type: cfg.type,
+        score: finalScore,
+        notes: combinedNotes,
+        evidence: [...currentUploadedImages],
+        date: new Date().toISOString().split('T')[0],
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    };
+    surveyResults.push(newSurveyResult);
     
     // Save tickets if under perform
     if (finalScore < 70) {
@@ -1273,6 +1457,37 @@ window.addEventListener("click", () => {
     const list = document.getElementById("roleDropdownList");
     if (list) list.classList.remove("active");
 });
+
+function renderSurveyResults() {
+    const tbody = document.querySelector("#surveyResultsTable tbody");
+    if(!tbody) return;
+    
+    if(surveyResults.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:24px; color:var(--text-dim);">Belum ada hasil survey.</td></tr>`;
+        return;
+    }
+    
+    // Sort descending by date & time (newest first)
+    const sorted = [...surveyResults].sort((a,b) => {
+        const dateA = new Date(a.date + " " + a.time);
+        const dateB = new Date(b.date + " " + b.time);
+        return dateB - dateA;
+    });
+    
+    tbody.innerHTML = "";
+    sorted.forEach(res => {
+        let evHtml = res.evidence && res.evidence.length > 0 ? `<div style="margin-top:4px;"><a href="${res.evidence[0]}" target="_blank" style="color:var(--accent-blue); font-size:11px;">Lihat Bukti</a></div>` : "";
+        let notesHtml = res.notes ? `<div style="font-size:11px; color:var(--text-dim); margin-top:4px;">${res.notes}</div>` : `<div style="font-size:11px; color:var(--text-dim); margin-top:4px;">-</div>`;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>${res.date} <br><span style="font-size:11px; color:var(--text-dim);">${res.time}</span></td>
+            <td>${res.location}<br><span style="font-size:11px; color:var(--text-dim);">Tipe: ${res.type.toUpperCase()}</span></td>
+            <td><strong style="color:${res.score < 70 ? 'var(--accent-red)' : 'var(--accent-green)'}">${res.score}</strong></td>
+            <td>${notesHtml}${evHtml}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
 
 window.onload = () => {
     // Initial Nav render

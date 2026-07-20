@@ -212,7 +212,7 @@ function escalateTicketAutomatically(ticket) {
 // Reset Data function
 function resetAllData() {
     if (confirm("Apakah Anda yakin ingin menyetel ulang data ke awal?")) {
-        configs = DEFAULT_CONFIGS;
+        configs = baseConfigs;
         tickets = DEFAULT_TICKETS;
         saveState();
         location.reload();
@@ -283,9 +283,10 @@ function renderSidebarNavLinks() {
     if (currentRole === "supervisor") {
         html += `
         <span class="nav-header-label">Supervisor / Admin</span>
+        <span class="nav-header-label" style="margin-top:10px;">Masterdata</span>
         <a href="#" class="nav-link ${activeView === 'config' ? 'active' : ''}" onclick="switchView('config')">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-            <span>Buat Pertanyaan</span>
+            <span>Daftar Pertanyaan</span>
         </a>
         <a href="#" class="nav-link ${activeView === 'survey' ? 'active' : ''}" onclick="switchView('survey')">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
@@ -443,6 +444,37 @@ function renderTicketTables() {
     });
 }
 
+function toggleConfigStatus(id) {
+    const idx = configs.findIndex(c => c.id === id);
+    if (idx !== -1) {
+        configs[idx].status = configs[idx].status === 'off' ? 'on' : 'off';
+        if (typeof saveConfigs === 'function') saveConfigs();
+        renderConfigList();
+        renderScanSelect();
+    }
+}
+
+// Pagination state for Config Table
+let configCurrentPage = 1;
+let configItemsPerPage = 10;
+
+function changeConfigPage(step) {
+    const totalPages = Math.ceil(configs.length / configItemsPerPage);
+    configCurrentPage += step;
+    if (configCurrentPage < 1) configCurrentPage = 1;
+    if (configCurrentPage > totalPages) configCurrentPage = totalPages;
+    renderConfigList();
+}
+
+function changeConfigItemsPerPage() {
+    const select = document.getElementById("configItemsPerPage");
+    if (select) {
+        configItemsPerPage = parseInt(select.value, 10);
+        configCurrentPage = 1; // Reset to page 1
+        renderConfigList();
+    }
+}
+
 // Render Config list inside Admin panel and Dashboard
 function renderConfigList() {
     const listDiv = document.getElementById("configListContainer");
@@ -453,28 +485,28 @@ function renderConfigList() {
     
     if(configs.length === 0 && dashTable) {
         dashTable.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-dim);">Belum ada konfigurasi pertanyaan aktif.</td></tr>`;
+        return;
     }
     
-    configs.forEach(cfg => {
-        // Render in config sidebar
-        if (listDiv) {
-            const item = document.createElement("div");
-            item.style.cssText = "background:rgba(255,255,255,0.015); border:1px solid var(--border-subtle); border-radius:10px; padding:12px 16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;";
-            item.innerHTML = `
-                <div>
-                    <h4 style="font-size:14px; margin-bottom:4px;">${cfg.title}</h4>
-                    <p style="font-size:11px; color:var(--text-dim);">Touchpoint: ${cfg.touchpoint.toUpperCase()} | Lokasi: ${cfg.area} - ${cfg.checkpoint}</p>
-                </div>
-                <div style="display:flex; gap:8px;">
-                    <button class="btn-action-table" style="background:var(--role-officer);" onclick="simulateQRLink('${cfg.locationCode}')">QR Link</button>
-                    <button class="btn-reset-data" style="padding:4px 8px;" onclick="deleteConfig('${cfg.id}')">Hapus</button>
-                </div>
-            `;
-            listDiv.appendChild(item);
-        }
-        
-        // Render in Dashboard Table
-        if (dashTable) {
+    // Calculate pagination slice for Dashboard Table
+    const startIndex = (configCurrentPage - 1) * configItemsPerPage;
+    const endIndex = startIndex + configItemsPerPage;
+    const paginatedConfigs = configs.slice(startIndex, endIndex);
+    
+    // Update pagination UI
+    const totalPages = Math.ceil(configs.length / configItemsPerPage) || 1;
+    const pageInfo = document.getElementById("configPageInfo");
+    if (pageInfo) {
+        pageInfo.textContent = `Halaman ${configCurrentPage} dari ${totalPages}`;
+    }
+    const btnPrev = document.getElementById("btnConfigPrevPage");
+    const btnNext = document.getElementById("btnConfigNextPage");
+    if (btnPrev) btnPrev.disabled = configCurrentPage === 1;
+    if (btnNext) btnNext.disabled = configCurrentPage === totalPages;
+    
+    // 1. Render Dashboard Table (Paginated)
+    if (dashTable) {
+        paginatedConfigs.forEach(cfg => {
             const tr = document.createElement("tr");
             tr.innerHTML = `
                 <td><strong>${cfg.title}</strong><div style="font-size:11px; color:var(--text-dim); margin-top:4px;">ID: ${cfg.locationCode}</div></td>
@@ -482,6 +514,11 @@ function renderConfigList() {
                 <td><span class="badge-status open" style="background:rgba(255,255,255,0.1); color:white;">${cfg.type.toUpperCase()}</span></td>
                 <td><span class="badge-touchpoint ${cfg.touchpoint.toLowerCase()}">${cfg.touchpoint.toUpperCase()}</span></td>
                 <td>${cfg.questions.length} Soal</td>
+                <td>
+                    <button class="btn-action-table" style="background:${cfg.status === 'off' ? 'var(--text-dim)' : 'var(--status-open)'};" onclick="toggleConfigStatus('${cfg.id}')">
+                        ${cfg.status === 'off' ? 'OFF' : 'ON'}
+                    </button>
+                </td>
                 <td>
                     <div style="display:flex; gap:8px;">
                         <button class="btn-action-table" style="background:var(--role-officer);" onclick="simulateQRLink('${cfg.locationCode}')">QR</button>
@@ -491,8 +528,35 @@ function renderConfigList() {
                 </td>
             `;
             dashTable.appendChild(tr);
+        });
+    }
+
+    // 2. Render list in modal (Unpaginated - limits could be applied if needed)
+    if (listDiv) {
+        // Limit to 100 for modal to avoid lag
+        const modalConfigs = configs.slice(0, 100);
+        modalConfigs.forEach(cfg => {
+            const item = document.createElement("div");
+            item.style.cssText = "background:rgba(255,255,255,0.015); border:1px solid var(--border-subtle); border-radius:10px; padding:12px 16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;";
+            item.innerHTML = `
+                <div>
+                    <h4 style="font-size:14px; margin-bottom:4px;">${cfg.title}</h4>
+                    <p style="font-size:11px; color:var(--text-dim);">Touchpoint: ${cfg.touchpoint.toUpperCase()} | Lokasi: ${cfg.area} - ${cfg.checkpoint}</p>
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn-action-table" style="background:var(--role-officer);" onclick="simulateQRLink('${cfg.locationCode}')">QR Link</button>
+                    <button class="btn-action-table" style="padding:4px 8px;" onclick="deleteConfig('${cfg.id}')">Hapus</button>
+                </div>
+            `;
+            listDiv.appendChild(item);
+        });
+        if (configs.length > 100) {
+            const limitMsg = document.createElement("div");
+            limitMsg.style.cssText = "text-align:center; padding:10px; font-size:12px; color:var(--text-dim);";
+            limitMsg.textContent = `Menampilkan 100 dari ${configs.length} konfigurasi`;
+            listDiv.appendChild(limitMsg);
         }
-    });
+    }
 }
 
 // Manual Dynamic Config Variables
@@ -742,10 +806,32 @@ function renderScanSelect() {
     
     select.innerHTML = '<option value="">-- PILIH LOKASI INSPEKSI (SIMULASI SCAN QR) --</option>';
     
+    // Populate Journey filter dynamically
+    const journeySelect = document.getElementById("locJourneyFilter");
+    if (journeySelect) {
+        journeySelect.innerHTML = '<option value="">-- Semua Journey --</option>';
+        const uniqueJourneys = [...new Set(configs.map(c => c.journey).filter(Boolean))];
+        uniqueJourneys.forEach(j => {
+            const opt = document.createElement("option");
+            opt.value = j;
+            opt.textContent = j;
+            journeySelect.appendChild(opt);
+        });
+    }
+
     configs.forEach(cfg => {
+        if (cfg.status === 'off') return; // Skip if off
+
         const option = document.createElement("option");
         option.value = cfg.locationCode;
-        option.textContent = `[${cfg.locationCode}] - ${cfg.area} / ${cfg.checkpoint}`;
+        
+        // Capitalize touchpoint for display
+        const touchpointDisplay = cfg.touchpoint ? (cfg.touchpoint.charAt(0).toUpperCase() + cfg.touchpoint.slice(1)) : "";
+        option.textContent = `${cfg.title} - ${touchpointDisplay}`;
+        
+        // Add data attributes for advanced filtering
+        if (cfg.journey) option.dataset.journey = cfg.journey;
+        if (cfg.touchpoint) option.dataset.touchpoint = cfg.touchpoint;
         select.appendChild(option);
     });
 }
@@ -808,12 +894,20 @@ function simulateQRScan() {
 }
 
 function filterLocSelect() {
-    const input = document.getElementById('locSearchInput').value.toLowerCase();
+    const journeyFilter = document.getElementById('locJourneyFilter') ? document.getElementById('locJourneyFilter').value : "";
+    const touchpointFilter = document.getElementById('locTouchpointFilter') ? document.getElementById('locTouchpointFilter').value : "";
     const select = document.getElementById('locSelectOption');
     for (let i = 0; i < select.options.length; i++) {
         const option = select.options[i];
-        // Allow empty option (placeholder) to show always if it exists, or just filter everything
-        if (option.text.toLowerCase().includes(input) || option.value === "") {
+        if (option.value === "") {
+            option.style.display = ""; // Always show placeholder
+            continue;
+        }
+        
+        const matchesJourney = journeyFilter === "" || option.dataset.journey === journeyFilter;
+        const matchesTouchpoint = touchpointFilter === "" || option.dataset.touchpoint === touchpointFilter;
+        
+        if (matchesJourney && matchesTouchpoint) {
             option.style.display = "";
         } else {
             option.style.display = "none";

@@ -50,6 +50,7 @@ def main():
             "journey": journey,
             "checkpoint": f"Terminal {area_raw}", # e.g. Terminal Departure
             "touchpoint": touchpoint,
+            "kewenangan": "Langsung",
             "mandatory": True,
             "locationCode": loc_code,
             "questions": []

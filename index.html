@@ -66,11 +66,8 @@
         <!-- Viewport Shell -->
         <main class="app-viewport">
             <header class="app-header">
-                <div class="header-title-area">
-                    <h2 id="headerViewTitle">Dasbor Kualitas Operasional</h2>
-                    <p id="headerViewSubtitle">Pemantauan tiket temuan inspeksi, survey, dan pemenuhan SLA layanan</p>
-                </div>
-                <div class="header-action-area" style="display:flex; gap:12px;">
+                <!-- Title area removed as requested -->
+                <div class="header-action-area" style="display:flex; justify-content:flex-end; width:100%;">
                     <button class="btn-reset-data" onclick="resetAllData()">Reset Simulasi</button>
                 </div>
             </header>
@@ -197,12 +194,19 @@
                                     <label>Check Point</label>
                                     <input type="text" class="config-input" id="mqCheckPoint" placeholder="Contoh: Pintu Masuk">
                                 </div>
-                                <div class="config-form-group" style="grid-column: span 2;">
+                                <div class="config-form-group">
                                     <label>Touch Point</label>
                                     <select class="config-select" id="mqTouchPoint">
                                         <option value="people">People</option>
                                         <option value="process">Process</option>
                                         <option value="product">Product</option>
+                                    </select>
+                                </div>
+                                <div class="config-form-group">
+                                    <label>Kewenangan</label>
+                                    <select class="config-select" id="mqKewenangan">
+                                        <option value="Langsung">Langsung</option>
+                                        <option value="Tidak Langsung">Tidak Langsung</option>
                                     </select>
                                 </div>
                             </div>
@@ -241,9 +245,22 @@
                                         <option value="50">50</option>
                                     </select>
                                     <span>baris</span>
-                                </div>
                             </div>
                             <button class="btn-primary" onclick="openNewQuestionModal()">+ Buat Pertanyaan</button>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; font-size:14px; padding: 0 24px 20px 24px;">
+                            <input type="text" class="config-input" id="configSearchInput" placeholder="Cari Judul / ID..." style="width:200px; padding:6px 12px; border-radius:6px;" oninput="onConfigFilterChange()">
+                            <select id="configFilterKewenangan" class="config-select" style="width: auto; padding: 6px 12px; border-radius:6px;" onchange="onConfigFilterChange()">
+                                <option value="">Semua Kewenangan</option>
+                                <option value="Langsung">Langsung</option>
+                                <option value="Tidak Langsung">Tidak Langsung</option>
+                            </select>
+                            <select id="configFilterTouchpoint" class="config-select" style="width: auto; padding: 6px 12px; border-radius:6px;" onchange="onConfigFilterChange()">
+                                <option value="">Semua Touch Point</option>
+                                <option value="people">People</option>
+                                <option value="process">Process</option>
+                                <option value="product">Product</option>
+                            </select>
                         </div>
                         <div class="ticket-table-wrapper">
                             <table class="ticket-table">
@@ -252,6 +269,7 @@
                                         <th>JUDUL FORM</th>
                                         <th>LOKASI UNIT</th>
                                         <th>TIPE</th>
+                                        <th>KEWENANGAN</th>
                                         <th>TOUCH POINT</th>
                                         <th>JML PERTANYAAN</th>
                                         <th>STATUS</th>

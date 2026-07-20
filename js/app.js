@@ -475,6 +475,11 @@ function changeConfigItemsPerPage() {
     }
 }
 
+function onConfigFilterChange() {
+    configCurrentPage = 1;
+    renderConfigList();
+}
+
 // Render Config list inside Admin panel and Dashboard
 function renderConfigList() {
     const listDiv = document.getElementById("configListContainer");
@@ -483,18 +488,42 @@ function renderConfigList() {
     if (listDiv) listDiv.innerHTML = "";
     if (dashTable) dashTable.innerHTML = "";
     
-    if(configs.length === 0 && dashTable) {
-        dashTable.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-dim);">Belum ada konfigurasi pertanyaan aktif.</td></tr>`;
+    // Filter logic
+    const searchInput = document.getElementById("configSearchInput");
+    const kewenanganSelect = document.getElementById("configFilterKewenangan");
+    const touchpointSelect = document.getElementById("configFilterTouchpoint");
+    
+    let filteredConfigs = configs;
+    
+    if (searchInput && searchInput.value) {
+        const query = searchInput.value.toLowerCase();
+        filteredConfigs = filteredConfigs.filter(c => 
+            (c.title && c.title.toLowerCase().includes(query)) ||
+            (c.locationCode && c.locationCode.toLowerCase().includes(query)) ||
+            (c.area && c.area.toLowerCase().includes(query))
+        );
+    }
+    
+    if (kewenanganSelect && kewenanganSelect.value) {
+        filteredConfigs = filteredConfigs.filter(c => c.kewenangan === kewenanganSelect.value);
+    }
+    
+    if (touchpointSelect && touchpointSelect.value) {
+        filteredConfigs = filteredConfigs.filter(c => c.touchpoint === touchpointSelect.value);
+    }
+
+    if(filteredConfigs.length === 0 && dashTable) {
+        dashTable.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--text-dim);">Tidak ada pertanyaan yang sesuai dengan pencarian.</td></tr>`;
         return;
     }
     
     // Calculate pagination slice for Dashboard Table
     const startIndex = (configCurrentPage - 1) * configItemsPerPage;
     const endIndex = startIndex + configItemsPerPage;
-    const paginatedConfigs = configs.slice(startIndex, endIndex);
+    const paginatedConfigs = filteredConfigs.slice(startIndex, endIndex);
     
     // Update pagination UI
-    const totalPages = Math.ceil(configs.length / configItemsPerPage) || 1;
+    const totalPages = Math.ceil(filteredConfigs.length / configItemsPerPage) || 1;
     const pageInfo = document.getElementById("configPageInfo");
     if (pageInfo) {
         pageInfo.textContent = `Halaman ${configCurrentPage} dari ${totalPages}`;
@@ -512,6 +541,7 @@ function renderConfigList() {
                 <td><strong>${cfg.title}</strong><div style="font-size:11px; color:var(--text-dim); margin-top:4px;">ID: ${cfg.locationCode}</div></td>
                 <td>${cfg.area} <span style="color:var(--text-dim);">(${cfg.checkpoint})</span></td>
                 <td><span class="badge-status open" style="background:rgba(255,255,255,0.1); color:white;">${cfg.type.toUpperCase()}</span></td>
+                <td>${cfg.kewenangan || '-'}</td>
                 <td><span class="badge-touchpoint ${cfg.touchpoint.toLowerCase()}">${cfg.touchpoint.toUpperCase()}</span></td>
                 <td>${cfg.questions.length} Soal</td>
                 <td>
@@ -619,6 +649,7 @@ function previewManualConfig() {
     const journey = document.getElementById("mqJourney").value;
     const checkPoint = document.getElementById("mqCheckPoint").value;
     const touchPoint = document.getElementById("mqTouchPoint").value;
+    const kewenangan = document.getElementById("mqKewenangan").value;
     
     if(!title || !area || !journey || !checkPoint) {
         alert("Harap isi semua Master Settings (Title, Area, Journey, Check Point)!");
@@ -663,6 +694,7 @@ function previewManualConfig() {
         journey: journey,
         checkpoint: checkPoint,
         touchpoint: touchPoint,
+        kewenangan: kewenangan,
         mandatory: true,
         locationCode: locCode,
         questions: parsedQuestions
@@ -678,6 +710,7 @@ function previewManualConfig() {
             <div><strong>Type:</strong> ${tempManualConfig.type.toUpperCase()}</div>
             <div><strong>Member:</strong> ${tempManualConfig.member}</div>
             <div><strong>Touch Point:</strong> ${tempManualConfig.touchpoint.toUpperCase()}</div>
+            <div><strong>Kewenangan:</strong> ${tempManualConfig.kewenangan}</div>
             <div><strong>Area:</strong> ${tempManualConfig.area}</div>
             <div><strong>Journey:</strong> ${tempManualConfig.journey}</div>
             <div style="grid-column:span 2;"><strong>Check Point:</strong> ${tempManualConfig.checkpoint}</div>
@@ -718,6 +751,7 @@ function commitManualConfig() {
     document.getElementById("mqArea").value = "";
     document.getElementById("mqJourney").value = "";
     document.getElementById("mqCheckPoint").value = "";
+    document.getElementById("mqKewenangan").value = "Langsung";
     document.getElementById("additionalQuestionsContainer").innerHTML = "";
     additionalQuestionCount = 0;
     
@@ -749,6 +783,7 @@ function editConfig(id) {
     document.getElementById("mqJourney").value = cfg.journey || "";
     document.getElementById("mqCheckPoint").value = cfg.checkpoint || "";
     document.getElementById("mqTouchPoint").value = cfg.touchpoint || "product";
+    document.getElementById("mqKewenangan").value = cfg.kewenangan || "Langsung";
     
     // Clear existing additional questions
     const container = document.getElementById("additionalQuestionsContainer");
@@ -779,6 +814,7 @@ function openNewQuestionModal() {
     document.getElementById("mqArea").value = "";
     document.getElementById("mqJourney").value = "";
     document.getElementById("mqCheckPoint").value = "";
+    document.getElementById("mqKewenangan").value = "Langsung";
     document.getElementById("additionalQuestionsContainer").innerHTML = "";
     if(typeof openCreateQuestionModal === "function") {
         openCreateQuestionModal();

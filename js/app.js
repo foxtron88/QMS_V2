@@ -547,13 +547,18 @@ function renderConfigList() {
     if (dashTable) {
         paginatedConfigs.forEach(cfg => {
             const tr = document.createElement("tr");
+            const typeStr = (cfg.type || "survey").toUpperCase();
+            const tpStr = (cfg.touchpoint || "product").toUpperCase();
+            const tpClass = (cfg.touchpoint || "product").toLowerCase();
+            const qsLength = cfg.questions ? cfg.questions.length : 0;
+            
             tr.innerHTML = `
-                <td><strong>${cfg.title}</strong><div style="font-size:11px; color:var(--text-dim); margin-top:4px;">ID: ${cfg.locationCode}</div></td>
-                <td>${cfg.area} <span style="color:var(--text-dim);">(${cfg.checkpoint})</span></td>
-                <td><span class="badge-status open" style="background:rgba(255,255,255,0.1); color:white;">${cfg.type.toUpperCase()}</span></td>
+                <td><strong>${cfg.title}</strong><div style="font-size:11px; color:var(--text-dim); margin-top:4px;">ID: ${cfg.locationCode || ''}</div></td>
+                <td>${cfg.area || '-'} <span style="color:var(--text-dim);">(${cfg.checkpoint || '-'})</span></td>
+                <td><span class="badge-status open" style="background:rgba(255,255,255,0.1); color:white;">${typeStr}</span></td>
                 <td>${cfg.kewenangan || '-'}</td>
-                <td><span class="badge-touchpoint ${cfg.touchpoint.toLowerCase()}">${cfg.touchpoint.toUpperCase()}</span></td>
-                <td>${cfg.questions.length} Soal</td>
+                <td><span class="badge-touchpoint ${tpClass}">${tpStr}</span></td>
+                <td>${qsLength} Soal</td>
                 <td>
                     <button class="btn-action-table" style="background:${cfg.status === 'off' ? 'var(--text-dim)' : 'var(--status-open)'};" onclick="toggleConfigStatus('${cfg.id}')">
                         ${cfg.status === 'off' ? 'OFF' : 'ON'}
@@ -578,13 +583,16 @@ function renderConfigList() {
         modalConfigs.forEach(cfg => {
             const item = document.createElement("div");
             item.style.cssText = "background:rgba(255,255,255,0.015); border:1px solid var(--border-subtle); border-radius:10px; padding:12px 16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;";
+            
+            const tpStr = (cfg.touchpoint || "product").toUpperCase();
+            
             item.innerHTML = `
                 <div>
-                    <h4 style="font-size:14px; margin-bottom:4px;">${cfg.title}</h4>
-                    <p style="font-size:11px; color:var(--text-dim);">Touchpoint: ${cfg.touchpoint.toUpperCase()} | Lokasi: ${cfg.area} - ${cfg.checkpoint}</p>
+                    <h4 style="font-size:14px; margin-bottom:4px;">${cfg.title || 'Untitled'}</h4>
+                    <p style="font-size:11px; color:var(--text-dim);">Touchpoint: ${tpStr} | Lokasi: ${cfg.area || '-'} - ${cfg.checkpoint || '-'}</p>
                 </div>
                 <div style="display:flex; gap:8px;">
-                    <button class="btn-action-table" style="background:var(--role-officer);" onclick="simulateQRLink('${cfg.locationCode}')">QR Link</button>
+                    <button class="btn-action-table" style="background:var(--role-officer);" onclick="simulateQRLink('${cfg.locationCode || ''}')">QR Link</button>
                     <button class="btn-action-table" style="padding:4px 8px;" onclick="deleteConfig('${cfg.id}')">Hapus</button>
                 </div>
             `;

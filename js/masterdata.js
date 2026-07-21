@@ -1,48 +1,64 @@
 const defaultMasterData = [
     {
-        "id": "config-1783516046888-0",
-        "title": "Survey Master - Way to airport",
+        "id": "config-1784542475933-0",
+        "title": "Way to airport",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Way to airport",
-        "checkpoint": "Terminal Keberangkatan",
+        "checkpoint": "Terminal Departure",
         "touchpoint": "process",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "WAY-TO-AIRPORT-942",
+        "locationCode": "WAY-TO-AIRPORT-PRC-5933",
         "questions": [
             {
-                "id": "q_1783516046888_0_0_2166",
+                "id": "q_1784542475933_0_0",
                 "text": "1. Apakah akses menuju bandara bebas dari hambatan besar seperti proyek jalan, penutupan jalur, atau kemacetan ekstrem?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_0_1_2610",
+                "id": "q_1784542475933_0_1",
                 "text": "2. Apakah aplikasi navigasi (jika digunakan) menunjukkan rute yang jelas dan akurat menuju bandara?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_0_2_2030",
+                "id": "q_1784542475933_0_2",
                 "text": "3. Apakah pergantian jalur atau belokan menuju bandara ditandai dengan jelas oleh papan penunjuk?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_0_3_8919",
+                "id": "q_1784542475933_0_3",
                 "text": "4. Apakah estimasi waktu tempuh dari titik awal ke bandara sesuai atau lebih cepat dari perkiraan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-1",
+        "title": "Way to airport",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Way to airport",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "WAY-TO-AIRPORT-PRD-5934",
+        "questions": [
             {
-                "id": "q_1783516046888_0_4_4612",
+                "id": "q_1784542475933_1_0",
                 "text": "5. Apakah jumlah signage menuju bandara cukup banyak dan konsisten di sepanjang rute?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_0_5_4676",
+                "id": "q_1784542475933_1_1",
                 "text": "6. Apakah pencahayaan jalan mencukupi, terutama jika perjalanan dilakukan pada malam hari?",
                 "type": "single",
                 "mandatory": true
@@ -50,217 +66,248 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-1",
-        "title": "Survey Master - Arrival at Departure Airport (including parking area)",
+        "id": "config-1784542475933-2",
+        "title": "Arrival at Departure Airport (including parking area)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Arrival at Departure Airport (including parking area)",
-        "checkpoint": "Terminal Keberangkatan",
+        "checkpoint": "Terminal Departure",
         "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "ARRIVAL-AT-DEPARTURE-AIRPORT-INCLUDING-PARKING-AREA-708",
+        "locationCode": "ARRIVAL-AT-DEPA-PPL-5935",
         "questions": [
             {
-                "id": "q_1783516046888_1_0_2220",
+                "id": "q_1784542475933_2_0",
                 "text": "1. Apakah  terdapat staff bandara yang berjaga di area drop off/ parking area?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_1_2106",
+                "id": "q_1784542475933_2_1",
                 "text": "2. Apakah rambut staf pria dalam keadaan yang bersih dan rapi, artinya jambang pendek dan tidak melebihi ujung telinga, tidak menggunakan pomade/gel secara berlebihan, dan rambut dalam potongan pendek?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_2_8869",
+                "id": "q_1784542475933_2_2",
                 "text": "3. Apakah staf pria menggunakan aksesoris yang tidak mencolok, artinya jika menggunakan kacamata, modelnya sederhana/klasik, dan jika menggunakan jam tangan, warna tali jamnya hitam/coklat tua/perak/emas, tidak menggunakan kalung/anting?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_3_9945",
+                "id": "q_1784542475933_2_3",
                 "text": "4. Apakah kondisi wajah staf pria dalam keadaan yang bersih, artinya jenggot dan kumis tidak melebihi 1cm, tidak berminyak, dan dalam keadaan yang rapi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_4_8666",
+                "id": "q_1784542475933_2_4",
                 "text": "5. Apakah staf wanita menggunakan make up yang profesional, tidak terlalu mencolok, dan tidak berlebihan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_5_8204",
+                "id": "q_1784542475933_2_5",
                 "text": "6. Apakah rambut staf wanita dalam keadaan yang bersih dan rapi, artinya jika panjang staf tersebut membentuk sanggul dengan jepit rambut berwarna hitam?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_6_8961",
+                "id": "q_1784542475933_2_6",
                 "text": "7. Apakah staf wanita yang menggunakan hijab dalam keadaan yang bersih dan rapi, artinya kerudung diikat dengan rapi dan kainnya diselipkan ke belakang, hijab menutupi leher dengan sempurna, dan menggunakan aksesoris seperti pin atau bros yang tidak mencolok?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_7_1554",
+                "id": "q_1784542475933_2_7",
                 "text": "8. Apakah staf pria/wanita menggunakan seragam yang membedakan dengan penumpang yang dalam keadaan rapih dan bersih, artinya kemeja dimasukkan ke dalam celana, menggunakan ID card yang terlihat,  seragam tidak kusut, menggunakan dasi dan topi, menggunakan sepatu pantofel oxford?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_8_5618",
+                "id": "q_1784542475933_2_8",
                 "text": "9. Apakah  staff  menyambut dengan postur yang siap untuk melayani penumpang, artinya berdiri tegak dengan kaki sejajar bahu, tangan kanan memegang pergelangan tangan kiri, tidak bermain gadget/mengobrol?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_9_3124",
+                "id": "q_1784542475933_2_9",
                 "text": "10. Apakah staf menggunakan bahasa yang sopan dan profesional saat berbicara dengan penumpang, artinya tidak menggunakan bahasa kasar dan membawa SARA, tidak menghina/merendahkan, dan dalam nada yang netral?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_10_2476",
+                "id": "q_1784542475933_2_10",
                 "text": "11. Apakah staf menunjukkan sesuatu dengan menggunakan tangan kanan yang terbuka?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_11_5314",
+                "id": "q_1784542475933_2_11",
                 "text": "12. Apakah staff  dapat berkomunikasi dengan baik (terutama bahasa Indonesia dan bahasa Inggris)?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_12_4329",
+                "id": "q_1784542475933_2_12",
                 "text": "13. Apakah staff memberikan bantuan sesuai dengan kebutuhan penyandang disabilitas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_13_5864",
+                "id": "q_1784542475933_2_13",
                 "text": "14. Apakah tersedia petugas yang membantu penumpang memarkirkan kendaraan dan memastikan proses parkir tidak menganggu kenyamanan penumpang?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-3",
+        "title": "Arrival at Departure Airport (including parking area)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Arrival at Departure Airport (including parking area)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "ARRIVAL-AT-DEPA-PRC-5936",
+        "questions": [
             {
-                "id": "q_1783516046888_1_14_1973",
+                "id": "q_1784542475933_3_0",
                 "text": "15. Apakah antrean parkir/drop off dikelola dengan sistem antrean yang jelas dan efisien?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_15_9574",
+                "id": "q_1784542475933_3_1",
                 "text": "16. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan pintu masuk dari drop off / parking area?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_16_4114",
+                "id": "q_1784542475933_3_2",
                 "text": "17. Apakah area parkir/drop off area dalam keadaan yang terorganisir, bersih, dan tidak ada sampah yang berserakan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_17_6532",
+                "id": "q_1784542475933_3_3",
                 "text": "18. Apakah tersedia rambu yang jelas yang menunjukkan area parkir khusus, misalnya untuk kendaraan besar, listrik, atau disabilitas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_18_8439",
+                "id": "q_1784542475933_3_4",
                 "text": "19. Apakah tersedia rambu yang jelas yang menunjukkan area parkir khusus, misalnya untuk kendaraan besar, listrik, atau disabilitas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_19_6339",
+                "id": "q_1784542475933_3_5",
                 "text": "20. Apakah ada petunjuk yang jelas menuju area penurunan penumpang dan tempat parkir?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_20_1693",
+                "id": "q_1784542475933_3_6",
                 "text": "21. Apakah area parkir didesain untuk pengguna dengan kebutuhan jalur khusus, seperti area parkir yang dekat dengan lift atau akses langsung ke terminal?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-4",
+        "title": "Arrival at Departure Airport (including parking area)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Arrival at Departure Airport (including parking area)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "ARRIVAL-AT-DEPA-PRD-5937",
+        "questions": [
             {
-                "id": "q_1783516046888_1_21_2775",
+                "id": "q_1784542475933_4_0",
                 "text": "22. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_22_9253",
+                "id": "q_1784542475933_4_1",
                 "text": "23. Apakah parking gate dilengkapi dengan fitur bantuan jika penumpang mengalami kendala?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_23_2513",
+                "id": "q_1784542475933_4_2",
                 "text": "24. Apakah mesin tiket parkir dilengkapi dengan tombol tiket, kamera, fitur bantuan, dan untuk member dapat diberikan kartu khusus?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_24_8477",
-                "text": "25. Apakah ukuran dan jarak parkir antar kendaraan mengikuti standar minimal (\u22652,3m lebar, \u22650,5m jarak), serta area parkir terlihat tertata rapi dan terorganisir?",
+                "id": "q_1784542475933_4_3",
+                "text": "25. Apakah ukuran dan jarak parkir antar kendaraan mengikuti standar minimal (≥2,3m lebar, ≥0,5m jarak), serta area parkir terlihat tertata rapi dan terorganisir?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_25_3441",
+                "id": "q_1784542475933_4_4",
                 "text": "26. Apakah area parkir terawat dengan garis parkir yang jelas dan sensor parkir yang bekerja dengan baik?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_26_4108",
+                "id": "q_1784542475933_4_5",
                 "text": "27. Apakah pencahayaan di  parking area/drop off area cukup dan nyaman, artinya terang namun tidak menyilaukan serta menggabungkan lampu dan cahaya alami?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_27_8866",
+                "id": "q_1784542475933_4_6",
                 "text": "28. Apakah tersedia fasilitas untuk pejalan kaki, artinya jalur nya terlihat jelas dan dalam kondisi baik (rata tidak bergelombang)?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_28_3590",
+                "id": "q_1784542475933_4_7",
                 "text": "29. Apakah tersedia area penurunan penumpang/drop off dekat dengan pintu masuk yang mudah diakses oleh kursi roda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_29_4423",
+                "id": "q_1784542475933_4_8",
                 "text": "30. Apakah area penurunan penumpang/tempat parkir  memadai dan tidak ada kerusakan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_30_9790",
+                "id": "q_1784542475933_4_9",
                 "text": "31. Apakah tersedia kursi roda untuk dipinjam secara gratis?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_31_8273",
+                "id": "q_1784542475933_4_10",
                 "text": "32. Apakah tersedia tempat sampah  yang ditempatkan di lokasi strategis dan mudah diakses oleh penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_32_4793",
+                "id": "q_1784542475933_4_11",
                 "text": "33. Apakah tersedia trolley yang dalam keadaan baik, artinya tidak rusak, dilengkapi dengan rem pada bagian pegangan tangan untuk keamanan dan letaknya strategis sehingga mudah di akses oleh penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_1_33_8063",
+                "id": "q_1784542475933_4_12",
                 "text": "34. Apakah area parkir/drop off area dalam keadaan yang bersih, artinya tidak ada sampah berserakan, debu, dan noda?",
                 "type": "single",
                 "mandatory": true
@@ -268,121 +315,152 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-2",
-        "title": "Survey Master - Public Information Desk",
+        "id": "config-1784542475933-5",
+        "title": "Public Information Desk",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Public Information Desk",
-        "checkpoint": "Terminal Keberangkatan",
+        "checkpoint": "Terminal Departure",
         "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "PUBLIC-INFORMATION-DESK-682",
+        "locationCode": "PUBLIC-INFORMAT-PPL-5938",
         "questions": [
             {
-                "id": "q_1783516046888_2_0_6774",
+                "id": "q_1784542475933_5_0",
                 "text": "1. Apakah  terdapat staff bandara yang berjaga di public information desk?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_2_1_6718",
+                "id": "q_1784542475933_5_1",
                 "text": "2. Apakah rambut staf pria dalam keadaan yang bersih dan rapi, artinya jambang pendek dan tidak melebihi ujung telinga, tidak menggunakan pomade/gel secara berlebihan, dan rambut dalam potongan pendek?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_2_2_4614",
+                "id": "q_1784542475933_5_2",
                 "text": "3. Apakah staf pria menggunakan aksesoris yang tidak mencolok, artinya jika menggunakan kacamata, modelnya sederhana/klasik, dan jika menggunakan jam tangan, warna tali jamnya hitam/coklat tua/perak/emas, tidak menggunakan kalung/anting?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_2_3_2929",
+                "id": "q_1784542475933_5_3",
                 "text": "4. Apakah kondisi wajah staf pria dalam keadaan yang bersih, artinya jenggot dan kumis tidak melebihi 1cm, tidak berminyak, dan dalam keadaan yang rapi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_2_4_5978",
+                "id": "q_1784542475933_5_4",
                 "text": "5. Apakah staf wanita menggunakan make up yang profesional, tidak terlalu mencolok, dan tidak berlebihan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_2_5_1090",
+                "id": "q_1784542475933_5_5",
                 "text": "6. Apakah rambut staf wanita dalam keadaan yang bersih dan rapi, artinya jika panjang staf tersebut membentuk sanggul dengan jepit rambut berwarna hitam?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_2_6_9812",
+                "id": "q_1784542475933_5_6",
                 "text": "7. Apakah staf wanita yang menggunakan hijab dalam keadaan yang bersih dan rapi, artinya kerudung diikat dengan rapi dan kainnya diselipkan ke belakang, hijab menutupi leher dengan sempurna, dan menggunakan aksesoris seperti pin atau bros yang tidak mencolok?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_2_7_2201",
+                "id": "q_1784542475933_5_7",
                 "text": "8. Apakah staf wanita menggunakan aksesoris yang tidak mencolok, artinya jika menggunakan kacamata, modelnya sederhana/klasik, dan jika menggunakan jam tangan, warna tali jamnya hitam/coklat tua/perak/emas, menggunakan maksimal 1 cincin, dan hanya menggunakan 1 pasang anting?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_2_8_3503",
+                "id": "q_1784542475933_5_8",
                 "text": "9. Apakah staf pria/wanita menggunakan seragam yang membedakan dengan penumpang yang dalam keadaan rapih dan bersih, artinya kemeja dimasukkan ke dalam celana, menggunakan ID card yang terlihat,  seragam tidak kusut, menggunakan dasi dan topi, menggunakan sepatu pantofel oxford?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_2_9_4845",
+                "id": "q_1784542475933_5_9",
                 "text": "10. Apakah  staff dari posisi duduk atau berdiri tetap melakukan kontak mata dengan penumpang yang menghampiri sambil tersenyum?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_2_10_6275",
+                "id": "q_1784542475933_5_10",
                 "text": "11. Apakah staf melakukan gestur seperti saat menyambut penumpang dan tersenyum dan melambaikan tangan kecil saat penumpang pergi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_2_11_7752",
+                "id": "q_1784542475933_5_11",
                 "text": "12. Apakah staf berbicara artikulasi yang jelas, tidak terburu-buru atau terlalu lambat?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-6",
+        "title": "Public Information Desk",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Public Information Desk",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "PUBLIC-INFORMAT-PRC-5939",
+        "questions": [
             {
-                "id": "q_1783516046888_2_12_5789",
+                "id": "q_1784542475933_6_0",
                 "text": "13. Apakah proses antrian di public information area tidak memakan waktu lama dengan pengelolaan antrian?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-7",
+        "title": "Public Information Desk",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Public Information Desk",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "PUBLIC-INFORMAT-PRD-5940",
+        "questions": [
             {
-                "id": "q_1783516046888_2_13_3540",
+                "id": "q_1784542475933_7_0",
                 "text": "14. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_2_14_4272",
+                "id": "q_1784542475933_7_1",
                 "text": "15. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan public information desk?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_2_15_2533",
+                "id": "q_1784542475933_7_2",
                 "text": "16. Apakah tersedia komputer dengan koneksi internet yang stabil untuk membantu petugas memberikan layanan dan menjaga kelancaran arus penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_2_16_6413",
+                "id": "q_1784542475933_7_3",
                 "text": "17. Apakah area public information desk dalam keadaan bersih, artinya tidak ada sampah berserakan, debu, atau noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_2_17_9526",
+                "id": "q_1784542475933_7_4",
                 "text": "18. Apakah public information area memiliki desain yang selaras dan harmonis dengan tema serta desain bangunan bandara?",
                 "type": "single",
                 "mandatory": true
@@ -390,289 +468,320 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-3",
-        "title": "Survey Master - Check-in Area",
+        "id": "config-1784542475933-8",
+        "title": "Check-in Area",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Check-in Area",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "CHECK-IN-AREA-501",
+        "locationCode": "CHECK-IN-AREA-PPL-5941",
         "questions": [
             {
-                "id": "q_1783516046888_3_0_9528",
+                "id": "q_1784542475933_8_0",
                 "text": "1. Apakah  terdapat staff bandara yang berjaga di area check-in?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_1_8812",
+                "id": "q_1784542475933_8_1",
                 "text": "2. Apakah rambut staf pria dalam keadaan yang bersih dan rapi, artinya jambang pendek dan tidak melebihi ujung telinga, tidak menggunakan pomade/gel secara berlebihan, dan rambut dalam potongan pendek?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_2_9611",
+                "id": "q_1784542475933_8_2",
                 "text": "3. Apakah staf pria menggunakan aksesoris yang tidak mencolok, artinya jika menggunakan kacamata, modelnya sederhana/klasik, dan jika menggunakan jam tangan, warna tali jamnya hitam/coklat tua/perak/emas, tidak menggunakan kalung/anting?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_3_9095",
+                "id": "q_1784542475933_8_3",
                 "text": "4. Apakah kondisi wajah staf pria dalam keadaan yang bersih, artinya jenggot dan kumis tidak melebihi 1cm, tidak berminyak, dan dalam keadaan yang rapi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_4_9143",
+                "id": "q_1784542475933_8_4",
                 "text": "5. Apakah staf wanita menggunakan make up yang profesional, tidak terlalu mencolok, dan tidak berlebihan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_5_5601",
+                "id": "q_1784542475933_8_5",
                 "text": "6. Apakah rambut staf wanita dalam keadaan yang bersih dan rapi, artinya jika panjang staf tersebut membentuk sanggul dengan jepit rambut berwarna hitam?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_6_7509",
+                "id": "q_1784542475933_8_6",
                 "text": "7. Apakah staf wanita yang menggunakan hijab dalam keadaan yang bersih dan rapi, artinya kerudung diikat dengan rapi dan kainnya diselipkan ke belakang, hijab menutupi leher dengan sempurna, dan menggunakan aksesoris seperti pin atau bros yang tidak mencolok?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_7_9013",
+                "id": "q_1784542475933_8_7",
                 "text": "8. Apakah staf wanita menggunakan aksesoris yang tidak mencolok, artinya jika menggunakan kacamata, modelnya sederhana/klasik, dan jika menggunakan jam tangan, warna tali jamnya hitam/coklat tua/perak/emas, menggunakan maksimal 1 cincin, dan hanya menggunakan 1 pasang anting?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_8_2211",
+                "id": "q_1784542475933_8_8",
                 "text": "9. Apakah staf pria/wanita menggunakan seragam yang membedakan dengan penumpang yang dalam keadaan rapih dan bersih, artinya kemeja dimasukkan ke dalam celana, menggunakan ID card yang terlihat,  seragam tidak kusut, menggunakan dasi dan topi, menggunakan sepatu pantofel oxford?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_9_1703",
+                "id": "q_1784542475933_8_9",
                 "text": "10. Apakah  staff berdiri saat memberikan salam, menyatukan kedua telapak tangan atau menyimpan telapak tangan kanan\nterbuka di dada kiri, dan tersenyum ringan dengan mata menyipit/mengerut?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_10_9002",
+                "id": "q_1784542475933_8_10",
                 "text": "11. Apakah staf menerima dokumen dari penumpang menggunakan 2 tangan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_11_1076",
+                "id": "q_1784542475933_8_11",
                 "text": "12. Apakah staf menunjuk informasi penting dengan menggunakan telapak tangan kanan terbuka?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_12_7256",
+                "id": "q_1784542475933_8_12",
                 "text": "13. Apakah staff memberikan bantuan sesuai dengan kebutuhan penyandang disabilitas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_13_1768",
+                "id": "q_1784542475933_8_13",
                 "text": "14. Apakah staff memiliki pengetahuan tentang prosedur check-in, peraturan bagasi, dan informasi penerbangan dengan baik?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_14_2176",
+                "id": "q_1784542475933_8_14",
                 "text": "15. Apakah staff mampu mengoperasikan sistem check-in dengan lancar, misalnya tidak terlihat kebingungan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_15_5691",
+                "id": "q_1784542475933_8_15",
                 "text": "16. Apakah staff di counter check-in dapat berkomunikasi dengan baik (terutama dalam bahasa Indonesia dan bahasa Inggris)?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_16_2001",
+                "id": "q_1784542475933_8_16",
                 "text": "17. Apakah staff di counter check-in memberikan solusi yang tepat untuk masalah yang timbul (misalnya, kelebihan bagasi, perubahan jadwal penerbangan, dll)",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_17_4089",
+                "id": "q_1784542475933_8_17",
                 "text": "18. Apakah staff di counter check in menangani keluhan dengan sabar dan profesional, artinya mendengar keluhan tanpa memotong pembicaraan, menjawab dengan nada tenang, dan memberikan alternatif sesuai prosedur?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_18_8524",
+                "id": "q_1784542475933_8_18",
                 "text": "19. Apakah staff di counter check-in mampu berkomunikasi dengan efektif dengan penumpang disabilitas (misalnya, tunarungu, tunanetra)?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-9",
+        "title": "Check-in Area",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Check-in Area",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "CHECK-IN-AREA-PRC-5942",
+        "questions": [
             {
-                "id": "q_1783516046888_3_19_4244",
+                "id": "q_1784542475933_9_0",
                 "text": "20. Apakah proses antrian terorganisir dan tidak memakan waktu lama dengan pengelolaan antrian?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_20_3767",
+                "id": "q_1784542475933_9_1",
                 "text": "21. Apakah prosedur check-in dilakukan dengan cepat dan tidak mengalami gangguan? (idealnya kurang dari 10 menit)",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_21_5150",
+                "id": "q_1784542475933_9_2",
                 "text": "22. Apakah tersedia panduan yang jelas untuk menggunakan mesin self check-in yang mudah dimengerti dan diikuti?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_22_9675",
+                "id": "q_1784542475933_9_3",
                 "text": "23. Apakah proses baggage handling berlangsung efisien dan cepat, misalnya tidak lebih dari 10 menit?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-10",
+        "title": "Check-in Area",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Check-in Area",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "CHECK-IN-AREA-PRD-5943",
+        "questions": [
             {
-                "id": "q_1783516046888_3_23_6883",
+                "id": "q_1784542475933_10_0",
                 "text": "24. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_24_2927",
+                "id": "q_1784542475933_10_1",
                 "text": "25. Apakah area check-in dalam keadaan bersih, artinya tidak ada sampah berserakan, debu, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_25_9095",
+                "id": "q_1784542475933_10_2",
                 "text": "26. Apakah tersedia informasi maskapai dan nomor penerbangan yang terlihat jelas oleh penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_26_3685",
+                "id": "q_1784542475933_10_3",
                 "text": "27. Apakah check-in desk  dilengkapi oleh pengukur berat bagasi dengan layar untuk operator dan penumpang agar penumpang dapat melihat langsung berat bagasinya dan segera mengambil tindakan jika melebihi batas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_27_5620",
+                "id": "q_1784542475933_10_4",
                 "text": "28. Apakah check-in area dilengkapi oleh komputer, printer boarding pass, layar informasi, kursi petugas, conveyor belt, dan timbangan bagasi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_28_8108",
+                "id": "q_1784542475933_10_5",
                 "text": "28. Apakah check-in area dilengkapi oleh komputer, printer boarding pass, layar informasi, kursi petugas, conveyor belt, dan timbangan bagasi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_29_2493",
+                "id": "q_1784542475933_10_6",
                 "text": "29. Apakah boarding pass dan informasi penerbangan diberikan dengan jelas dan lengkap?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_30_1870",
+                "id": "q_1784542475933_10_7",
                 "text": "30. Apakah tersedia queue lines / tali pembatas yang bersih dari kotoran?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_31_3615",
+                "id": "q_1784542475933_10_8",
                 "text": "31. Apakah tiang antrean dibuat dari bahan stainless steel yang kokoh dan aman?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_32_6487",
+                "id": "q_1784542475933_10_9",
                 "text": "32. Apakah tali pembatas memiliki warna yang mencolok dan mudah terlihat untuk memudahkan penumpang mengikuti alur?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_33_5595",
+                "id": "q_1784542475933_10_10",
                 "text": "33. Apakah tersedia mesin self check-in yang dapat berfungsi dengan baik, artinya seluruh mesin dapat digunakan tanpa gangguan dan self-check-in aman digunakan oleh penumpang dengan kerahasiaan data pribadi penumpang yang terjaga?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_34_4300",
+                "id": "q_1784542475933_10_11",
                 "text": "34. Apakah tersedia kursi roda dengan jumlah yang memadai dan diletakkan di lokasi strategis?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_35_6390",
+                "id": "q_1784542475933_10_12",
                 "text": "35. Apakah pijakan kaki di kursi roda dapat diputar untuk kenyamanan pengguna?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_36_7050",
+                "id": "q_1784542475933_10_13",
                 "text": "36. Apakah area drop bagasi dilengkapi dengan fasilitas aksesibilitas untuk penumpang berkebutuhan khusus seperti jalur untuk kursi roda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_37_7403",
+                "id": "q_1784542475933_10_14",
                 "text": "37. Apakah jumlah counter layanan cukup banyak, artinya tidak menyebabkan antrean lebih dari 5 orang per counter pada jam sibuk?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_38_8554",
+                "id": "q_1784542475933_10_15",
                 "text": "38. Apakah counter check-in bersih dan terorganisir, artinya bebas dari debu dan barang yang tidak perlu ?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_39_3170",
+                "id": "q_1784542475933_10_16",
                 "text": "39. Apakah timbangan bagasi telah dikalibrasi oleh instansi metrologi resmi dan memiliki stiker atau tag kalibrasi yang masih berlaku dan terlihat jelas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_40_1926",
+                "id": "q_1784542475933_10_17",
                 "text": "40. Apakah label bagasi terpasang dengan kuat dan tidak mudah lepas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_41_1275",
+                "id": "q_1784542475933_10_18",
                 "text": "41. Apakah counter check-in selalu buka sesuai dengan jadwal penerbangan, artinya dibuku minimal 3-4 jam sebelum jadwal keberangkatan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_42_8533",
+                "id": "q_1784542475933_10_19",
                 "text": "42. Apakah sistem check-in selalu berfungsi dengan baik dan tidak mengalami gangguan yang berkepanjangan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_43_5755",
+                "id": "q_1784542475933_10_20",
                 "text": "43. Apakah tersedia counter check-in yang rendah dan mudah diakses oleh kursi roda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_44_1131",
+                "id": "q_1784542475933_10_21",
                 "text": "44. Apakah tersedia Wi-Fi yang disediakan secara gratis dan disediakan signage yang mudah dipahami di area check-in?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_3_45_9294",
+                "id": "q_1784542475933_10_22",
                 "text": "45. Apakah Wi-Fi di area check-in dapat digunakan dengan baik, artinya koneksi cepat dan stabil di seluruh area?",
                 "type": "single",
                 "mandatory": true
@@ -680,199 +789,230 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-4",
-        "title": "Survey Master - Facility in check-in area (toilet)",
+        "id": "config-1784542475933-11",
+        "title": "Facility in check-in area (toilet)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in check-in area (toilet)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-CHECK-IN-AREA-TOILET-812",
+        "locationCode": "FACILITY-IN-CHE-PPL-5944",
         "questions": [
             {
-                "id": "q_1783516046888_4_0_6572",
+                "id": "q_1784542475933_11_0",
                 "text": "1. Apakah  terdapat staf/cleaning service yang standby di area toilet? (Bukan dedicate personel)",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_1_2489",
+                "id": "q_1784542475933_11_1",
                 "text": "2. Apakah staf/cleaning service yang standby di area toilet dalam keadaan rapi dan bersih, misalnya rambut tersisir rapi atau jika menggunakan hijab maka diikat dan dimasukan ke baju?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_2_2138",
+                "id": "q_1784542475933_11_2",
                 "text": "3. Apakah staf/cleaning service menggunakan atribut yang lengkap, misalnya name tag, atau seragam khusus dengan tulisan \"Facility Care\" di punggung belakang  yang membedakan mereka dengan pengunjung?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_3_2650",
+                "id": "q_1784542475933_11_3",
                 "text": "4. Apakah  staff  menyambut dengan postur yang siap untuk melayani penumpang, artinya berdiri tegak dengan kaki sejajar bahu, tangan kanan memegang pergelangan tangan kiri, tidak bermain gadget/mengobrol?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_4_7891",
+                "id": "q_1784542475933_11_4",
                 "text": "5. Apakah staf menggunakan bahasa yang sopan dan profesional saat berbicara dengan penumpang, artinya tidak menggunakan bahasa kasar dan membawa SARA, tidak menghina/merendahkan, dan dalam nada yang netral?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_5_8884",
+                "id": "q_1784542475933_11_5",
                 "text": "6. Apakah staf menunjukkan sesuatu dengan menggunakan tangan kanan yang terbuka?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_6_5444",
+                "id": "q_1784542475933_11_6",
                 "text": "7. Apakah staff memberikan bantuan sesuai dengan kebutuhan penyandang disabilitas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_7_5446",
+                "id": "q_1784542475933_11_7",
                 "text": "8. Apakah staf membersihkan toilet secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_8_7979",
+                "id": "q_1784542475933_11_8",
                 "text": "9. Apakah staff mengarahkan penumpang untuk menggunakan toilet lainnya jika kondisi toilet sudah penuh?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-12",
+        "title": "Facility in check-in area (toilet)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in check-in area (toilet)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-CHE-PRC-5945",
+        "questions": [
             {
-                "id": "q_1783516046888_4_9_4150",
+                "id": "q_1784542475933_12_0",
                 "text": "10. Apakah proses antrian untuk masuk ke dalam toilet tidak panjang, artinya penumpang hanya menunggu maksimal 3 orang antrian?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-13",
+        "title": "Facility in check-in area (toilet)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in check-in area (toilet)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-CHE-PRD-5946",
+        "questions": [
             {
-                "id": "q_1783516046888_4_10_4272",
+                "id": "q_1784542475933_13_0",
                 "text": "11. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan toilet di area check in?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_11_7964",
+                "id": "q_1784542475933_13_1",
                 "text": "12. Apakah toilet dalam keadaan bersih dan baik, artinya lantai tidak licin, tidak ada sampah berserakan, dan tidak ada yang rusak?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_12_7294",
+                "id": "q_1784542475933_13_2",
                 "text": "13. Apakah desain toilet disesuaikan dan dikonsistenkan dengan tema bandara untuk menciptakan pengalaman yang berkesan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_13_4177",
+                "id": "q_1784542475933_13_3",
                 "text": "14. Apakah toilet memiliki bilik yang dapat dikunci dengan baik dan memberi privasi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_14_7212",
+                "id": "q_1784542475933_13_4",
                 "text": "15. Apakah tersedia dua jenis toilet, yaitu toilet duduk dan toilet jongkok?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_15_2801",
+                "id": "q_1784542475933_13_5",
                 "text": "16. Apakah tersedia pengering tangan yang dalam kondisi baik, artinya seluruhnya menggunakan sensor bebas sentuhan yang dapat berfungsi tanpa kendala?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_16_9309",
+                "id": "q_1784542475933_13_6",
                 "text": "17. Apakah tersedia cermin yang terbuat dari kaca tempered yang tidak mudah pecah dipasang pada ketinggian yang sesuai?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_17_5476",
+                "id": "q_1784542475933_13_7",
                 "text": "18. Apakah toilet dalam keadaan yang harum, artinya tidak ada bau, dan menggunakan pengharum ruangan dengan aroma yang segar yang dipasang pada dispenser otomatis?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_18_3162",
+                "id": "q_1784542475933_13_8",
                 "text": "19. Apakah tersedia wastafel dengan material keramik yang kuat, mudah dibersihkan, dengan sensor bebas sentuhan, dan disediakan dengan tinggi yang berbeda untuk anak-anak?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_19_8651",
+                "id": "q_1784542475933_13_9",
                 "text": "21. Apakah tersedia tempat sampah disetiap titik toilet dan disediakan di setiap bilik toilet?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_20_3544",
+                "id": "q_1784542475933_13_10",
                 "text": "21. Apakah tersedia sabun yang disediakan di dalam dispenser dengan sensor tanpa sentuh?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_21_6606",
+                "id": "q_1784542475933_13_11",
                 "text": "22. Apakah tersedia tisu toilet di area wastafel dan di setiap bilik yang mudah dijangkau?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_22_5525",
+                "id": "q_1784542475933_13_12",
                 "text": "23. Apakah tersedia toilet seat cleaner di tiap bilik toilet dan dapat berfungsi dengan baik?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_23_7905",
+                "id": "q_1784542475933_13_13",
                 "text": "24. Apakah tersedia air yang cukup, artinya air selalu menyala jika dibutuhkan di area wastafel maupun di tiap bilik toilet?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_24_5734",
+                "id": "q_1784542475933_13_14",
                 "text": "25. Apakah tersedia bag holder di toilet yang dalam kondisi bersih, artinya tidak ada sampah berserakan dan dapat digunakan untuk menaruh barang bawaan penumpang dengan aman?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_25_5386",
+                "id": "q_1784542475933_13_15",
                 "text": "26. Apakah tersedia sistem exhaust untuk menjaga sirkulasi udara dan kebersihan udara di dalam toilet?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_26_6051",
+                "id": "q_1784542475933_13_16",
                 "text": "27. Apakah tersedia kursi tunggu di sekitar area toilet yang dalam kondisi baik, artinya tidak rusak dan dapat digunakan dengan baik tanpa khawatir akan jatuh jika di tempati?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_27_9722",
+                "id": "q_1784542475933_13_17",
                 "text": "28. Apakah tersedia stiker edukasi dan larangan, misalnya dilarang jongkok, dilarang merokok, dll?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_28_6630",
+                "id": "q_1784542475933_13_18",
                 "text": "29. Apakah tersedia tanaman di area toilet dalam kondisi yang baik untuk menciptakan suasana segar dan menyenangkan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_29_6362",
+                "id": "q_1784542475933_13_19",
                 "text": "30. Apakah tersedia keset di akses utama yang berbahan microfiber dengan lebar disesuaikan dengan pintu masuk, sedangkan panjangnya minimal cukup untuk tiga langkah orang dewasa?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_4_30_1960",
+                "id": "q_1784542475933_13_20",
                 "text": "31. Apakah pencahayaan toilet dalam keadaan yang baik, artinya terang cahaya lampu merata di setiap sudut ruangan sehingga tidak membahayakan pengguna?",
                 "type": "single",
                 "mandatory": true
@@ -880,103 +1020,134 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-5",
-        "title": "Survey Master - Facility in check-in area (nursery room)",
+        "id": "config-1784542475933-14",
+        "title": "Facility in check-in area (nursery room)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in check-in area (nursery room)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-CHECK-IN-AREA-NURSERY-ROOM-596",
+        "locationCode": "FACILITY-IN-CHE-PPL-5947",
         "questions": [
             {
-                "id": "q_1783516046888_5_0_6596",
+                "id": "q_1784542475933_14_0",
                 "text": "1. Apakah tersedia staf kebersihan yang bertugas untuk membersihkan area nursery room sebelum digunakan oleh penumpang selanjutnya?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-15",
+        "title": "Facility in check-in area (nursery room)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in check-in area (nursery room)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-CHE-PRC-5948",
+        "questions": [
             {
-                "id": "q_1783516046888_5_1_4267",
+                "id": "q_1784542475933_15_0",
                 "text": "2. Apakah proses antrian untuk masuk ke dalam nursery room tidak panjang, artinya penumpang hanya menunggu maksimal 5 menit?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-16",
+        "title": "Facility in check-in area (nursery room)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in check-in area (nursery room)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-CHE-PRD-5949",
+        "questions": [
             {
-                "id": "q_1783516046888_5_2_5477",
+                "id": "q_1784542475933_16_0",
                 "text": "3. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan nursery room di area check in?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_5_3_7668",
+                "id": "q_1784542475933_16_1",
                 "text": "4. Apakah nursery room dalam keadaan bersih, artinya lantai tidak licin, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_5_4_8344",
+                "id": "q_1784542475933_16_2",
                 "text": "5. Apakah desain nursery room disesuaikan dan dikonsistenkan dengan tema bandara untuk menciptakan pengalaman yang berkesan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_5_5_9569",
+                "id": "q_1784542475933_16_3",
                 "text": "6. Apakah tersedia informasi seputar budaya lokal melalui poster atau video pendek yang dapat dinikmati oleh pengguna selama menggunakan nursery room?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_5_6_1411",
+                "id": "q_1784542475933_16_4",
                 "text": "7. Apakah tersedia pelayanan yang terintegrasi web dan aplikasi yang mudah diakses oleh penumpang yang mencakup fasilitas untuk meminta pertolongan amenities tambahan seperti popok atau handuk bersih?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_5_7_4693",
+                "id": "q_1784542475933_16_5",
                 "text": "8. Apakah tersedia wastafel yang dilengkapi dengan keran yang menggunakan sensor atau self-stop, sabun, hand dryer, cermin, tisu, dan sanitizer untuk membersihkan alat menyusui?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_5_8_4775",
+                "id": "q_1784542475933_16_6",
                 "text": "9. Apakah tersedia sofa yang dibuat dari bahan yang empuk untuk memberikan kenyamanan bagi ibu saat menyusui dan menggunakan corak batik khas daerah daerah di Indonesia?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_5_9_9097",
+                "id": "q_1784542475933_16_7",
                 "text": "10. Apakah tersedia meja bayi, yaitu meja khusus dengan permukaan yang halus untuk mengganti pakaian atau popok bayi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_5_10_5165",
+                "id": "q_1784542475933_16_8",
                 "text": "11. Apakah tersedia dispenser air minum yang menyediakan air panas dan dingin untuk memenuhi kebutuhan ibu dan bayi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_5_11_1521",
+                "id": "q_1784542475933_16_9",
                 "text": "12. Apakah tersedia alat sterlies botol untuk mensterilkan botol susu?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_5_12_2083",
+                "id": "q_1784542475933_16_10",
                 "text": "13. Apakah tersedia tempat sampah yang mudah diakses tanpa perlu menggunakan tangan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_5_13_8994",
+                "id": "q_1784542475933_16_11",
                 "text": "14. Apakah tersedia pengharum ruangan dengan aroma tumbuhan khas Indonesia untuk menjaga kesegaran dan kenyamanan ibu dan bayi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_5_14_2003",
+                "id": "q_1784542475933_16_12",
                 "text": "15. Apakah tersedia signage edukasi dan himbauan mengenai penggunaan fasilitas yang dilengkapi dengan tulisan dalam berbagai bahasa dan simbol yang mudah dimengerti?",
                 "type": "single",
                 "mandatory": true
@@ -984,121 +1155,152 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-6",
-        "title": "Survey Master - Facility in check-in area (musala)",
+        "id": "config-1784542475933-17",
+        "title": "Facility in check-in area (musala)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in check-in area (musala)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-CHECK-IN-AREA-MUSALA-222",
+        "locationCode": "FACILITY-IN-CHE-PPL-5950",
         "questions": [
             {
-                "id": "q_1783516046888_6_0_4184",
+                "id": "q_1784542475933_17_0",
                 "text": "1. Apakah staf membersihkan musala secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-18",
+        "title": "Facility in check-in area (musala)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in check-in area (musala)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-CHE-PRC-5951",
+        "questions": [
             {
-                "id": "q_1783516046888_6_1_4403",
+                "id": "q_1784542475933_18_0",
                 "text": "2. Apakah proses antrian untuk masuk ke musala tidak panjang, artinya waktu tunggu kurang dari 3 menit atau terdapat kurang dari 5 orang dalam antrean?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_6_2_7834",
+                "id": "q_1784542475933_18_1",
                 "text": "3. Apakah lokasi musala mudah dijangkau oleh para penumpang?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-19",
+        "title": "Facility in check-in area (musala)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in check-in area (musala)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-CHE-PRD-5952",
+        "questions": [
             {
-                "id": "q_1783516046888_6_3_2754",
+                "id": "q_1784542475933_19_0",
                 "text": "4. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_6_4_9178",
+                "id": "q_1784542475933_19_1",
                 "text": "5. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan musala di area check in?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_6_5_3620",
+                "id": "q_1784542475933_19_2",
                 "text": "6. Apakah musala dalam keadaan bersih, artinya lantai tidak licin, tidak lembab, tidak berbau, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_6_6_6252",
+                "id": "q_1784542475933_19_3",
                 "text": "7. Apakah interior musala dihiasi dengan motif tradisional lokal, seperti batik atau ornamen kayu ukiran khas Indonesia yang sejalan dengan nilai-nilai lokal dan spiritualitas Islam?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_6_7_2322",
+                "id": "q_1784542475933_19_4",
                 "text": "8. Apakah tersedia pelayanan yang terintegrasi web dan aplikasi yang mudah diakses oleh penumpang yang memungkinkan  mendapatkan informasi jadwal salat dan lokasi musala melalui aplikasi bandara?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_6_8_2653",
+                "id": "q_1784542475933_19_5",
                 "text": "9. Apakah tersedia kursi dengan bahan yang empuk di beranda musala untuk memberikan kenyamanan bagi penumpang yang menunggu atau sedang melepas dan menggunakan sepatu?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_6_9_2127",
+                "id": "q_1784542475933_19_6",
                 "text": "10. Apakah tersedia rak sepatu dengan akses terbuka dan disediakan bagi penumpang dewasa dan anak-anak untuk menyimpan sepatu atau alas kaki?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_6_10_5311",
+                "id": "q_1784542475933_19_7",
                 "text": "11. Apakah tersedia tempat sampah dengan penutup yang rapat?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_6_11_5991",
+                "id": "q_1784542475933_19_8",
                 "text": "12. Apakah terdapat tempat penitipan barang di dekat rak dengan kunci untuk memastikan keamanan barang yang disimpan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_6_12_1314",
+                "id": "q_1784542475933_19_9",
                 "text": "13. Apakah tersedia keset berbahan microfiber untuk menjaga kebersihan area musala?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_6_13_2414",
+                "id": "q_1784542475933_19_10",
                 "text": "14. Apakah tersedia alat salat yang bersih dan lengkap, seperti sarung, sajadah, mukena, dan sutrah harus tersedia untuk digunakan bersama dan diganti secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik digunakan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_6_14_7563",
+                "id": "q_1784542475933_19_11",
                 "text": "15. Apakah tersedia rak alat sholat khusus untuk menyimpan peralatan dan kelengkapan shalat?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_6_15_7393",
+                "id": "q_1784542475933_19_12",
                 "text": "16. Apakah tersedia kursi shalat yang disediakan bagi penumpang yang memerlukan bantuan untuk shalat?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_6_16_7219",
+                "id": "q_1784542475933_19_13",
                 "text": "17. Apakah tersedia pengharum ruangan dengan aroma yang menenangkan, artinya wanginya tidak terlalu kuat?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_6_17_4908",
+                "id": "q_1784542475933_19_14",
                 "text": "18. Apakah tersedia tempat wudhu yang dibuat terpisah untuk pria dan wanita, dengan kondisi yang bersih dan mudah diakses oleh berbagai jenis penumpang?",
                 "type": "single",
                 "mandatory": true
@@ -1106,85 +1308,116 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-7",
-        "title": "Survey Master - Facility in check-in area (smoking room)",
+        "id": "config-1784542475933-20",
+        "title": "Facility in check-in area (smoking room)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in check-in area (smoking room)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-CHECK-IN-AREA-SMOKING-ROOM-253",
+        "locationCode": "FACILITY-IN-CHE-PPL-5953",
         "questions": [
             {
-                "id": "q_1783516046888_7_0_9840",
+                "id": "q_1784542475933_20_0",
                 "text": "1. Apakah staf membersihkan smoking area secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-21",
+        "title": "Facility in check-in area (smoking room)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in check-in area (smoking room)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-CHE-PRC-5954",
+        "questions": [
             {
-                "id": "q_1783516046888_7_1_1172",
+                "id": "q_1784542475933_21_0",
                 "text": "2. Apakah tersedia tempat yang cukup banyak di smoking area, artinya selalu ada tempat dan tidak mengantri?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_7_2_3528",
+                "id": "q_1784542475933_21_1",
                 "text": "3. Apakah smoking room ditempatkan di lokasi yang jauh dari jalur utama pergerakan penumpang, atau di area yang tidak biasa dijangkau oleh penumpang?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-22",
+        "title": "Facility in check-in area (smoking room)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in check-in area (smoking room)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-CHE-PRD-5955",
+        "questions": [
             {
-                "id": "q_1783516046888_7_3_1387",
+                "id": "q_1784542475933_22_0",
                 "text": "4. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan smoking room di area check in?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_7_4_8305",
+                "id": "q_1784542475933_22_1",
                 "text": "5. Apakah tersedia  instruksi yang jelas mengenai penggunaan fasilitas seperti asbak, pengaturan ventilasi, dan cara membuang sampah untuk menjaga kebersihan serta kenyamanan bersama?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_7_5_2050",
+                "id": "q_1784542475933_22_2",
                 "text": "6. Apakah desain smoking area selaras dan harmonis dengan tema serta desain bangunan bandara?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_7_6_8072",
+                "id": "q_1784542475933_22_3",
                 "text": "7. Apakah smoking room dalam keadaan bersih, artinya tidak lembab, terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_7_7_8983",
+                "id": "q_1784542475933_22_4",
                 "text": "8. Apakah tersedia exhaust fan yang berfungsi baik untuk membuat udara tetap segar?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_7_8_6692",
+                "id": "q_1784542475933_22_5",
                 "text": "9. Apakah smoking room dilengkapi dengan APAR (Alat Pemadam Api Ringan) untuk mengurangi risiko kebakaran?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_7_9_4161",
+                "id": "q_1784542475933_22_6",
                 "text": "10. Apakah tersedia asbak yang cukup besar untuk menampung beberapa puntung rokok, memiliki pegangan atau slot, dan terbuat dari bahan tahan api?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_7_10_5048",
+                "id": "q_1784542475933_22_7",
                 "text": "11. Apakah tersedia meja, kursi, dan sandaran dapat disediakan sesuai dengan kons desain area merokok yang diterapkan dan menonjolkan kesan kebudayaan nusantara?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_7_11_1520",
+                "id": "q_1784542475933_22_8",
                 "text": "12. Apakah tersedia tempat sampah yang dilengkapi dengan wadah berpasir di bagian atas, atau menggunakan tempat sampah dengan asbak berlapis kisi besi (grill) untuk memadamkan puntung rokok?",
                 "type": "single",
                 "mandatory": true
@@ -1192,79 +1425,110 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-8",
-        "title": "Survey Master - Facility in check-in area (ATM center)",
+        "id": "config-1784542475933-23",
+        "title": "Facility in check-in area (ATM center)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in check-in area (ATM center)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-CHECK-IN-AREA-ATM-CENTER-568",
+        "locationCode": "FACILITY-IN-CHE-PPL-5956",
         "questions": [
             {
-                "id": "q_1783516046888_8_0_2828",
+                "id": "q_1784542475933_23_0",
                 "text": "1.Apakah staf membersihkan ATM Center secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-24",
+        "title": "Facility in check-in area (ATM center)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in check-in area (ATM center)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-CHE-PRC-5957",
+        "questions": [
             {
-                "id": "q_1783516046888_8_1_7331",
+                "id": "q_1784542475933_24_0",
                 "text": "2. Apakah lokasi ATM Center harus mudah diakses oleh penumpang dari area check-in?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-25",
+        "title": "Facility in check-in area (ATM center)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in check-in area (ATM center)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-CHE-PRD-5958",
+        "questions": [
             {
-                "id": "q_1783516046888_8_2_5947",
-                "text": "3. Apakah ruang ATM Center memiliki minimal 2 mesin aktif dengan jarak antar mesin \u22651 meter dan dilengkapi pembatas fisik (partisi) antar mesin untuk menjaga privasi pengguna?",
+                "id": "q_1784542475933_25_0",
+                "text": "3. Apakah ruang ATM Center memiliki minimal 2 mesin aktif dengan jarak antar mesin ≥1 meter dan dilengkapi pembatas fisik (partisi) antar mesin untuk menjaga privasi pengguna?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_8_3_3295",
+                "id": "q_1784542475933_25_1",
                 "text": "4. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_8_4_8732",
+                "id": "q_1784542475933_25_2",
                 "text": "5. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan ATM Center di area check in?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_8_5_5682",
+                "id": "q_1784542475933_25_3",
                 "text": "6. Apakah area ATM Center memiliki pencahayaan yang baik, artinya tidak terlalu terang dan tidak terlalu gelap?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_8_6_3020",
+                "id": "q_1784542475933_25_4",
                 "text": "7. Apakah ATM Center dalam keadaan bersih, artinya tidak lembab, terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_8_7_4018",
+                "id": "q_1784542475933_25_5",
                 "text": "8. Apakah ATM center tersedia dengan sistem pendingin udara yang lengkap?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_8_8_1777",
+                "id": "q_1784542475933_25_6",
                 "text": "9. Apakah desainATM Center selaras dan harmonis dengan tema serta desain bangunan bandara?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_8_9_8438",
+                "id": "q_1784542475933_25_7",
                 "text": "10. Apakah ATM Center menyediakan beberapa mesin ATM dari berbagai bank dengan dukungan multibahasa untuk melayani penumpang lokal dan internasional?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_8_10_6156",
+                "id": "q_1784542475933_25_8",
                 "text": "11. Apakah tersedia tempat sampah di area ATM untuk membuang sampah kecil agar area ATM tetap bersih?",
                 "type": "single",
                 "mandatory": true
@@ -1272,73 +1536,104 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-9",
-        "title": "Survey Master - Facility in check-in area (charging station)",
+        "id": "config-1784542475933-26",
+        "title": "Facility in check-in area (charging station)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in check-in area (charging station)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-CHECK-IN-AREA-CHARGING-STATION-477",
+        "locationCode": "FACILITY-IN-CHE-PPL-5959",
         "questions": [
             {
-                "id": "q_1783516046888_9_0_6010",
+                "id": "q_1784542475933_26_0",
                 "text": "1.Apakah staf membersihkan charging station secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-27",
+        "title": "Facility in check-in area (charging station)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in check-in area (charging station)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-CHE-PRC-5960",
+        "questions": [
             {
-                "id": "q_1783516046888_9_1_6700",
+                "id": "q_1784542475933_27_0",
                 "text": "2. Apakah tersedia port USB atau stop kontak  yang cukup banyak  artinya selalu ada tempat dan tidak mengantri, artinya dapat langsung menggunakan tanpa harus menunggu atau bergantian (tidak terjadi antrian pengguna)?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_9_2_2862",
+                "id": "q_1784542475933_27_1",
                 "text": "3. Apakah lokasi stop kontak disediakan di kursi ruang tunggu?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-28",
+        "title": "Facility in check-in area (charging station)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in check-in area (charging station)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-CHE-PRD-5961",
+        "questions": [
             {
-                "id": "q_1783516046888_9_3_6977",
+                "id": "q_1784542475933_28_0",
                 "text": "4. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan charging station di area check in?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_9_4_2086",
+                "id": "q_1784542475933_28_1",
                 "text": "5. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_9_5_8806",
+                "id": "q_1784542475933_28_2",
                 "text": "6. Apakah charging station dalam keadaan bersih, artinya terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_9_6_5441",
+                "id": "q_1784542475933_28_3",
                 "text": "7. Apakah tersedia charging locker yang dapat dikunci oleh pengguna?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_9_7_9448",
+                "id": "q_1784542475933_28_4",
                 "text": "8. Apakah desain charging station selaras dan harmonis dengan tema serta desain bangunan bandara?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_9_8_3329",
+                "id": "q_1784542475933_28_5",
                 "text": "9. Apakah charging station menyediakan power outlet tipe C (pandungan eropa, amerika, selatan, dan asia), serta menyediakan outlet tipe lain dan port USB?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_9_9_2164",
+                "id": "q_1784542475933_28_6",
                 "text": "10. Apakah tersedia tempat sampah di area charging station untuk membuang sampah kecil agar area tetap bersih?",
                 "type": "single",
                 "mandatory": true
@@ -1346,61 +1641,92 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-10",
-        "title": "Survey Master - Facility in check-in area (Seating facility)",
+        "id": "config-1784542475933-29",
+        "title": "Facility in check-in area (Seating facility)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in check-in area (Seating facility)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-CHECK-IN-AREA-SEATING-FACILITY-497",
+        "locationCode": "FACILITY-IN-CHE-PPL-5962",
         "questions": [
             {
-                "id": "q_1783516046888_10_0_5932",
+                "id": "q_1784542475933_29_0",
                 "text": "1. Apakah staf membersihkan seating facility secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-30",
+        "title": "Facility in check-in area (Seating facility)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in check-in area (Seating facility)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-CHE-PRC-5963",
+        "questions": [
             {
-                "id": "q_1783516046888_10_1_6347",
+                "id": "q_1784542475933_30_0",
                 "text": "2. Apakah porsi kursi di area ruang tunggu disesuaikan dengan penumpang pada waktu sibuk dan penempatannya juga strategis dan terjangkau oleh penumpang?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-31",
+        "title": "Facility in check-in area (Seating facility)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in check-in area (Seating facility)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-CHE-PRD-5964",
+        "questions": [
             {
-                "id": "q_1783516046888_10_2_6801",
+                "id": "q_1784542475933_31_0",
                 "text": "3.  Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan seating facility di area check in?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_10_3_6987",
+                "id": "q_1784542475933_31_1",
                 "text": "4. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_10_4_4983",
+                "id": "q_1784542475933_31_2",
                 "text": "5. Apakah seating facility dalam keadaan bersih, artinya terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_10_5_2120",
+                "id": "q_1784542475933_31_3",
                 "text": "6. Apakah dudukan kursi memiliki bantalan yang memadai dan dilengkapi dengan arm rest?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_10_6_2697",
+                "id": "q_1784542475933_31_4",
                 "text": "7. Apakah kualitas kursi harus memenuhi spesifikasi yang baik, seperti misalnya material kokoh, anti karat, dan tahan lama sehingga kursi bisa bertahan dalam jangka waktu yang panjang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_10_7_2888",
+                "id": "q_1784542475933_31_5",
                 "text": "8. Apakah tersedia seat cover atau penanda bahwa kursi dikhususkan untuk penumpang prioritas atau penumpang berkebutuhan khusus?",
                 "type": "single",
                 "mandatory": true
@@ -1408,127 +1734,158 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-11",
-        "title": "Survey Master - Facility in check-in area (F&B)",
+        "id": "config-1784542475933-32",
+        "title": "Facility in check-in area (F&B)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in check-in area (F&B)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-CHECK-IN-AREA-FB-774",
+        "locationCode": "FACILITY-IN-CHE-PPL-5965",
         "questions": [
             {
-                "id": "q_1783516046888_11_0_5651",
+                "id": "q_1784542475933_32_0",
                 "text": "1.Apakah staf membersihkan area F&B secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_11_1_4484",
+                "id": "q_1784542475933_32_1",
                 "text": "2. Apakah staf pria/wanita dalam keadaan yang rapih dan bersih,  dan menggunakan seragam dan atribut lengkap yang membedakan mereka dengan pengunjung?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_11_2_8020",
+                "id": "q_1784542475933_32_2",
                 "text": "3. Apakah  staff  menyambut dengan postur yang siap untuk melayani penumpang, artinya berdiri tegak dengan kaki sejajar bahu, tangan kanan memegang pergelangan tangan kiri, tidak bermain gadget/mengobrol?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_11_3_3825",
+                "id": "q_1784542475933_32_3",
                 "text": "4. Apakah staf menggunakan bahasa yang sopan dan profesional saat berbicara dengan penumpang, artinya tidak menggunakan bahasa kasar dan membawa SARA, tidak menghina/merendahkan, dan dalam nada yang netral?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_11_4_7571",
+                "id": "q_1784542475933_32_4",
                 "text": "5. Apakah staf menunjukkan sesuatu dengan menggunakan tangan kanan yang terbuka?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-33",
+        "title": "Facility in check-in area (F&B)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in check-in area (F&B)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-CHE-PRC-5966",
+        "questions": [
             {
-                "id": "q_1783516046888_11_5_9879",
+                "id": "q_1784542475933_33_0",
                 "text": "6. Apakah lokasi F&B  mudah diakses oleh penumpang dari area check-in?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_11_6_6711",
+                "id": "q_1784542475933_33_1",
                 "text": "7. Apakah antrean dalam batas yang wajar, sehingga penumpang tidak menunggu terlalu lama?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-34",
+        "title": "Facility in check-in area (F&B)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in check-in area (F&B)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-CHE-PRD-5967",
+        "questions": [
             {
-                "id": "q_1783516046888_11_7_7313",
+                "id": "q_1784542475933_34_0",
                 "text": "8. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_11_8_6456",
+                "id": "q_1784542475933_34_1",
                 "text": "9. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan area F&B di area check in?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_11_9_3686",
+                "id": "q_1784542475933_34_2",
                 "text": "10. Apakah area F&B memiliki pencahayaan yang baik, artinya tidak terlalu terang dan tidak terlalu gelap?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_11_10_7979",
+                "id": "q_1784542475933_34_3",
                 "text": "11. Apakah area F&B dalam keadaan bersih, artinya tidak lembab, terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_11_11_9721",
+                "id": "q_1784542475933_34_4",
                 "text": "12. Apakah area F&B tersedia dengan sistem pendingin udara yang lengkap?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_11_12_5055",
+                "id": "q_1784542475933_34_5",
                 "text": "13. Apakah dekorasi interior toko menggunakan motif batik, ukiran khas Indonesia, atau sentuhan budaya lokal?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_11_13_4053",
+                "id": "q_1784542475933_34_6",
                 "text": "14. Apakah tersedia tempat sampah di area F&B untuk membuang sampah kecil agar area tetap bersih?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_11_14_1645",
+                "id": "q_1784542475933_34_7",
                 "text": "15. Apakah tersedia papan nama atau logo brand yang jelas dan terlihat?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_11_15_9027",
+                "id": "q_1784542475933_34_8",
                 "text": "16. Apakah tersedia daftar menu dan harga yang jelas dan mudah diakses oleh penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_11_16_8499",
+                "id": "q_1784542475933_34_9",
                 "text": "17. Apakah area dapur tertutup dan tidak terlihat oleh pelanggan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_11_17_3840",
+                "id": "q_1784542475933_34_10",
                 "text": "18. Apakah layanan pemesanan makanan melalui layar sentuh atau aplikasi sehingga memungkinkan penumpang memesan tanpa harus mengantri?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_11_18_6573",
+                "id": "q_1784542475933_34_11",
                 "text": "19. Apakah F&B area menyediakan opsi makanan yang beragam, mulai dari lokal khas daerah Indonesia, internasional, dll?",
                 "type": "single",
                 "mandatory": true
@@ -1536,247 +1893,278 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-12",
-        "title": "Survey Master - Departure Immigration (International Only)",
+        "id": "config-1784542475933-35",
+        "title": "Departure Immigration (International Only)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Departure Immigration (International Only)",
-        "checkpoint": "Terminal Keberangkatan",
+        "checkpoint": "Terminal Departure",
         "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "DEPARTURE-IMMIGRATION-INTERNATIONAL-ONLY-737",
+        "locationCode": "DEPARTURE-IMMIG-PPL-5968",
         "questions": [
             {
-                "id": "q_1783516046888_12_0_5554",
+                "id": "q_1784542475933_35_0",
                 "text": "1. Apakah terdapat staff imigrasi yang standby di meja imigrasi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_1_4661",
+                "id": "q_1784542475933_35_1",
                 "text": "2. Apakah rambut staf pria dalam keadaan yang bersih dan rapi, artinya jambang pendek dan tidak melebihi ujung telinga, tidak menggunakan pomade/gel secara berlebihan, dan rambut dalam potongan pendek?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_2_8697",
+                "id": "q_1784542475933_35_2",
                 "text": "3. Apakah staf pria menggunakan aksesoris yang tidak mencolok, artinya jika menggunakan kacamata, modelnya sederhana/klasik, dan jika menggunakan jam tangan, warna tali jamnya hitam/coklat tua/perak/emas, tidak menggunakan kalung/anting?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_3_6913",
+                "id": "q_1784542475933_35_3",
                 "text": "4. Apakah kondisi wajah staf pria dalam keadaan yang bersih, artinya jenggot dan kumis tidak melebihi 1cm, tidak berminyak, dan dalam keadaan yang rapi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_4_4041",
+                "id": "q_1784542475933_35_4",
                 "text": "5. Apakah staf wanita menggunakan make up yang profesional, tidak terlalu mencolok, dan tidak berlebihan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_5_4029",
+                "id": "q_1784542475933_35_5",
                 "text": "6. Apakah rambut staf wanita dalam keadaan yang bersih dan rapi, artinya jika panjang staf tersebut membentuk sanggul dengan jepit rambut berwarna hitam?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_6_6045",
+                "id": "q_1784542475933_35_6",
                 "text": "7. Apakah staf wanita yang menggunakan hijab dalam keadaan yang bersih dan rapi, artinya kerudung diikat dengan rapi dan kainnya diselipkan ke belakang, hijab menutupi leher dengan sempurna, dan menggunakan aksesoris seperti pin atau bros yang tidak mencolok?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_7_1876",
+                "id": "q_1784542475933_35_7",
                 "text": "8. Apakah staf wanita menggunakan aksesoris yang tidak mencolok, artinya jika menggunakan kacamata, modelnya sederhana/klasik, dan jika menggunakan jam tangan, warna tali jamnya hitam/coklat tua/perak/emas, menggunakan maksimal 1 cincin, dan hanya menggunakan 1 pasang anting?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_8_7564",
+                "id": "q_1784542475933_35_8",
                 "text": "9. Apakah staf pria/wanita menggunakan seragam yang membedakan dengan penumpang yang dalam keadaan rapih dan bersih, artinya kemeja dimasukkan ke dalam celana, menggunakan ID card yang terlihat,  seragam tidak kusut, menggunakan dasi dan topi, menggunakan sepatu pantofel oxford?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_9_6071",
+                "id": "q_1784542475933_35_9",
                 "text": "10. Apakah  staff menyambut dengan postur yang siap untuk melayani penumpang, artinya berdiri tegak dengan kaki sejajar bahu, tangan kanan memegang pergelangan tangan kiri, tidak bermain gadget/mengobrol?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_10_5890",
+                "id": "q_1784542475933_35_10",
                 "text": "11. Apakah staf menggunakan bahasa yang sopan dan profesional saat berbicara dengan penumpang, artinya tidak menggunakan bahasa kasar dan membawa SARA, tidak menghina/merendahkan, dan dalam nada yang netral?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_11_9263",
+                "id": "q_1784542475933_35_11",
                 "text": "12. Apakah staf menunjukkan sesuatu dengan menggunakan tangan kanan yang terbuka?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_12_6720",
+                "id": "q_1784542475933_35_12",
                 "text": "13. Apakah staff memberikan bantuan sesuai dengan kebutuhan penyandang disabilitas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_13_1276",
+                "id": "q_1784542475933_35_13",
                 "text": "14. Apakah staff responsif terhadap pertanyaan dan permintaan bantuan dari penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_14_5189",
+                "id": "q_1784542475933_35_14",
                 "text": "15. Apakah staff imigrasi menangani prosedur imigrasi dengan sabar dan profesional, artinya bertanya dengan sopan, menjawab dengan nada tenang, dan memberikan alternatif sesuai prosedur?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_15_4062",
+                "id": "q_1784542475933_35_15",
                 "text": "16. Apakah staff imigrasi mampu berkomunikasi dengan baik (terutama bahasa Indonesia dan bahasa Inggris)?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_16_1299",
+                "id": "q_1784542475933_35_16",
                 "text": "17. Apakah staff imigrasi mampu memeriksa paspor dan dokumen perjalanan lainnya dengan cepat dan akurat?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_17_3923",
+                "id": "q_1784542475933_35_17",
                 "text": "18. Apakah staff imigrasi mampu menggunakan sistem komputer imigrasi dengan lancar, artinya tidak ada kesalahan input atau butuh bantuan tambahan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_18_9804",
+                "id": "q_1784542475933_35_18",
                 "text": "19. Apakah terdapat petugas yang membantu saat auto gate imigrasi tidak dapat digunakan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-36",
+        "title": "Departure Immigration (International Only)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Departure Immigration (International Only)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "DEPARTURE-IMMIG-PRC-5969",
+        "questions": [
             {
-                "id": "q_1783516046888_12_19_7093",
+                "id": "q_1784542475933_36_0",
                 "text": "20. Apakah antrean untuk proses imigrasi diselesaikan dengan cepat, artinya proses berlangsung tertib dan tidak ada penumpukan antrean?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_20_8484",
+                "id": "q_1784542475933_36_1",
                 "text": "21. Apakah antrean dapat diakses oleh semua penumpang, termasuk yang memiliki kebutuhan aksesbilitas, artinya lebar jalur cukup untuk kursi roda, dll?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_21_3552",
+                "id": "q_1784542475933_36_2",
                 "text": "22. Apakah proses imigrasi diselesaikan dengan cepat, artinya maksimal 15-20 menit sejak pemanggilan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_22_4684",
+                "id": "q_1784542475933_36_3",
                 "text": "23. Apakah prosedur imigrasi dijelaskan dengan jelas dan mudah dipahami (misalnya, melalui signage atau pengumuman)?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_23_9626",
+                "id": "q_1784542475933_36_4",
                 "text": "24. Apakah sistem antrian terorganisir dengan baik, artinya tidak ada kerumunan dan antrean sesuai pada tempatnya?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_24_2915",
+                "id": "q_1784542475933_36_5",
                 "text": "25. Apakah mesin auto gate untuk imigrasi berjalan dengan lancar tanpa hambatan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_25_5884",
+                "id": "q_1784542475933_36_6",
                 "text": "26. Apakah counter imigrasi selalu buka sesuai dengan jadwal kedatangan internasional?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-37",
+        "title": "Departure Immigration (International Only)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Departure Immigration (International Only)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "DEPARTURE-IMMIG-PRD-5970",
+        "questions": [
             {
-                "id": "q_1783516046888_12_26_4025",
+                "id": "q_1784542475933_37_0",
                 "text": "27. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_27_2851",
+                "id": "q_1784542475933_37_1",
                 "text": "28. Apakah area imigrasi dalam keadaan bersih, artinya tidak ada sampah berserakan, debu, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_28_7126",
+                "id": "q_1784542475933_37_2",
                 "text": "29. Apakah suhu di area imigrasi dalam kondisi yang baik, artinya tidak terlalu dingin atau terlalu panas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_29_8623",
+                "id": "q_1784542475933_37_3",
                 "text": "30. Apakah tersedia queue lines / tali pembatas yang bersih dari kotoran?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_30_3832",
+                "id": "q_1784542475933_37_4",
                 "text": "31. Apakah tiang antrean dibuat dari bahan stainless steel yang kokoh dan aman?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_31_5768",
+                "id": "q_1784542475933_37_5",
                 "text": "32. Apakah tali pembatas memiliki warna yang mencolok dan mudah terlihat untuk memudahkan penumpang mengikuti alur?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_32_3090",
+                "id": "q_1784542475933_37_6",
                 "text": "33. Apakah jumlah counter imigrasi memadai sesuai dengan jumlah penumpang yang datang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_33_2069",
+                "id": "q_1784542475933_37_7",
                 "text": "34. Apakah pemindai paspor berfungsi dengan baik, artinya tidak ada error dan terpindai tanpa butuh waktu yang lama?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_34_6748",
+                "id": "q_1784542475933_37_8",
                 "text": "35. Apakah sistem/komputer imigrasi (manual atau e-gate) dapat mengakses database paspor, visa, dan data biometrik secara real-time tanpa gangguan teknis?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_35_7221",
+                "id": "q_1784542475933_37_9",
                 "text": "36. Apakah tersedia meja pemeriksaan imigrasi, komputer personal (PC), dan kursi petugas yang dalam keadaan baik, artinya tidak terlihat ada kerusakan dan dapat digunakan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_36_6794",
+                "id": "q_1784542475933_37_10",
                 "text": "37. Apakah tersedia tempat sampah dengan sistem tutup otomatis yang ditempatkan di lokasi strategis dan mudah diakses oleh penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_37_8576",
+                "id": "q_1784542475933_37_11",
                 "text": "38. Apakah signage jelas dan mudah dibaca?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_12_38_4420",
+                "id": "q_1784542475933_37_12",
                 "text": "39. Apakah terdapat jalur khusus penumpang disabilitas, misalnya tersedia loket khusus dengan ketinggian yang disesuaikan untuk pengguna kursi roda?",
                 "type": "single",
                 "mandatory": true
@@ -1784,247 +2172,278 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-13",
-        "title": "Survey Master - Security Check",
+        "id": "config-1784542475933-38",
+        "title": "Security Check",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Security Check",
-        "checkpoint": "Terminal Keberangkatan",
+        "checkpoint": "Terminal Departure",
         "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "SECURITY-CHECK-728",
+        "locationCode": "SECURITY-CHECK-PPL-5971",
         "questions": [
             {
-                "id": "q_1783516046888_13_0_3931",
+                "id": "q_1784542475933_38_0",
                 "text": "1. Apakah terdapat staff  yang standby di area security checkpoint?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_1_4843",
+                "id": "q_1784542475933_38_1",
                 "text": "2. Apakah rambut staf pria dalam keadaan yang bersih dan rapi, artinya jambang pendek dan tidak melebihi ujung telinga, tidak menggunakan pomade/gel secara berlebihan, dan rambut dalam potongan pendek?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_2_4485",
+                "id": "q_1784542475933_38_2",
                 "text": "3. Apakah staf pria menggunakan aksesoris yang tidak mencolok, artinya jika menggunakan kacamata, modelnya sederhana/klasik, dan jika menggunakan jam tangan, warna tali jamnya hitam/coklat tua/perak/emas, tidak menggunakan kalung/anting?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_3_5393",
+                "id": "q_1784542475933_38_3",
                 "text": "4. Apakah kondisi wajah staf pria dalam keadaan yang bersih, artinya jenggot dan kumis tidak melebihi 1cm, tidak berminyak, dan dalam keadaan yang rapi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_4_4769",
+                "id": "q_1784542475933_38_4",
                 "text": "5. Apakah staf wanita menggunakan make up yang profesional, tidak terlalu mencolok, dan tidak berlebihan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_5_2319",
+                "id": "q_1784542475933_38_5",
                 "text": "6. Apakah rambut staf wanita dalam keadaan yang bersih dan rapi, artinya jika panjang staf tersebut membentuk sanggul dengan jepit rambut berwarna hitam?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_6_8570",
+                "id": "q_1784542475933_38_6",
                 "text": "7. Apakah staf wanita yang menggunakan hijab dalam keadaan yang bersih dan rapi, artinya kerudung diikat dengan rapi dan kainnya diselipkan ke belakang, hijab menutupi leher dengan sempurna, dan menggunakan aksesoris seperti pin atau bros yang tidak mencolok?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_7_2856",
+                "id": "q_1784542475933_38_7",
                 "text": "8. Apakah staf wanita menggunakan aksesoris yang tidak mencolok, artinya jika menggunakan kacamata, modelnya sederhana/klasik, dan jika menggunakan jam tangan, warna tali jamnya hitam/coklat tua/perak/emas, menggunakan maksimal 1 cincin, dan hanya menggunakan 1 pasang anting?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_8_7112",
+                "id": "q_1784542475933_38_8",
                 "text": "9. Apakah staf pria/wanita menggunakan seragam yang membedakan dengan penumpang yang dalam keadaan rapih dan bersih, artinya kemeja dimasukkan ke dalam celana, menggunakan ID card yang terlihat,  seragam tidak kusut, menggunakan dasi, menggunakan sepatu pantofel oxford?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_9_1132",
+                "id": "q_1784542475933_38_9",
                 "text": "10. Apakah  staff menyambut dengan postur yang siap untuk melayani penumpang, artinya berdiri tegak dengan kaki sejajar bahu, tangan kanan memegang pergelangan tangan kiri, tidak bermain gadget/mengobrol?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_10_7168",
+                "id": "q_1784542475933_38_10",
                 "text": "11. Apakah staf menggunakan bahasa yang sopan dan profesional saat berbicara dengan penumpang, artinya tidak menggunakan bahasa kasar dan membawa SARA, tidak menghina/merendahkan, dan dalam nada yang netral?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_11_9081",
+                "id": "q_1784542475933_38_11",
                 "text": "12. Apakah staf menunjukkan sesuatu dengan menggunakan tangan kanan yang terbuka?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_12_2646",
+                "id": "q_1784542475933_38_12",
                 "text": "13. Apakah staff memberikan bantuan sesuai dengan kebutuhan penyandang disabilitas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_13_7465",
+                "id": "q_1784542475933_38_13",
                 "text": "14. Apakah staff memberikan instruksi yang jelas dan mudah dipahami mengenai prosedur pemeriksaan keamanan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_14_2387",
+                "id": "q_1784542475933_38_14",
                 "text": "15. Apakah staff bersikap tegas namun tetap sopan saat melakukan pemeriksaan keamanan, artinya nada suara tegas tanpa membentak dan menggunakan bahasa formal sopan seperti \"silakan, mohon, terima kasih\"?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_15_7311",
+                "id": "q_1784542475933_38_15",
                 "text": "16. Apakah staff bersikap tenang dan profesional, terutama saat menghadapi situasi yang ramai atau terjadi masalah (misalnya, alarm berbunyi, barang mencurigakan)?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_16_5808",
+                "id": "q_1784542475933_38_16",
                 "text": "17. Apakah staff mampu mengoperasikan peralatan keamanan (metal detector, X-ray scanner, body scanner) dengan lancar dan efisien?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_17_2936",
+                "id": "q_1784542475933_38_17",
                 "text": "18. Apakah staff mampu berkomunikasi dengan baik (terutama bahasa Indonesia dan bahasa Inggris)?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_18_4410",
+                "id": "q_1784542475933_38_18",
                 "text": "19. Apakah staff memeriksa penumpang disabilitas dengan hormat dan cara yang aman, artinya tidak menyentuh secara tiba-tiba dan memberikan penjelasan sebelum melakukan pemeriksaan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_19_2065",
+                "id": "q_1784542475933_38_19",
                 "text": "20. Apakah staff mampu menjelaskan prosedur pemeriksaan dengan jelas dan sabar?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-39",
+        "title": "Security Check",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Security Check",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "SECURITY-CHECK-PRC-5972",
+        "questions": [
             {
-                "id": "q_1783516046888_13_20_8400",
+                "id": "q_1784542475933_39_0",
                 "text": "21. Apakah antrean untuk proses SCP diselesaikan dengan cepat, artinya proses berlangsung tertib dan tidak ada penumpukan antrean, artinya waktu tunggu maksimal 5 menit, dan tidak terjadi penumpukan lebih dari 10 orang dalam satu jalur?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_21_3813",
+                "id": "q_1784542475933_39_1",
                 "text": "22. Apakah antrean dapat diakses oleh semua penumpang, termasuk yang memiliki kebutuhan aksesbilitas, artinya lebar jalur cukup untuk kursi roda dan ada area khusus untuk disabilitas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_22_8630",
+                "id": "q_1784542475933_39_2",
                 "text": "23. Apakah proses SCP diselesaikan dengan cepat, artinya maksimal 3 menit sejak masuk ke area SCP?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_23_6210",
+                "id": "q_1784542475933_39_3",
                 "text": "24. Apakah sistem antrian terorganisir dengan baik, artinya tidak ada kerumunan dan antrean sesuai pada tempatnya?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_24_4729",
+                "id": "q_1784542475933_39_4",
                 "text": "25. Apakah proses SCP dilakukan dengan cepat tanpa gangguan, artinya mesin x-ray dan body scanner berfungsi baik?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_25_3116",
+                "id": "q_1784542475933_39_5",
                 "text": "26. Apakah penumpang diberikan opsi pemeriksaan alternatif jika mereka tidak dapat melawati mesin pemindai?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_26_5081",
+                "id": "q_1784542475933_39_6",
                 "text": "27. Apakah jumlah jalur antrean memadai untuk menampung jumlah penumpang?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-40",
+        "title": "Security Check",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Security Check",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "SECURITY-CHECK-PRD-5973",
+        "questions": [
             {
-                "id": "q_1783516046888_13_27_3751",
+                "id": "q_1784542475933_40_0",
                 "text": "28. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_28_1202",
+                "id": "q_1784542475933_40_1",
                 "text": "29. Apakah area SCP dalam keadaan bersih, artinya tidak ada sampah berserakan, debu, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_29_8409",
+                "id": "q_1784542475933_40_2",
                 "text": "30. Apakah suhu di area SCP dalam kondisi yang baik, artinya tidak terlalu dingin atau terlalu panas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_30_3688",
+                "id": "q_1784542475933_40_3",
                 "text": "31. Apakah tersedia queue lines / tali pembatas yang bersih dari kotoran?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_31_3098",
+                "id": "q_1784542475933_40_4",
                 "text": "32. Apakah tiang antrean dibuat dari bahan stainless steel yang kokoh dan aman?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_32_8105",
+                "id": "q_1784542475933_40_5",
                 "text": "33. Apakah tali pembatas memiliki warna yang mencolok dan mudah terlihat untuk memudahkan penumpang mengikuti alur?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_33_1488",
+                "id": "q_1784542475933_40_6",
                 "text": "34. Apakah jumlah security lane memadai sesuai dengan jumlah penumpang yang datang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_34_5408",
+                "id": "q_1784542475933_40_7",
                 "text": "35. Apakah jumlah meja pemeriksaan cukup banyak, artinya tidak menyebabkan antrean lebih dari 5 orang per meja pada jam sibuk?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_35_6022",
+                "id": "q_1784542475933_40_8",
                 "text": "36. Apakah signage jelas dan mudah dibaca?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_36_5281",
+                "id": "q_1784542475933_40_9",
                 "text": "37. Apakah baki tersedia saat akan digunakan dan dalam keadaan yang bersih dan tidak rusak?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_37_8953",
+                "id": "q_1784542475933_40_10",
                 "text": "38. Apakah meja pemeriksaan bersih dan teroganisir, artinya bebas dari debu dan barang tidak perlu?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_13_38_6636",
+                "id": "q_1784542475933_40_11",
                 "text": "39. Apakah jalur khusus penumpang disabilitas jelas dan tidak terhalang?",
                 "type": "single",
                 "mandatory": true
@@ -2032,247 +2451,278 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-14",
-        "title": "Survey Master - Boarding Lounge",
+        "id": "config-1784542475933-41",
+        "title": "Boarding Lounge",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Boarding Lounge",
-        "checkpoint": "Terminal Keberangkatan",
+        "checkpoint": "Terminal Departure",
         "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "BOARDING-LOUNGE-700",
+        "locationCode": "BOARDING-LOUNGE-PPL-5974",
         "questions": [
             {
-                "id": "q_1783516046888_14_0_2936",
+                "id": "q_1784542475933_41_0",
                 "text": "1. Apakah terdapat staff/cleaning service  yang standby di area waiting room?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_1_7385",
+                "id": "q_1784542475933_41_1",
                 "text": "2. Apakah staf/cleaning service yang standby di area toilet dalam keadaan rapi dan bersih, misalnya rambut tersisir rapi atau jika menggunakan hijab maka diikat dan dimasukan ke baju?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_2_6322",
+                "id": "q_1784542475933_41_2",
                 "text": "3. Apakah staf/cleaning service menggunakan atribut yang lengkap, misalnya name tag, atau seragam khusus dengan tulisan \"Facility Care\" di punggung belakang  yang membedakan mereka dengan pengunjung?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_3_9233",
+                "id": "q_1784542475933_41_3",
                 "text": "4. Apakah staf menggunakan bahasa yang sopan dan profesional saat berbicara dengan penumpang, artinya tidak menggunakan bahasa kasar dan membawa SARA, tidak menghina/merendahkan, dan dalam nada yang netral?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_4_8632",
+                "id": "q_1784542475933_41_4",
                 "text": "5. Apakah staff memberikan bantuan sesuai dengan kebutuhan penyandang disabilitas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_5_2045",
+                "id": "q_1784542475933_41_5",
                 "text": "6. Apakah staff responsif terhadap pertanyaan atau permintaan bantuan dari penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_6_1842",
+                "id": "q_1784542475933_41_6",
                 "text": "7. Apakah staff menangani keluhan dengan sabar dan profesional, artinya mendengar keluhan tanpa memotong pembicaraan, menjawab dengan nada tenang, dan memberikan alternatif sesuai prosedur?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_7_2133",
+                "id": "q_1784542475933_41_7",
                 "text": "8. Apakah terdapat staf/TI  yang standby di area waiting room?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_8_6735",
+                "id": "q_1784542475933_41_8",
                 "text": "9. Apakah staf/TI yang standby di area toilet dalam keadaan rapi dan bersih, misalnya rambut tersisir rapi atau jika menggunakan hijab maka diikat dan dimasukan ke baju?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_9_7851",
+                "id": "q_1784542475933_41_9",
                 "text": "10. Apakah staf/TI menggunakan atribut yang lengkap, misalnya name tag, atau seragam khusus yang membedakan mereka dengan penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_10_1822",
+                "id": "q_1784542475933_41_10",
                 "text": "11. Apakah staf/TI menggunakan bahasa yang sopan dan profesional saat berbicara dengan penumpang, artinya tidak menggunakan bahasa kasar dan membawa SARA, tidak menghina/merendahkan, dan dalam nada yang netral?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_11_8551",
+                "id": "q_1784542475933_41_11",
                 "text": "12. Apakah staf/TI memberikan bantuan sesuai dengan kebutuhan penyandang disabilitas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_12_7537",
+                "id": "q_1784542475933_41_12",
                 "text": "13. Apakah staf/TI responsif terhadap pertanyaan atau permintaan bantuan dari penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_13_3065",
+                "id": "q_1784542475933_41_13",
                 "text": "14. Apakah staf/TI menangani keluhan dengan sabar dan profesional, artinya mendengar keluhan tanpa memotong pembicaraan, menjawab dengan nada tenang, dan memberikan alternatif sesuai prosedur?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_14_7343",
+                "id": "q_1784542475933_41_14",
                 "text": "15. Apakah pengumuman yang diberikan oleh staf bandara melalui speaker jelas dan mudah dimengerti?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_15_2715",
+                "id": "q_1784542475933_41_15",
                 "text": "16. Apakah terdapat staf maskapai/ground handling  yang standby di area waiting room?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_16_4673",
+                "id": "q_1784542475933_41_16",
                 "text": "17. Apakah staf maskapai/ground handling yang standby di area toilet dalam keadaan rapi dan bersih, misalnya rambut tersisir rapi atau jika menggunakan hijab maka diikat dan dimasukan ke baju?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_17_1509",
+                "id": "q_1784542475933_41_17",
                 "text": "18. Apakah staf maskapai/ground handling menggunakan atribut yang lengkap, misalnya name tag, atau seragam khusus yang membedakan mereka dengan penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_18_1024",
+                "id": "q_1784542475933_41_18",
                 "text": "19. Apakah staf maskapai/ground handling menggunakan bahasa yang sopan dan profesional saat berbicara dengan penumpang, artinya tidak menggunakan bahasa kasar dan membawa SARA, tidak menghina/merendahkan, dan dalam nada yang netral?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_19_5215",
+                "id": "q_1784542475933_41_19",
                 "text": "20. Apakah staf maskapai/ground handling memberikan bantuan sesuai dengan kebutuhan penyandang disabilitas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_20_3654",
+                "id": "q_1784542475933_41_20",
                 "text": "21. Apakah staf maskapai/ground handling responsif terhadap pertanyaan atau permintaan bantuan dari penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_21_3544",
+                "id": "q_1784542475933_41_21",
                 "text": "22. Apakah maskapai/ground handling menangani keluhan dengan sabar dan profesional, artinya mendengar keluhan tanpa memotong pembicaraan, menjawab dengan nada tenang, dan memberikan alternatif sesuai prosedur?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-42",
+        "title": "Boarding Lounge",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Boarding Lounge",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "BOARDING-LOUNGE-PRC-5975",
+        "questions": [
             {
-                "id": "q_1783516046888_14_22_1806",
+                "id": "q_1784542475933_42_0",
                 "text": "23. Apakah area boarding lounge / gate dapat ditemukan dengan mudah?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_23_9293",
+                "id": "q_1784542475933_42_1",
                 "text": "24. Apakah boarding lounge dapat diakses oleh semua penumpang, termasuk yang memiliki kebutuhan aksesbilitas, artinya lebar jalur cukup untuk kursi roda dan ada area khusus untuk disabilitas?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-43",
+        "title": "Boarding Lounge",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Boarding Lounge",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "BOARDING-LOUNGE-PRD-5976",
+        "questions": [
             {
-                "id": "q_1783516046888_14_24_6197",
+                "id": "q_1784542475933_43_0",
                 "text": "25. Apakah area tempat duduk dapat mengakomodasi para penumpang pada jam sibuk atau pada frekuensi tertinggi bandara?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_25_9008",
+                "id": "q_1784542475933_43_1",
                 "text": "26. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_26_4989",
+                "id": "q_1784542475933_43_2",
                 "text": "27. Apakah kondisi fisik boarding lounge terlihat bersih dan terawat, seperti lantai bebas dari debu dan noda, furnitur tertata rapi tanpa kerusakan, dsb?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_27_7154",
+                "id": "q_1784542475933_43_3",
                 "text": "28. Apakah tersedia Flight Informasi Display System (FIDS) mengenai penerbangan yang tersedia dengan jelas dan mudah diakses, artinya penempatannya di lokasi strategis dan tidak terhalang cahaya belakang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_28_6497",
+                "id": "q_1784542475933_43_4",
                 "text": "29. Apakah kebisingan terkontrol, artinya tidak ada suara yang mengganggu kenyamanan penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_29_8351",
+                "id": "q_1784542475933_43_5",
                 "text": "30. Apakah pencahayaan di boarding lounge cukup dan nyaman, artinya terang namun tidak menyilaukan serta menggabungkan lampu dan cahaya alami?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_30_5419",
+                "id": "q_1784542475933_43_6",
                 "text": "31. Apakah suhu ruangan di boarding lounge terasa nyaman dan sejuk, yaitu tidak terlalu panas atau dingin?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_31_9738",
+                "id": "q_1784542475933_43_7",
                 "text": "32. Apakah aroma di boarding lounge menyenangkan, artinya pengahrum tidak menyengat dan bebas dari bau tidak sedap seperti bau asap rokok dan makanan menyengat?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_32_8650",
+                "id": "q_1784542475933_43_8",
                 "text": "33. Apakah tersedia Wi-Fi yang disediakan secara gratis dan disediakan signage yang mudah dipahami di area check-in?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_33_5801",
+                "id": "q_1784542475933_43_9",
                 "text": "34. Apakah Wi-Fi di area boarding lounge dapat digunakan dengan baik, artinya koneksi cepat dan stabil di seluruh area?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_34_1053",
+                "id": "q_1784542475933_43_10",
                 "text": "35. Apakah tersedia signage yang memudahkan penumpang dan dalam kondisi yang baik, artinya tulisan terbaca dengan jelas dan terdapat di beberapa titik?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_35_6545",
+                "id": "q_1784542475933_43_11",
                 "text": "36. Apakah tersedia tempat sampah dengan sistem tutup otomatis yang ditempatkan di lokasi strategis dan mudah diakses oleh penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_36_6008",
+                "id": "q_1784542475933_43_12",
                 "text": "37. Apakah tersedia Digital Map dan Wayfinding yang dalam keadaan baik mudah diakses, artinya penempatannya di lokasi strategis, terhubung dengan jadwal penerbangan, dan layar sentuh yang responsif?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_37_9085",
+                "id": "q_1784542475933_43_13",
                 "text": "38. Apakah tersedia Digital Banner yang dalam keadaan baik mudah diakses, artinya penempatannya di lokasi strategis, bersih, dan menampilkan informasi yang menarik?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_14_38_3342",
+                "id": "q_1784542475933_43_14",
                 "text": "39. Apakah desain boarding lounge di dekorasi dengan ukiran atau penggunaan arsitektur khas dari berbagai daerah di Indonesia?",
                 "type": "single",
                 "mandatory": true
@@ -2280,199 +2730,230 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-15",
-        "title": "Survey Master - Facility in waiting room (toilet)",
+        "id": "config-1784542475933-44",
+        "title": "Facility in waiting room (toilet)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in waiting room (toilet)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-WAITING-ROOM-TOILET-497",
+        "locationCode": "FACILITY-IN-WAI-PPL-5977",
         "questions": [
             {
-                "id": "q_1783516046888_15_0_2428",
+                "id": "q_1784542475933_44_0",
                 "text": "1. Apakah  terdapat staf/cleaning service yang standby di area toilet? (Bukan dedicate personel)",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_1_3587",
+                "id": "q_1784542475933_44_1",
                 "text": "2. Apakah staf/cleaning service yang standby di area toilet dalam keadaan rapi dan bersih, misalnya rambut tersisir rapi atau jika menggunakan hijab maka diikat dan dimasukan ke baju?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_2_3104",
+                "id": "q_1784542475933_44_2",
                 "text": "3. Apakah staf/cleaning service menggunakan atribut yang lengkap, misalnya name tag, atau seragam khusus dengan tulisan \"Facility Care\" di punggung belakang  yang membedakan mereka dengan pengunjung?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_3_8680",
+                "id": "q_1784542475933_44_3",
                 "text": "4. Apakah  staff  menyambut dengan postur yang siap untuk melayani penumpang, artinya berdiri tegak dengan kaki sejajar bahu, tangan kanan memegang pergelangan tangan kiri, tidak bermain gadget/mengobrol?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_4_1137",
+                "id": "q_1784542475933_44_4",
                 "text": "5. Apakah staf menggunakan bahasa yang sopan dan profesional saat berbicara dengan penumpang, artinya tidak menggunakan bahasa kasar dan membawa SARA, tidak menghina/merendahkan, dan dalam nada yang netral?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_5_9859",
+                "id": "q_1784542475933_44_5",
                 "text": "6. Apakah staf menunjukkan sesuatu dengan menggunakan tangan kanan yang terbuka?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_6_5528",
+                "id": "q_1784542475933_44_6",
                 "text": "7. Apakah staff memberikan bantuan sesuai dengan kebutuhan penyandang disabilitas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_7_5114",
+                "id": "q_1784542475933_44_7",
                 "text": "8. Apakah staf membersihkan toilet secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_8_2222",
+                "id": "q_1784542475933_44_8",
                 "text": "9. Apakah staff mengarahkan penumpang untuk menggunakan toilet lainnya jika kondisi toilet sudah penuh?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-45",
+        "title": "Facility in waiting room (toilet)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (toilet)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRC-5978",
+        "questions": [
             {
-                "id": "q_1783516046888_15_9_7369",
+                "id": "q_1784542475933_45_0",
                 "text": "10. Apakah proses antrian untuk masuk ke dalam toilet tidak panjang, artinya penumpang hanya menunggu maksimal 3 orang antrian?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-46",
+        "title": "Facility in waiting room (toilet)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (toilet)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRD-5979",
+        "questions": [
             {
-                "id": "q_1783516046888_15_10_7157",
+                "id": "q_1784542475933_46_0",
                 "text": "11. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan toilet di area check in?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_11_1494",
+                "id": "q_1784542475933_46_1",
                 "text": "12. Apakah toilet dalam keadaan bersih dan baik, artinya lantai tidak licin, tidak ada sampah berserakan, dan tidak ada yang rusak?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_12_7099",
+                "id": "q_1784542475933_46_2",
                 "text": "13. Apakah desain toilet disesuaikan dan dikonsistenkan dengan tema bandara untuk menciptakan pengalaman yang berkesan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_13_2834",
+                "id": "q_1784542475933_46_3",
                 "text": "14. Apakah toilet memiliki bilik yang dapat dikunci dengan baik dan memberi privasi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_14_3036",
+                "id": "q_1784542475933_46_4",
                 "text": "15. Apakah tersedia dua jenis toilet, yaitu toilet duduk dan toilet jongkok?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_15_7620",
+                "id": "q_1784542475933_46_5",
                 "text": "16. Apakah tersedia pengering tangan yang dalam kondisi baik, artinya seluruhnya menggunakan sensor bebas sentuhan yang dapat berfungsi tanpa kendala?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_16_5402",
+                "id": "q_1784542475933_46_6",
                 "text": "17. Apakah tersedia cermin yang terbuat dari kaca tempered yang tidak mudah pecah dipasang pada ketinggian yang sesuai?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_17_4524",
+                "id": "q_1784542475933_46_7",
                 "text": "18. Apakah toilet dalam keadaan yang harum, artinya tidak ada bau, dan menggunakan pengharum ruangan dengan aroma yang segar yang dipasang pada dispenser otomatis?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_18_6341",
+                "id": "q_1784542475933_46_8",
                 "text": "19. Apakah tersedia wastafel dengan material keramik yang kuat, mudah dibersihkan, dengan sensor bebas sentuhan, dan disediakan dengan tinggi yang berbeda untuk anak-anak?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_19_9708",
+                "id": "q_1784542475933_46_9",
                 "text": "21. Apakah tersedia tempat sampah disetiap titik toilet dan disediakan di setiap bilik toilet?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_20_8806",
+                "id": "q_1784542475933_46_10",
                 "text": "21. Apakah tersedia sabun yang disediakan di dalam dispenser dengan sensor tanpa sentuh?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_21_9080",
+                "id": "q_1784542475933_46_11",
                 "text": "22. Apakah tersedia tisu toilet di area wastafel dan di setiap bilik yang mudah dijangkau?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_22_3727",
+                "id": "q_1784542475933_46_12",
                 "text": "23. Apakah tersedia toilet seat cleaner di tiap bilik toilet dan dapat berfungsi dengan baik?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_23_1751",
+                "id": "q_1784542475933_46_13",
                 "text": "24. Apakah tersedia air yang cukup, artinya air selalu menyala jika dibutuhkan di area wastafel maupun di tiap bilik toilet?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_24_9560",
+                "id": "q_1784542475933_46_14",
                 "text": "25. Apakah tersedia bag holder di toilet yang dalam kondisi bersih, artinya tidak ada sampah berserakan dan dapat digunakan untuk menaruh barang bawaan penumpang dengan aman?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_25_3960",
+                "id": "q_1784542475933_46_15",
                 "text": "26. Apakah tersedia sistem exhaust untuk menjaga sirkulasi udara dan kebersihan udara di dalam toilet?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_26_4946",
+                "id": "q_1784542475933_46_16",
                 "text": "27. Apakah tersedia kursi tunggu di sekitar area toilet yang dalam kondisi baik, artinya tidak rusak dan dapat digunakan dengan baik tanpa khawatir akan jatuh jika di tempati?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_27_4693",
+                "id": "q_1784542475933_46_17",
                 "text": "28. Apakah tersedia stiker edukasi dan larangan, misalnya dilarang jongkok, dilarang merokok, dll?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_28_5975",
+                "id": "q_1784542475933_46_18",
                 "text": "29. Apakah tersedia tanaman di area toilet dalam kondisi yang baik untuk menciptakan suasana segar dan menyenangkan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_29_5537",
+                "id": "q_1784542475933_46_19",
                 "text": "30. Apakah tersedia keset di akses utama yang berbahan microfiber dengan lebar disesuaikan dengan pintu masuk, sedangkan panjangnya minimal cukup untuk tiga langkah orang dewasa?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_15_30_3300",
+                "id": "q_1784542475933_46_20",
                 "text": "31. Apakah pencahayaan toilet dalam keadaan yang baik, artinya terang cahaya lampu merata di setiap sudut ruangan sehingga tidak membahayakan pengguna?",
                 "type": "single",
                 "mandatory": true
@@ -2480,103 +2961,134 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-16",
-        "title": "Survey Master - Facility in waiting room (nursery room)",
+        "id": "config-1784542475933-47",
+        "title": "Facility in waiting room (nursery room)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in waiting room (nursery room)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-WAITING-ROOM-NURSERY-ROOM-523",
+        "locationCode": "FACILITY-IN-WAI-PPL-5980",
         "questions": [
             {
-                "id": "q_1783516046888_16_0_2827",
+                "id": "q_1784542475933_47_0",
                 "text": "1. Apakah tersedia staf kebersihan yang bertugas untuk membersihkan area nursery room sebelum digunakan oleh penumpang selanjutnya?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-48",
+        "title": "Facility in waiting room (nursery room)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (nursery room)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRC-5981",
+        "questions": [
             {
-                "id": "q_1783516046888_16_1_7452",
+                "id": "q_1784542475933_48_0",
                 "text": "2. Apakah proses antrian untuk masuk ke dalam nursery room tidak panjang, artinya penumpang hanya menunggu maksimal 5 menit?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-49",
+        "title": "Facility in waiting room (nursery room)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (nursery room)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRD-5982",
+        "questions": [
             {
-                "id": "q_1783516046888_16_2_9160",
+                "id": "q_1784542475933_49_0",
                 "text": "3. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan nursery room di area waiting room?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_16_3_6901",
+                "id": "q_1784542475933_49_1",
                 "text": "4. Apakah nursery room dalam keadaan bersih, artinya lantai tidak licin, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_16_4_4713",
+                "id": "q_1784542475933_49_2",
                 "text": "5. Apakah desain nursery room disesuaikan dan dikonsistenkan dengan tema bandara untuk menciptakan pengalaman yang berkesan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_16_5_8496",
+                "id": "q_1784542475933_49_3",
                 "text": "6. Apakah tersedia informasi seputar budaya lokal melalui poster atau video pendek yang dapat dinikmati oleh pengguna selama menggunakan nursery room?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_16_6_1652",
+                "id": "q_1784542475933_49_4",
                 "text": "7. Apakah tersedia pelayanan yang terintegrasi web dan aplikasi yang mudah diakses oleh penumpang yang mencakup fasilitas untuk meminta pertolongan amenities tambahan seperti popok atau handuk bersih?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_16_7_7928",
+                "id": "q_1784542475933_49_5",
                 "text": "8. Apakah tersedia wastafel yang dilengkapi dengan keran yang menggunakan sensor atau self-stop, sabun, hand dryer, cermin, tisu, dan sanitizer untuk membersihkan alat menyusui?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_16_8_7537",
+                "id": "q_1784542475933_49_6",
                 "text": "9. Apakah tersedia sofa yang dibuat dari bahan yang empuk untuk memberikan kenyamanan bagi ibu saat menyusui dan menggunakan corak batik khas daerah daerah di Indonesia?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_16_9_5461",
+                "id": "q_1784542475933_49_7",
                 "text": "10. Apakah tersedia meja bayi, yaitu meja khusus dengan permukaan yang halus untuk mengganti pakaian atau popok bayi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_16_10_5114",
+                "id": "q_1784542475933_49_8",
                 "text": "11. Apakah tersedia dispenser air minum yang menyediakan air panas dan dingin untuk memenuhi kebutuhan ibu dan bayi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_16_11_5909",
+                "id": "q_1784542475933_49_9",
                 "text": "12. Apakah tersedia alat sterlies botol untuk mensterilkan botol susu?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_16_12_2380",
+                "id": "q_1784542475933_49_10",
                 "text": "13. Apakah tersedia tempat sampah yang mudah diakses tanpa perlu menggunakan tangan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_16_13_6074",
+                "id": "q_1784542475933_49_11",
                 "text": "14. Apakah tersedia pengharum ruangan dengan aroma tumbuhan khas Indonesia untuk menjaga kesegaran dan kenyamanan ibu dan bayi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_16_14_3072",
+                "id": "q_1784542475933_49_12",
                 "text": "15. Apakah tersedia signage edukasi dan himbauan mengenai penggunaan fasilitas yang dilengkapi dengan tulisan dalam berbagai bahasa dan simbol yang mudah dimengerti?",
                 "type": "single",
                 "mandatory": true
@@ -2584,121 +3096,152 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-17",
-        "title": "Survey Master - Facility in waiting room (musala)",
+        "id": "config-1784542475933-50",
+        "title": "Facility in waiting room (musala)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in waiting room (musala)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-WAITING-ROOM-MUSALA-712",
+        "locationCode": "FACILITY-IN-WAI-PPL-5983",
         "questions": [
             {
-                "id": "q_1783516046888_17_0_6517",
+                "id": "q_1784542475933_50_0",
                 "text": "1. Apakah staf membersihkan musala secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-51",
+        "title": "Facility in waiting room (musala)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (musala)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRC-5984",
+        "questions": [
             {
-                "id": "q_1783516046888_17_1_6197",
+                "id": "q_1784542475933_51_0",
                 "text": "2. Apakah proses antrian untuk masuk ke musala tidak panjang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_17_2_6560",
+                "id": "q_1784542475933_51_1",
                 "text": "3. Apakah lokasi musala mudah dijangkau oleh para penumpang?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-52",
+        "title": "Facility in waiting room (musala)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (musala)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRD-5985",
+        "questions": [
             {
-                "id": "q_1783516046888_17_3_4826",
+                "id": "q_1784542475933_52_0",
                 "text": "4. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_17_4_8362",
+                "id": "q_1784542475933_52_1",
                 "text": "5. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan musala di area waiting room?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_17_5_3952",
+                "id": "q_1784542475933_52_2",
                 "text": "6. Apakah musala dalam keadaan bersih, artinya lantai tidak licin, tidak lembab, tidak berbau, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_17_6_5171",
+                "id": "q_1784542475933_52_3",
                 "text": "7. Apakah ierior musala dihiasi dengan motif tradisional lokal, seperti batik atau ornamen kayu ukiran khas Indonesia yang sejalan dengan nilai-nilai lokal dan spiritualitas Islam?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_17_7_1690",
+                "id": "q_1784542475933_52_4",
                 "text": "8. Apakah tersedia pelayanan yang terintegrasi web dan aplikasi yang mudah diakses oleh penumpang yang memungkinkan  mendapatkan informasi jadwal salat dan lokasi musala melalui aplikasi bandara?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_17_8_6934",
+                "id": "q_1784542475933_52_5",
                 "text": "9. Apakah tersedia kursi dengan bahan yang empuk di beranda musala untuk memberikan kenyamanan bagi penumpang yang menunggu atau sedang melepas dan menggunakan sepatu?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_17_9_7891",
+                "id": "q_1784542475933_52_6",
                 "text": "10. Apakah tersedia rak sepatu dengan akses terbuka dan disediakan bagi penumpang dewasa dan anak-anak untuk menyimpan sepatu atau alas kaki?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_17_10_9270",
+                "id": "q_1784542475933_52_7",
                 "text": "11. Apakah tersedia tempat sampah dengan penutup yang rapat?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_17_11_8305",
+                "id": "q_1784542475933_52_8",
                 "text": "12. Apakah terdapat tempat penitipan barang di dekat rak dengan kunci untuk memastikan keamanan barang yang disimpan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_17_12_2521",
+                "id": "q_1784542475933_52_9",
                 "text": "13. Apakah tersedia keset berbahan microfiber untuk menjaga kebersihan area musala?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_17_13_1588",
+                "id": "q_1784542475933_52_10",
                 "text": "14. Apakah tersedia alat salat yang bersih dan lengkap, seperti sarung, sajadah, mukena, dan sutrah harus tersedia untuk digunakan bersama dan diganti secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik digunakan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_17_14_5569",
+                "id": "q_1784542475933_52_11",
                 "text": "15. Apakah tersedia rak alat sholat khusus untuk menyimpan peralatan dan kelengkapan shalat?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_17_15_8986",
+                "id": "q_1784542475933_52_12",
                 "text": "16. Apakah tersedia kursi shalat yang disediakan bagi penumpang yang memerlukan bantuan untuk shalat?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_17_16_5359",
+                "id": "q_1784542475933_52_13",
                 "text": "17. Apakah tersedia pengharum ruangan dengan aroma yang menenangkan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_17_17_4237",
+                "id": "q_1784542475933_52_14",
                 "text": "18. Apakah tersedia tempat wudhu yang dibuat terpisah untuk pria dan wanita, dengan kondisi yang bersih dan mudah diakses oleh berbagai jenis penumpang?",
                 "type": "single",
                 "mandatory": true
@@ -2706,85 +3249,116 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-18",
-        "title": "Survey Master - Facility in waiting room (smoking room)",
+        "id": "config-1784542475933-53",
+        "title": "Facility in waiting room (smoking room)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in waiting room (smoking room)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-WAITING-ROOM-SMOKING-ROOM-514",
+        "locationCode": "FACILITY-IN-WAI-PPL-5986",
         "questions": [
             {
-                "id": "q_1783516046888_18_0_4702",
+                "id": "q_1784542475933_53_0",
                 "text": "1. Apakah staf membersihkan smoking area secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-54",
+        "title": "Facility in waiting room (smoking room)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (smoking room)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRC-5987",
+        "questions": [
             {
-                "id": "q_1783516046888_18_1_7627",
+                "id": "q_1784542475933_54_0",
                 "text": "2. Apakah tersedia tempat yang cukup banyak di smoking area, artinya selalu ada tempat dan tidak mengantri?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_18_2_5274",
+                "id": "q_1784542475933_54_1",
                 "text": "3. Apakah smoking room ditempatkan di lokasi yang jauh dari jalur utama pergerakan penumpang, atau di area yang tidak biasa dijangkau oleh penumpang?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-55",
+        "title": "Facility in waiting room (smoking room)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (smoking room)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRD-5988",
+        "questions": [
             {
-                "id": "q_1783516046888_18_3_1602",
+                "id": "q_1784542475933_55_0",
                 "text": "4. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan smoking room di area waiting room?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_18_4_7000",
+                "id": "q_1784542475933_55_1",
                 "text": "5. Apakah tersedia  instruksi yang jelas mengenai penggunaan fasilitas seperti asbak, pengaturan ventilasi, dan cara membuang sampah untuk menjaga kebersihan serta kenyamanan bersama?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_18_5_1126",
+                "id": "q_1784542475933_55_2",
                 "text": "6. Apakah desain smoking area selaras dan harmonis dengan tema serta desain bangunan bandara?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_18_6_9624",
+                "id": "q_1784542475933_55_3",
                 "text": "7. Apakah smoking room dalam keadaan bersih, artinya tidak lembab, terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_18_7_7504",
+                "id": "q_1784542475933_55_4",
                 "text": "8. Apakah tersedia exhaust fan yang berfungsi baik untuk membuat udara tetap segar?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_18_8_7482",
+                "id": "q_1784542475933_55_5",
                 "text": "9. Apakah smoking room dilengkapi dengan APAR (Alat Pemadam Api Ringan) untuk mengurangi risiko kebakaran?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_18_9_7474",
+                "id": "q_1784542475933_55_6",
                 "text": "10. Apakah tersedia asbak yang cukup besar untuk menampung beberapa puntung rokok, memiliki pegangan atau slot, dan terbuat dari bahan tahan api?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_18_10_1320",
+                "id": "q_1784542475933_55_7",
                 "text": "11. Apakah tersedia meja, kursi, dan sandaran dapat disediakan sesuai dengan kons desain area merokok yang diterapkan dan menonjolkan kesan kebudayaan nusantara?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_18_11_6191",
+                "id": "q_1784542475933_55_8",
                 "text": "12. Apakah tersedia tempat sampah yang dilengkapi dengan wadah berpasir di bagian atas, atau menggunakan tempat sampah dengan asbak berlapis kisi besi (grill) untuk memadamkan puntung rokok?",
                 "type": "single",
                 "mandatory": true
@@ -2792,79 +3366,110 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-19",
-        "title": "Survey Master - Facility in waiting room (ATM center)",
+        "id": "config-1784542475933-56",
+        "title": "Facility in waiting room (ATM center)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in waiting room (ATM center)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-WAITING-ROOM-ATM-CENTER-607",
+        "locationCode": "FACILITY-IN-WAI-PPL-5989",
         "questions": [
             {
-                "id": "q_1783516046888_19_0_1576",
+                "id": "q_1784542475933_56_0",
                 "text": "1. Apakah staf membersihkan ATM Center secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-57",
+        "title": "Facility in waiting room (ATM center)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (ATM center)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRC-5990",
+        "questions": [
             {
-                "id": "q_1783516046888_19_1_7392",
+                "id": "q_1784542475933_57_0",
                 "text": "2. Apakah lokasi ATM Center harus mudah diakses oleh penumpang dari area check-in?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-58",
+        "title": "Facility in waiting room (ATM center)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (ATM center)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRD-5991",
+        "questions": [
             {
-                "id": "q_1783516046888_19_2_5993",
+                "id": "q_1784542475933_58_0",
                 "text": "3. Apakah ruang ATM Center cukup luas untuk menampung beberapa pengguna sekaligus dengan pembatas privasi antar mesin?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_19_3_4941",
+                "id": "q_1784542475933_58_1",
                 "text": "4. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_19_4_1628",
+                "id": "q_1784542475933_58_2",
                 "text": "5. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan ATM Center di area waiting room?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_19_5_8908",
+                "id": "q_1784542475933_58_3",
                 "text": "6. Apakah area ATM Center memiliki pencahayaan yang baik, artinya tidak terlalu terang dan tidak terlalu gelap?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_19_6_7098",
+                "id": "q_1784542475933_58_4",
                 "text": "7. Apakah ATM Center dalam keadaan bersih, artinya tidak lembab, terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_19_7_3962",
+                "id": "q_1784542475933_58_5",
                 "text": "8. Apakah ATM center tersedia dengan sistem pendingin udara yang lengkap?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_19_8_5157",
+                "id": "q_1784542475933_58_6",
                 "text": "9. Apakah desainATM Center selaras dan harmonis dengan tema serta desain bangunan bandara?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_19_9_7259",
+                "id": "q_1784542475933_58_7",
                 "text": "10. Apakah ATM Center menyediakan beberapa mesin ATM dari berbagai bank dengan dukungan multibahasa untuk melayani penumpang lokal dan internasional?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_19_10_6260",
+                "id": "q_1784542475933_58_8",
                 "text": "11. Apakah tersedia tempat sampah di area ATM untuk membuang sampah kecil agar area ATM tetap bersih?",
                 "type": "single",
                 "mandatory": true
@@ -2872,73 +3477,104 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-20",
-        "title": "Survey Master - Facility in waiting room (charging station)",
+        "id": "config-1784542475933-59",
+        "title": "Facility in waiting room (charging station)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in waiting room (charging station)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-WAITING-ROOM-CHARGING-STATION-549",
+        "locationCode": "FACILITY-IN-WAI-PPL-5992",
         "questions": [
             {
-                "id": "q_1783516046888_20_0_9281",
+                "id": "q_1784542475933_59_0",
                 "text": "1. Apakah staf membersihkan charging station secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-60",
+        "title": "Facility in waiting room (charging station)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (charging station)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRC-5993",
+        "questions": [
             {
-                "id": "q_1783516046888_20_1_7238",
+                "id": "q_1784542475933_60_0",
                 "text": "2. Apakah tersedia port USB atau stop kontak  yang cukup banyak  artinya selalu ada tempat dan tidak mengantri, artinya dapat langsung menggunakan tanpa harus menunggu atau bergantian (tidak terjadi antrian pengguna)?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_20_2_4450",
+                "id": "q_1784542475933_60_1",
                 "text": "3. Apakah lokasi stop kontak disediakan di kursi ruang tunggu?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-61",
+        "title": "Facility in waiting room (charging station)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (charging station)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRD-5994",
+        "questions": [
             {
-                "id": "q_1783516046888_20_3_9532",
+                "id": "q_1784542475933_61_0",
                 "text": "4. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan charging station di area waiting room?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_20_4_9007",
+                "id": "q_1784542475933_61_1",
                 "text": "5. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_20_5_2506",
+                "id": "q_1784542475933_61_2",
                 "text": "6. Apakah charging station dalam keadaan bersih, artinya terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_20_6_5144",
+                "id": "q_1784542475933_61_3",
                 "text": "7. Apakah tersedia charging locker yang dapat dikunci oleh pengguna?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_20_7_2058",
+                "id": "q_1784542475933_61_4",
                 "text": "8. Apakah desain charging station selaras dan harmonis dengan tema serta desain bangunan bandara?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_20_8_5598",
+                "id": "q_1784542475933_61_5",
                 "text": "9. Apakah charging station menyediakan power outlet tipe C (pandungan eropa, amerika, selatan, dan asia), serta menyediakan outlet tipe lain dan port USB?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_20_9_3428",
+                "id": "q_1784542475933_61_6",
                 "text": "10. Apakah tersedia tempat sampah di area charging station untuk membuang sampah kecil agar area tetap bersih?",
                 "type": "single",
                 "mandatory": true
@@ -2946,67 +3582,98 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-21",
-        "title": "Survey Master - Facility in waiting room (Seating facility)",
+        "id": "config-1784542475933-62",
+        "title": "Facility in waiting room (Seating facility)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in waiting room (Seating facility)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-WAITING-ROOM-SEATING-FACILITY-932",
+        "locationCode": "FACILITY-IN-WAI-PPL-5995",
         "questions": [
             {
-                "id": "q_1783516046888_21_0_1621",
+                "id": "q_1784542475933_62_0",
                 "text": "1. Apakah staf membersihkan seating facility secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-63",
+        "title": "Facility in waiting room (Seating facility)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (Seating facility)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRC-5996",
+        "questions": [
             {
-                "id": "q_1783516046888_21_1_7360",
+                "id": "q_1784542475933_63_0",
                 "text": "2. Apakah porsi kursi di area ruang tunggu disesuaikan dengan penumpang pada waktu sibuk dan penempatannya juga strategis dan terjangkau oleh penumpang?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-64",
+        "title": "Facility in waiting room (Seating facility)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (Seating facility)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRD-5997",
+        "questions": [
             {
-                "id": "q_1783516046888_21_2_7586",
+                "id": "q_1784542475933_64_0",
                 "text": "3.  Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan seating facility di area waiting room?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_21_3_8503",
+                "id": "q_1784542475933_64_1",
                 "text": "4. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_21_4_1621",
+                "id": "q_1784542475933_64_2",
                 "text": "5. Apakah seating facility dalam keadaan bersih, artinya terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_21_5_4611",
+                "id": "q_1784542475933_64_3",
                 "text": "6. Apakah dudukan kursi memiliki bantalan yang memadai dan dilengkapi dengan arm rest?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_21_6_7130",
+                "id": "q_1784542475933_64_4",
                 "text": "7. Apakah kualitas kursi harus memenuhi spesifikasi yang digunakan di bandara internasional, seperti misalnya material kokoh, anti karat, dan tahan lama sehingga kursi bisa bertahan dalam jangka waktu yang panjang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_21_7_5553",
+                "id": "q_1784542475933_64_5",
                 "text": "8. Apakah tersedia seat cover di punggung kursi sebagai penanda bahwa kursi dikhususkan untuk penumpang prioritas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_21_8_9031",
+                "id": "q_1784542475933_64_6",
                 "text": "9. Apakah area di sekitar seating facility dilengkapi dengan kursi yang dikhususkan untuk penumpang berkebutuhan khusus atau penumpang yang diprioritaskan untuk duduk, seperti ibu hamil atau lansia?",
                 "type": "single",
                 "mandatory": true
@@ -3014,127 +3681,158 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-22",
-        "title": "Survey Master - Facility in waiting room (F&B)",
+        "id": "config-1784542475933-65",
+        "title": "Facility in waiting room (F&B)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in waiting room (F&B)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-WAITING-ROOM-FB-698",
+        "locationCode": "FACILITY-IN-WAI-PPL-5998",
         "questions": [
             {
-                "id": "q_1783516046888_22_0_1008",
+                "id": "q_1784542475933_65_0",
                 "text": "1. Apakah staf membersihkan area F&B secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_22_1_5414",
+                "id": "q_1784542475933_65_1",
                 "text": "3. Apakah staf pria/wanita dalam keadaan yang rapih dan bersih, artinya kuku dipotong pendek, bersih,  tidak menggunakan nail art atau cat kuku yang mencolok, dan tidak menggunakan tato?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_22_2_4712",
+                "id": "q_1784542475933_65_2",
                 "text": "4. Apakah  staff  menyambut dengan postur yang siap untuk melayani penumpang, artinya berdiri tegak dengan kaki sejajar bahu, tangan kanan memegang pergelangan tangan kiri, tidak bermain gadget/mengobrol?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_22_3_4953",
+                "id": "q_1784542475933_65_3",
                 "text": "5. Apakah staf menggunakan bahasa yang sopan dan profesional saat berbicara dengan penumpang, artinya tidak menggunakan bahasa kasar dan membawa SARA, tidak menghina/merendahkan, dan dalam nada yang netral?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_22_4_8453",
+                "id": "q_1784542475933_65_4",
                 "text": "6. Apakah staf menunjukkan sesuatu dengan menggunakan tangan kanan yang terbuka?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-66",
+        "title": "Facility in waiting room (F&B)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (F&B)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRC-5999",
+        "questions": [
             {
-                "id": "q_1783516046888_22_5_9198",
+                "id": "q_1784542475933_66_0",
                 "text": "7. Apakah lokasi F&B  mudah diakses oleh penumpang dari area check-in?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_22_6_8685",
+                "id": "q_1784542475933_66_1",
                 "text": "8. Apakah antrean dalam batas yang wajar, sehingga penumpang tidak menunggu terlalu lama?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-67",
+        "title": "Facility in waiting room (F&B)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (F&B)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRD-6000",
+        "questions": [
             {
-                "id": "q_1783516046888_22_7_4607",
+                "id": "q_1784542475933_67_0",
                 "text": "9. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_22_8_5092",
+                "id": "q_1784542475933_67_1",
                 "text": "10. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan area F&B di area waiting room?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_22_9_2646",
+                "id": "q_1784542475933_67_2",
                 "text": "11. Apakah area F&B memiliki pencahayaan yang baik, artinya tidak terlalu terang dan tidak terlalu gelap?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_22_10_5179",
+                "id": "q_1784542475933_67_3",
                 "text": "12. Apakah area F&B dalam keadaan bersih, artinya tidak lembab, terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_22_11_5044",
+                "id": "q_1784542475933_67_4",
                 "text": "13. Apakah area F&B tersedia dengan sistem pendingin udara yang lengkap?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_22_12_6001",
+                "id": "q_1784542475933_67_5",
                 "text": "14. Apakah dekorasi interior toko menggunakan motif batik, ukiran khas Indonesia, atau sentuhan budaya lokal?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_22_13_4061",
+                "id": "q_1784542475933_67_6",
                 "text": "15. Apakah tersedia tempat sampah di area F&B untuk membuang sampah kecil agar area tetap bersih?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_22_14_3073",
+                "id": "q_1784542475933_67_7",
                 "text": "16. Apakah tersedia papan nama atau logo brand yang jelas dan terlihat?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_22_15_3160",
+                "id": "q_1784542475933_67_8",
                 "text": "17. Apakah tersedia daftar menu dan harga yang jelas dan mudah diakses oleh penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_22_16_1458",
+                "id": "q_1784542475933_67_9",
                 "text": "18. Apakah area dapur tertutup dan tidak terlihat oleh pelanggan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_22_17_9876",
+                "id": "q_1784542475933_67_10",
                 "text": "19. Apakah layanan pemesanan makanan melalui layar sentuh atau aplikasi sehingga memungkinkan penumpang memesan tanpa harus mengantri?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_22_18_4981",
+                "id": "q_1784542475933_67_11",
                 "text": "20. Apakah F&B area menyediakan opsi makanan yang beragam, mulai dari lokal khas daerah Indonesia, internasional, dll?",
                 "type": "single",
                 "mandatory": true
@@ -3142,85 +3840,101 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-23",
-        "title": "Survey Master - Facility in waiting room (kids zone)",
+        "id": "config-1784542475933-68",
+        "title": "Facility in waiting room (kids zone)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in waiting room (kids zone)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-WAITING-ROOM-KIDS-ZONE-372",
+        "locationCode": "FACILITY-IN-WAI-PPL-6001",
         "questions": [
             {
-                "id": "q_1783516046888_23_0_7588",
+                "id": "q_1784542475933_68_0",
                 "text": "1. Apakah staf membersihkan kids zone secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-69",
+        "title": "Facility in waiting room (kids zone)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (kids zone)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRD-6002",
+        "questions": [
             {
-                "id": "q_1783516046888_23_1_1286",
+                "id": "q_1784542475933_69_0",
                 "text": "2. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan kids zone?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_23_2_6794",
+                "id": "q_1784542475933_69_1",
                 "text": "3. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_23_3_1131",
+                "id": "q_1784542475933_69_2",
                 "text": "4. Apakah kids zone dalam keadaan bersih, artinya terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_23_4_5352",
+                "id": "q_1784542475933_69_3",
                 "text": "5. Apakah desain kids zone menggunakan ornamen atau menggambarkan budaya lokal yang tetap menarik bagi anak-anak?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_23_5_9974",
+                "id": "q_1784542475933_69_4",
                 "text": "6. Apakah tersedia karpet foam yang memiliki ketebalan yang dapat memberikan bantalan yang cukup pada permukaan keras untuk mengurangi risiko cedera akibat jatuh atau benturan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_23_6_5004",
+                "id": "q_1784542475933_69_5",
                 "text": "7. Apakah karpet memiliki tekstur lembut dan warna cerah atau motif yang menarik untuk menarik perhatian anak-anak?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_23_7_9974",
+                "id": "q_1784542475933_69_6",
                 "text": "8. Apakah tersedia kursi duduk untuk orang tua atau orang dewasa yang menunggu dan mengawasi anak-anak?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_23_8_8231",
+                "id": "q_1784542475933_69_7",
                 "text": "9. Apakah jumlah kursi ditentukan dan disesuaikan kembali sesuai dengan besarnya ruang kids zone agar ruangan tidak terlalu sempit?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_23_9_4846",
+                "id": "q_1784542475933_69_8",
                 "text": "10. Apakah tersedia pagar pembatas yang terbuat dari bahan yang aman dan ketinggiannya sesuai dengan tinggi anak?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_23_10_7057",
+                "id": "q_1784542475933_69_9",
                 "text": "11. Apakah tersedia rak sepatu yang memiliki kapasitas memadai untuk menampung sepatu anak-anak dan orang tua dan terbuat dari bahan yang aman?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_23_11_4443",
+                "id": "q_1784542475933_69_10",
                 "text": "12. Apakah mainan anak bervariasi dan tetap melestarikan budaya Indonesia?",
                 "type": "single",
                 "mandatory": true
@@ -3228,49 +3942,65 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-24",
-        "title": "Survey Master - Facility in waiting room (elevator/escalator/travelator)",
+        "id": "config-1784542475933-70",
+        "title": "Facility in waiting room (elevator/escalator/travelator)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in waiting room (elevator/escalator/travelator)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-WAITING-ROOM-ELEVATORESCALATORTRAVELATOR-494",
+        "locationCode": "FACILITY-IN-WAI-PPL-6003",
         "questions": [
             {
-                "id": "q_1783516046888_24_0_8974",
+                "id": "q_1784542475933_70_0",
                 "text": "1. Apakah staf membersihkan elevator/escalator/travelator secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-71",
+        "title": "Facility in waiting room (elevator/escalator/travelator)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (elevator/escalator/travelator)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRD-6004",
+        "questions": [
             {
-                "id": "q_1783516046888_24_1_1682",
+                "id": "q_1784542475933_71_0",
                 "text": "2. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_24_2_5856",
+                "id": "q_1784542475933_71_1",
                 "text": "3. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan elevator/escalator/travelator di area waiting room?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_24_3_8898",
+                "id": "q_1784542475933_71_2",
                 "text": "4. Apakah areaelevator/escalator/travelator memiliki pencahayaan yang baik, artinya tidak terlalu terang dan tidak terlalu gelap?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_24_4_1212",
+                "id": "q_1784542475933_71_3",
                 "text": "5. Apakah elevator/escalator/travelator dalam keadaan bersih, artinya tidak lembab, terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_24_5_7729",
+                "id": "q_1784542475933_71_4",
                 "text": "6. Apakah elevator/escalator/travelator dalam keadaan baik, artinya selalu berfungsi, terbuat dari material yang tahan lama, dan tidak mengalami hambatan atau kerusakan yang dapat merugikan penumpang?",
                 "type": "single",
                 "mandatory": true
@@ -3278,49 +4008,80 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-25",
-        "title": "Survey Master - Facility in waiting room (buggy car)",
+        "id": "config-1784542475933-72",
+        "title": "Facility in waiting room (buggy car)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in waiting room (buggy car)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-WAITING-ROOM-BUGGY-CAR-365",
+        "locationCode": "FACILITY-IN-WAI-PPL-6005",
         "questions": [
             {
-                "id": "q_1783516046888_25_0_8975",
+                "id": "q_1784542475933_72_0",
                 "text": "1. Apakah tersedia staf yang standby untuk menjalankan buggy car?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-73",
+        "title": "Facility in waiting room (buggy car)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (buggy car)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRC-6006",
+        "questions": [
             {
-                "id": "q_1783516046888_25_1_9427",
+                "id": "q_1784542475933_73_0",
                 "text": "2. Apakah buggy car tersedia cukup banyak, artinya dapat mengakomondir peningkatan jumlah penumpang yang membutuhkan dan mengantisipasi adanya unit yang rusak?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-74",
+        "title": "Facility in waiting room (buggy car)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (buggy car)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRD-6007",
+        "questions": [
             {
-                "id": "q_1783516046888_25_2_5365",
+                "id": "q_1784542475933_74_0",
                 "text": "3. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_25_3_4160",
+                "id": "q_1784542475933_74_1",
                 "text": "4. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan buggy car di area waiting room?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_25_4_6900",
+                "id": "q_1784542475933_74_2",
                 "text": "5. Apakah buggy car dalam keadaan bersih, artinya tidak lembab, terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_25_5_9599",
+                "id": "q_1784542475933_74_3",
                 "text": "6. Apakah buggy car dalam keadaan yang baik, artinya buggy car bisa digunakan dengan aman, kursi penumpang, dan tempat bagasi tidak ada yang rusak?",
                 "type": "single",
                 "mandatory": true
@@ -3328,43 +4089,44 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-26",
-        "title": "Survey Master - Public Television",
+        "id": "config-1784542475933-75",
+        "title": "Public Television",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Public Television",
-        "checkpoint": "Terminal Keberangkatan",
+        "checkpoint": "Terminal Departure",
         "touchpoint": "product",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "PUBLIC-TELEVISION-191",
+        "locationCode": "PUBLIC-TELEVISI-PRD-6008",
         "questions": [
             {
-                "id": "q_1783516046888_26_0_6516",
+                "id": "q_1784542475933_75_0",
                 "text": "1. Apakah area sekitar TV dalam keadaan bersih, artinya terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_26_1_3339",
+                "id": "q_1784542475933_75_1",
                 "text": "2. Apakah TV diletakkan di lokasi stratgeis dan terjangkau oleh seluruh penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_26_2_2896",
+                "id": "q_1784542475933_75_2",
                 "text": "3. Apakah gambar yang dihasilkan jernih dan jelas untuk memberikan informasi visual yang mudah dipahami?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_26_3_1902",
+                "id": "q_1784542475933_75_3",
                 "text": "4. Apakah TV menggunakan frame gantung atau model berdiri yang memastikan jangkauan dan fleksibilitas jarak pandang setiap penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_26_4_1435",
+                "id": "q_1784542475933_75_4",
                 "text": "5. Apakah TV tersedia dengan berbagai channel?",
                 "type": "single",
                 "mandatory": true
@@ -3372,67 +4134,83 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-27",
-        "title": "Survey Master - Facility in waiting room (game station)",
+        "id": "config-1784542475933-76",
+        "title": "Facility in waiting room (game station)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in waiting room (game station)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-WAITING-ROOM-GAME-STATION-326",
+        "locationCode": "FACILITY-IN-WAI-PPL-6009",
         "questions": [
             {
-                "id": "q_1783516046888_27_0_3485",
+                "id": "q_1784542475933_76_0",
                 "text": "1. Apakah staf membersihkan area game station secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-77",
+        "title": "Facility in waiting room (game station)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (game station)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRD-6010",
+        "questions": [
             {
-                "id": "q_1783516046888_27_1_2700",
+                "id": "q_1784542475933_77_0",
                 "text": "2. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan game station?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_27_2_6676",
+                "id": "q_1784542475933_77_1",
                 "text": "3. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_27_3_6219",
+                "id": "q_1784542475933_77_2",
                 "text": "4. Apakah game station dalam keadaan bersih, artinya terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_27_4_3665",
+                "id": "q_1784542475933_77_3",
                 "text": "5. Apakah desain game station menggunakan dekorasi yang mencerminkan budaya lokal?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_27_5_5396",
+                "id": "q_1784542475933_77_4",
                 "text": "6. Apakah game station menyediakan konsol game, augmented reality (AR), atau jenis game lain yang berkualitas baik untuk meningkatkan pengalaman pengguna?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_27_6_2986",
+                "id": "q_1784542475933_77_5",
                 "text": "7. Apakah tersedia kursi yang nyaman dan ergonomis untuk mendukung kenyamanan dan kesehatan postur pengguna?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_27_7_2900",
+                "id": "q_1784542475933_77_6",
                 "text": "8. Apakah game station menyediakan permainan ramah disabilitas dan semua usia, seperti game tidak mengandung kekerasan dan dilengkapi kontroler yang mudah diakses atau permainan berbasis gestur agar seluruh penumpang termasuk penumpang berkebutuhan khusus bisa menikmati fasilitas game station?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_27_8_3184",
+                "id": "q_1784542475933_77_7",
                 "text": "9. Apakah seluruh alat game dalam keadaan baik, artinya tidak ada yang rusak?",
                 "type": "single",
                 "mandatory": true
@@ -3440,55 +4218,71 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-28",
-        "title": "Survey Master - Facility in waiting room (reading corner)",
+        "id": "config-1784542475933-78",
+        "title": "Facility in waiting room (reading corner)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in waiting room (reading corner)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-WAITING-ROOM-READING-CORNER-381",
+        "locationCode": "FACILITY-IN-WAI-PPL-6011",
         "questions": [
             {
-                "id": "q_1783516046888_28_0_7717",
+                "id": "q_1784542475933_78_0",
                 "text": "1. Apakah staf membersihkan area reading corner secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-79",
+        "title": "Facility in waiting room (reading corner)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (reading corner)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRD-6012",
+        "questions": [
             {
-                "id": "q_1783516046888_28_1_6920",
+                "id": "q_1784542475933_79_0",
                 "text": "2. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan reading corner?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_28_2_2954",
+                "id": "q_1784542475933_79_1",
                 "text": "3. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_28_3_6894",
+                "id": "q_1784542475933_79_2",
                 "text": "4. Apakah reading corner dalam keadaan bersih, artinya terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_28_4_3280",
+                "id": "q_1784542475933_79_3",
                 "text": "5. Apakah tersedia rak, buku, kursi dan meja yang dalam keadaan baik, artinya koleksi buku bervariasi dan kondisi fasilitasnya bisa digunakan baik tanpa ada yang rusak?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_28_5_2917",
+                "id": "q_1784542475933_79_4",
                 "text": "6. Apakah reading Corner menyediakan kursi atau sofa dan meja dengan ketinggian bagi berbagai kelompok usia, termasuk aksesibilitas bagi penumpang dengan kebutuhan khusus?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_28_6_6020",
+                "id": "q_1784542475933_79_5",
                 "text": "7. Apakah pencahayaan di reading corner cukup dan nyaman, artinya terang namun tidak menyilaukan serta menggabungkan lampu dan cahaya alami?",
                 "type": "single",
                 "mandatory": true
@@ -3496,61 +4290,77 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-29",
-        "title": "Survey Master - Facility in waiting room (co-working space)",
+        "id": "config-1784542475933-80",
+        "title": "Facility in waiting room (co-working space)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in waiting room (co-working space)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-WAITING-ROOM-CO-WORKING-SPACE-823",
+        "locationCode": "FACILITY-IN-WAI-PPL-6013",
         "questions": [
             {
-                "id": "q_1783516046888_29_0_8699",
+                "id": "q_1784542475933_80_0",
                 "text": "1. Apakah staf membersihkan area co-working space secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-81",
+        "title": "Facility in waiting room (co-working space)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (co-working space)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRD-6014",
+        "questions": [
             {
-                "id": "q_1783516046888_29_1_1666",
+                "id": "q_1784542475933_81_0",
                 "text": "2. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan co-working space?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_29_2_2007",
+                "id": "q_1784542475933_81_1",
                 "text": "3. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_29_3_3651",
+                "id": "q_1784542475933_81_2",
                 "text": "4. Apakah co-working space dalam keadaan bersih, artinya terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_29_4_3552",
+                "id": "q_1784542475933_81_3",
                 "text": "5. Apakah tersedia akses internet dengan kecepatan baik (high speed internet access) baik dengan media kabel maupun nirkabel (WiFi)?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_29_5_8457",
+                "id": "q_1784542475933_81_4",
                 "text": "6. Apakah tersedia fasilitas charging dengan power outlet dari berbagai negara (Europe, south America, asia) dan mengandung port USB?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_29_6_3020",
+                "id": "q_1784542475933_81_5",
                 "text": "7. Apakah tersedia Personal Computer (PC) yang mudah digunakan oleh semua kelompok penumpang, termasuk penumpang dengan kebutuhan khusus dengan disediakan pada ketinggian yang berbeda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_29_7_2537",
+                "id": "q_1784542475933_81_6",
                 "text": "8. Apakah tersedia kursi dan meja yang nyaman dan ergonomis, memberikan penumpang tempat yang ideal untuk bekerja dengan nyaman selama berada di bandara?",
                 "type": "single",
                 "mandatory": true
@@ -3558,61 +4368,77 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-30",
-        "title": "Survey Master - Facility in waiting room (rest area)",
+        "id": "config-1784542475933-82",
+        "title": "Facility in waiting room (rest area)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in waiting room (rest area)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-WAITING-ROOM-REST-AREA-663",
+        "locationCode": "FACILITY-IN-WAI-PPL-6015",
         "questions": [
             {
-                "id": "q_1783516046888_30_0_2105",
+                "id": "q_1784542475933_82_0",
                 "text": "1. Apakah staf membersihkan rest area secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan??",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-83",
+        "title": "Facility in waiting room (rest area)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (rest area)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRD-6016",
+        "questions": [
             {
-                "id": "q_1783516046888_30_1_6414",
+                "id": "q_1784542475933_83_0",
                 "text": "2. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan rest area?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_30_2_4019",
+                "id": "q_1784542475933_83_1",
                 "text": "3. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_30_3_7154",
+                "id": "q_1784542475933_83_2",
                 "text": "4. Apakah rest area dalam keadaan bersih, artinya terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_30_4_8794",
+                "id": "q_1784542475933_83_3",
                 "text": "5. Apakah desain dan dekorasi di rest area yang mengandung ornamen atau elemen budaya lokal?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_30_5_6932",
+                "id": "q_1784542475933_83_4",
                 "text": "6. Apakah tersedia tempat duduk yang nyaman sehingga penumpang dapat beristirahat yang dalam keadaan baik, artinya tempat duduk tidak rusak?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_30_6_2427",
+                "id": "q_1784542475933_83_5",
                 "text": "7. Apakah tersedia power outlet di beberapa titik di rest area untuk memungkinkan penumpang mengisi daya perangkat elektronik\n(seperti ponsel, tablet, dan laptop) yang dapat digunakan dengan baik?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_30_7_7122",
+                "id": "q_1784542475933_83_6",
                 "text": "8. Apakah tersedia bentuk hiburan seperti TV atau video interaktif untuk mengurangi kebosanan penumpang selama menunggu penerbangan yang dapat berfungsi dengan baik?",
                 "type": "single",
                 "mandatory": true
@@ -3620,79 +4446,95 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-31",
-        "title": "Survey Master - Facility in waiting room (retail/shopping area)",
+        "id": "config-1784542475933-84",
+        "title": "Facility in waiting room (retail/shopping area)",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Facility in waiting room (retail/shopping area)",
-        "checkpoint": "Terminal Keberangkatan",
-        "touchpoint": "product",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "FACILITY-IN-WAITING-ROOM-RETAILSHOPPING-AREA-649",
+        "locationCode": "FACILITY-IN-WAI-PPL-6017",
         "questions": [
             {
-                "id": "q_1783516046888_31_0_4865",
+                "id": "q_1784542475933_84_0",
                 "text": "1. Apakah staf membersihkan shopping area secara berkala sehingga kondisi fasilitas dalam keadaan bersih/baik saat digunakan??",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-85",
+        "title": "Facility in waiting room (retail/shopping area)",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Facility in waiting room (retail/shopping area)",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "FACILITY-IN-WAI-PRD-6018",
+        "questions": [
             {
-                "id": "q_1783516046888_31_1_5938",
+                "id": "q_1784542475933_85_0",
                 "text": "2. Apakah tersedia signage yang jelas sehingga penumpang dapat dengan mudah menemukan shopping area?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_31_2_1370",
+                "id": "q_1784542475933_85_1",
                 "text": "3. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_31_3_4841",
+                "id": "q_1784542475933_85_2",
                 "text": "4. Apakah toko dalam keadaan bersih, artinya terhindar dari kotoran, tidak ada sampah berserakan, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_31_4_3301",
+                "id": "q_1784542475933_85_3",
                 "text": "5. Apakah interior toko dirancang dengan sentuhan dan ukiran khas Indonesia, dan elemen budaya lokal?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_31_5_8926",
+                "id": "q_1784542475933_85_4",
                 "text": "6. Apakah tersedia papan nama atau logo brand yang jelas dan terlihat?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_31_6_1590",
+                "id": "q_1784542475933_85_5",
                 "text": "7. Apakah pencahayaan di toko cukup dan nyaman, artinya terang namun tidak menyilaukan serta menggabungkan lampu dan cahaya alami?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_31_7_5959",
+                "id": "q_1784542475933_85_6",
                 "text": "8. Apakah harga produk yang terdapat di toko terlihat jelas dan mudah untuk ditemukan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_31_8_8308",
+                "id": "q_1784542475933_85_7",
                 "text": "9. Apakah shopping area terdiri dari jenis toko yang variatif, misalnya fashion, book store, dll?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_31_9_9721",
+                "id": "q_1784542475933_85_8",
                 "text": "10. Apakah toko dapat diakses oleh semua penumpang, termasuk yang memiliki kebutuhan aksesbilitas, artinya lebar jalur cukup untuk kursi roda, dll?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_31_10_4882",
+                "id": "q_1784542475933_85_9",
                 "text": "11. Apakah tersedia tempat sampah dengan sistem tutup otomatis yang ditempatkan di lokasi strategis dan mudah diakses oleh penumpang?",
                 "type": "single",
                 "mandatory": true
@@ -3700,211 +4542,242 @@ const defaultMasterData = [
         ]
     },
     {
-        "id": "config-1783516046888-32",
-        "title": "Survey Master - Boarding",
+        "id": "config-1784542475933-86",
+        "title": "Boarding",
         "type": "survey",
         "member": "API",
         "area": "Airport (Departure)",
         "journey": "Boarding",
-        "checkpoint": "Terminal Keberangkatan",
+        "checkpoint": "Terminal Departure",
         "touchpoint": "people",
+        "kewenangan": "Langsung",
         "mandatory": true,
-        "locationCode": "BOARDING-195",
+        "locationCode": "BOARDING-PPL-6019",
         "questions": [
             {
-                "id": "q_1783516046888_32_0_1336",
+                "id": "q_1784542475933_86_0",
                 "text": "1. Apakah terdapat staff  yang standby di area boarding gate?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_1_5532",
+                "id": "q_1784542475933_86_1",
                 "text": "2. Apakah staf dalam keadaan rapi dan menggunakan atribut yang lengkap, misalnya name tag yang membedakan mereka dengan pengunjung?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_2_9680",
+                "id": "q_1784542475933_86_2",
                 "text": "3. Apakah  staff  menyambut dengan postur yang siap untuk melayani penumpang, artinya berdiri tegak dengan kaki sejajar bahu, tangan kanan memegang pergelangan tangan kiri, tidak bermain gadget/mengobrol?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_3_5683",
+                "id": "q_1784542475933_86_3",
                 "text": "4. Apakah staf menggunakan bahasa yang sopan dan profesional saat berbicara dengan penumpang, artinya tidak menggunakan bahasa kasar dan membawa SARA, tidak menghina/merendahkan, dan dalam nada yang netral?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_4_3769",
+                "id": "q_1784542475933_86_4",
                 "text": "5. Apakah staf menunjukkan sesuatu dengan menggunakan tangan kanan yang terbuka?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_5_1440",
+                "id": "q_1784542475933_86_5",
                 "text": "6. Apakah staff memberikan bantuan sesuai dengan kebutuhan penyandang disabilitas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_6_2701",
+                "id": "q_1784542475933_86_6",
                 "text": "7. Apakah  staff menyambut dengan postur yang siap untuk melayani penumpang, artinya berdiri tegak dengan kaki sejajar bahu, tangan kanan memegang pergelangan tangan kiri, tidak bermain gadget/mengobrol?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_7_4306",
+                "id": "q_1784542475933_86_7",
                 "text": "8. Apakah staff memberikan bantuan sesuai dengan kebutuhan penyandang disabilitas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_8_1813",
+                "id": "q_1784542475933_86_8",
                 "text": "9. Apakah staff memberikan instruksi yang jelas dan mudah dipahami mengenai prosedur pemeriksaan keamanan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_9_9790",
+                "id": "q_1784542475933_86_9",
                 "text": "10. Apakah staff bersikap tegas namun tetap sopan saat melakukan pemeriksaan keamanan, artinya nada suara tegas tanpa membentak dan menggunakan bahasa formal sopan seperti \"silakan, mohon, terima kasih\"?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_10_2991",
+                "id": "q_1784542475933_86_10",
                 "text": "11. Apakah staff bersikap tenang dan profesional, terutama saat menghadapi situasi yang ramai atau terjadi masalah (misalnya, alarm berbunyi, barang mencurigakan)?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_11_9901",
+                "id": "q_1784542475933_86_11",
                 "text": "12. Apakah staff di area boarding memberikan informasi yang jelas mengenai proses boarding dan nomor tempat duduk?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_12_7708",
+                "id": "q_1784542475933_86_12",
                 "text": "13. Apakah staff mampu berkomunikasi dengan baik (terutama bahasa Indonesia dan bahasa Inggris)?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_13_9488",
+                "id": "q_1784542475933_86_13",
                 "text": "14. Apakah staff boarding mengoperasikan peralatan boarding (misalnya, pemindai boarding pass) dengan lancar dan efisien?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-87",
+        "title": "Boarding",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Boarding",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "process",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "BOARDING-PRC-6020",
+        "questions": [
             {
-                "id": "q_1783516046888_32_14_6368",
+                "id": "q_1784542475933_87_0",
                 "text": "15. Apakah antrean di gate diselesaikan dengan cepat, artinya proses berlangsung tertib dan tidak ada penumpukan antrean?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_15_3703",
+                "id": "q_1784542475933_87_1",
                 "text": "16. Apakah antrean dapat diakses oleh semua penumpang, termasuk yang memiliki kebutuhan aksesbilitas, artinya lebar jalur cukup untuk kursi roda, dll?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_16_7516",
+                "id": "q_1784542475933_87_2",
                 "text": "17. Apakah sistem antrian terorganisir dengan baik, artinya tidak ada kerumunan dan antrean sesuai pada tempatnya?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_17_6364",
+                "id": "q_1784542475933_87_3",
                 "text": "18. Apakah sistem dan prosedur boarding jelas dan mudah dipahami?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_18_7257",
+                "id": "q_1784542475933_87_4",
                 "text": "19. Apakah proses boarding dilakukan sesuai urutan prioritas (misalnya, penumpang dengan anak kecil, penumpang dengan kebutuhan khusus, penumpang kelas bisnis)?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_19_6768",
+                "id": "q_1784542475933_87_5",
                 "text": "20. Apakah gerbang boarding selalu buka sesuai dengan jadwal penerbangan?",
                 "type": "single",
                 "mandatory": true
-            },
+            }
+        ]
+    },
+    {
+        "id": "config-1784542475933-88",
+        "title": "Boarding",
+        "type": "survey",
+        "member": "API",
+        "area": "Airport (Departure)",
+        "journey": "Boarding",
+        "checkpoint": "Terminal Departure",
+        "touchpoint": "product",
+        "kewenangan": "Langsung",
+        "mandatory": true,
+        "locationCode": "BOARDING-PRD-6021",
+        "questions": [
             {
-                "id": "q_1783516046888_32_20_7866",
+                "id": "q_1784542475933_88_0",
                 "text": "21. Apakah gerbang boarding tersedia di lokasi yang mudah ditemukan dengan penunjuk arah yang jelas dan papan informasi?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_21_7944",
+                "id": "q_1784542475933_88_1",
                 "text": "22. Apakah pemindai boarding tersedia dan berfungsi dengan baik, artinya tidak mengalami gangguan teknis?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_22_7554",
+                "id": "q_1784542475933_88_2",
                 "text": "23. Apakah jalur antrean cukup untuk menampung jumlah penumpang?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_23_5501",
+                "id": "q_1784542475933_88_3",
                 "text": "24. Apakah signage jelas dan mudah dibaca?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_24_6281",
+                "id": "q_1784542475933_88_4",
                 "text": "25. Apakah tersedia proses pengamanan yang memadai, seperti adanya CCTV?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_25_3905",
+                "id": "q_1784542475933_88_5",
                 "text": "26. Apakah area imigrasi dalam keadaan bersih, artinya tidak ada sampah berserakan, debu, dan noda?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_26_6393",
+                "id": "q_1784542475933_88_6",
                 "text": "27. Apakah suhu di area boarding dalam kondisi yang baik, artinya tidak terlalu dingin atau terlalu panas?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_27_1178",
+                "id": "q_1784542475933_88_7",
                 "text": "28. Apakah tersedia queue lines / tali pembatas yang bersih dari kotoran?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_28_6096",
+                "id": "q_1784542475933_88_8",
                 "text": "29. Apakah tiang antrean dibuat dari bahan stainless steel yang kokoh dan aman?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_29_7018",
+                "id": "q_1784542475933_88_9",
                 "text": "30. Apakah tali pembatas memiliki warna yang mencolok dan mudah terlihat untuk memudahkan penumpang mengikuti alur?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_30_9428",
+                "id": "q_1784542475933_88_10",
                 "text": "31. Apakah Garbarata tersedia dan berfungsi dengan baik, artinya bebas dari kerusakan fisik seperti retak, bagian longgar, tidak licin atau jalannya rata?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_31_1968",
+                "id": "q_1784542475933_88_11",
                 "text": "32. Apakah tersedia alat bantu (misalnya, kursi roda) untuk penumpang yang membutuhkan?",
                 "type": "single",
                 "mandatory": true
             },
             {
-                "id": "q_1783516046888_32_32_1856",
+                "id": "q_1784542475933_88_12",
                 "text": "33. Apakah pencahayaan di boarding gate cukup dan nyaman, artinya terang namun tidak menyilaukan serta menggabungkan lampu dan cahaya alami?",
                 "type": "single",
                 "mandatory": true

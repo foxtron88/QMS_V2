@@ -33,6 +33,11 @@
     --status-escalated: #ef4444;
     --status-closed: #10b981;
 
+    /* Accents */
+    --accent-red: #ef4444;
+    --accent-yellow: #f59e0b;
+    --accent-green: #10b981;
+
     /* Shadows & Transitions */
     --shadow-main: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
     --shadow-glow-admin: 0 0 15px rgba(99, 102, 241, 0.25);

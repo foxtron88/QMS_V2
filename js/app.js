@@ -94,16 +94,37 @@ const DEFAULT_TICKETS = [
 
 // Load states or initialize
 let baseConfigs = (typeof defaultMasterData !== 'undefined') ? defaultMasterData : DEFAULT_CONFIGS;
-let configs = JSON.parse(localStorage.getItem("configs")) || baseConfigs;
-let tickets = JSON.parse(localStorage.getItem("tickets")) || DEFAULT_TICKETS;
-let surveyResults = JSON.parse(localStorage.getItem("surveyResults")) || [];
+let configs = baseConfigs;
+try {
+    const savedConfigs = localStorage.getItem("configs");
+    if (savedConfigs && savedConfigs !== "undefined") {
+        configs = JSON.parse(savedConfigs);
+    }
+} catch (e) {
+    console.error("Error loading configs:", e);
+}
+
+let tickets = DEFAULT_TICKETS;
+try {
+    const savedTickets = localStorage.getItem("tickets");
+    if (savedTickets && savedTickets !== "undefined") {
+        tickets = JSON.parse(savedTickets);
+    }
+} catch (e) {
+    console.error("Error loading tickets:", e);
+}
+
+let surveyResults = [];
+try {
+    const savedSurvey = localStorage.getItem("surveyResults");
+    if (savedSurvey && savedSurvey !== "undefined") {
+        surveyResults = JSON.parse(savedSurvey);
+    }
+} catch (e) {
+    console.error("Error loading surveyResults:", e);
+}
+
 let currentRole = localStorage.getItem("qms_current_role") || "supervisor"; // admin = supervisor
-
-const savedTickets = localStorage.getItem("tickets");
-if(savedTickets) tickets = JSON.parse(savedTickets);
-
-const savedSurvey = localStorage.getItem("surveyResults");
-if(savedSurvey) surveyResults = JSON.parse(savedSurvey);
 
 // State parameters for UI interaction
 let activeView = "dashboard";

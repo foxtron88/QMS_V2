@@ -1,8 +1,7 @@
 {
+  "cleanUrls": true,
   "rewrites": [
     { "source": "/v2/(.*)", "destination": "/qms-v2/$1" },
-    { "source": "/v2", "destination": "/qms-v2/index.html" },
-    { "source": "/", "destination": "/qms-v2/index.html" },
-    { "source": "/(.*)", "destination": "/qms-v2/$1" }
+    { "source": "/v2", "destination": "/qms-v2/index.html" }
   ]
 }

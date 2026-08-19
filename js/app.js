@@ -899,10 +899,6 @@ function renderScanSelect() {
 
         const option = document.createElement("option");
         option.value = cfg.locationCode;
-<<<<<<< HEAD
-        option.textContent = `${cfg.journey || 'N/A'} - ${cfg.touchpoint || 'N/A'}`;
-=======
-        
         // Capitalize touchpoint for display
         const touchpointDisplay = cfg.touchpoint ? (cfg.touchpoint.charAt(0).toUpperCase() + cfg.touchpoint.slice(1)) : "";
         option.textContent = `${cfg.title} - ${touchpointDisplay}`;
@@ -910,7 +906,6 @@ function renderScanSelect() {
         // Add data attributes for advanced filtering
         if (cfg.journey) option.dataset.journey = cfg.journey;
         if (cfg.touchpoint) option.dataset.touchpoint = cfg.touchpoint;
->>>>>>> e168f50429712a9d1e97a18265d2b1a7565ecb3f
         select.appendChild(option);
     });
 }
